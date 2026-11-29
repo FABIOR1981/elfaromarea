@@ -29,20 +29,25 @@ function ir(pantalla,id){
 
 function hud(izq){
   const extra=E.penal?` · pistas extra <b>${E.penal}</b>`:"";
-  return `<div class="hud"><span>${izq}</span><span>${E.aliado?`<span class="chip">${al().emo} ${al().nom}</span>`:""}${extra}</span></div>`;
+  return `<div class="hud"><span>${izq}</span><span class="hud-der">${E.aliado?`<span class="chip">${al().emo} ${al().nom}</span>`:""}${extra}<button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></span></div>`;
+}
+function enlazaHud(){
+  const b=$("#btnSonido");
+  if(b)b.onclick=()=>{const on=sonido.alternar();b.textContent=on?"🔊":"🔇";b.setAttribute("aria-pressed",on)};
 }
 
 function pinta(){
-  if(E.pantalla==="titulo")return vistaTitulo();
-  if(E.pantalla==="historia")return vistaHistoria(E.nodo);
-  if(E.pantalla==="sala")return vistaSala(E.sala);
+  if(E.pantalla==="titulo")vistaTitulo();
+  else if(E.pantalla==="historia")vistaHistoria(E.nodo);
+  else vistaSala(E.sala);
+  enlazaHud();
 }
 
 function vistaTitulo(){
   const previo=cargar();
   const hay=previo&&previo.pantalla!=="titulo"&&previo.nombre;
   app.innerHTML=`
-    <div class="arte faro" style="background:linear-gradient(#050a16,#10284a 70%,#0d3a3f)"><span>🌊</span><span>🗼</span><span>🌙</span></div>
+    <div class="arte">${escenas.titulo()}</div>
     <div class="tarjeta">
       <p class="cap">Una aventura con acertijos</p>
       <h1>El Faro de Isla Marea</h1>
@@ -50,14 +55,15 @@ function vistaTitulo(){
       <label class="campo">¿Cómo te llamás?<input id="nombre" maxlength="16" autocomplete="off" value="${hay?previo.nombre:E.nombre}"></label>
       <button class="boton primario" id="empezar">Empezar aventura</button>
       ${hay?`<button class="boton" id="seguir">Continuar como ${previo.nombre}</button>`:""}
-      <div class="pie"><span>Finales descubiertos: <b>${(previo?.finales||E.finales).length}/3</b></span></div>
+      <div class="pie"><span>Finales descubiertos: <b>${(previo?.finales||E.finales).length}/3</b></span><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></div>
     </div>`;
   $("#empezar").onclick=()=>{
     const n=$("#nombre").value.trim();
     if(!n){$("#nombre").focus();return}
+    sonido.iniciar();sonido.clic();
     E=nuevoEstado(previo?.finales);E.nombre=n;ir("historia","inicio");
   };
-  if(hay)$("#seguir").onclick=()=>{E=previo;pinta()};
+  if(hay)$("#seguir").onclick=()=>{sonido.iniciar();sonido.clic();E=previo;pinta()};
 }
 
 function vistaHistoria(id){
@@ -68,16 +74,18 @@ function vistaHistoria(id){
   const rango=["","Equipo del faro","Aprendiz brillante","Maestra del faro"][estrellas];
   app.innerHTML=`
     ${hud(n.cap)}
-    <div class="arte ${n.faro?"faro":""}" style="background:${n.fondo}">${n.arte.map(a=>`<span>${a}</span>`).join("")}</div>
+    <div class="arte">${escenas[n.arte]()}</div>
     <div class="tarjeta">
       <p class="cap">${n.fin?"Fin de la historia":"Historia"}</p>
       <p class="relato">${texto(n.txt)}</p>
-      ${n.fin?`<div class="estrellas" aria-label="${estrellas} estrellas">${"⭐".repeat(estrellas)}${"☆".repeat(3-estrellas)}</div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p>`:""}
+      ${n.fin?`<div class="estrellas" aria-label="${estrellas} estrellas">${"★".repeat(estrellas)}<span>${"★".repeat(3-estrellas)}</span></div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p>`:""}
       <div class="opciones">${ops.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join("")}</div>
       ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${E.finales.length}/3</b></span></div>`:""}
     </div>`;
+  if(n.fin)sonido.exito();
   $$(".opciones button").forEach(b=>b.onclick=()=>{
     const o=ops[b.dataset.i];
+    sonido.clic();
     if(o.reinicio){E=nuevoEstado(E.finales);guardar();pinta();return}
     if(o.aliado)E.aliado=o.aliado;
     if(o.ir.startsWith("sala:"))ir("sala",o.ir.slice(5));else ir("historia",o.ir);
@@ -88,7 +96,7 @@ function vistaSala(id){
   const S=salas[id];
   app.innerHTML=`
     ${hud(S.nombre)}
-    <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}">${S.svg}</svg></div>
+    <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}</defs>${S.svg}${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/></svg></div>
     <p class="msg" id="msg">Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario.</p>
     <div class="mochila" id="mochila"></div>
     <div class="accion" id="accion"></div>
@@ -121,33 +129,36 @@ function pintaMochila(){
   E.mochila.forEach(id=>{
     const it=objetosMochila[id],b=document.createElement("button");
     b.textContent=`${it.emo} ${it.nom}`;b.setAttribute("aria-pressed",sel===id);
-    b.onclick=()=>{sel=sel===id?null:id;if(sel)decir(`Elegiste: ${it.nom}. Tocá un objeto para usarlo.`);pintaMochila()};
+    b.onclick=()=>{sonido.clic();sel=sel===id?null:id;if(sel)decir(`Elegiste: ${it.nom}. Tocá un objeto para usarlo.`);pintaMochila()};
     m.append(b);
   });
 }
 
 function tocaObjeto(id,nodo){
   const S=salas[E.sala],o=S.objetos[id];
+  sonido.clic();
   if(sel){
-    if(o.usa&&o.usa.item===sel){efectos[o.usa.fx](nodo)}else decir("Eso no sirve acá.");
+    if(o.usa&&o.usa.item===sel){efectos[o.usa.fx](nodo)}else{sonido.error();decir("Eso no sirve acá.")}
     sel=null;pintaMochila();return;
   }
   let t=o.txt;
-  if(id==="cofre"&&E.flags.cofre){t=o.txtAbierto;anota("Cofre: orden de los cristales en espiral, desde arriba a la izquierda, siguiendo las agujas del reloj.")}
+  if(id==="cofre"&&E.flags.cofre){t=o.txtAbierto;anota(NOTA_COFRE)}
   if(id==="lampara"&&E.flags.lente)t=o.txtLente;
   decir(t);
-  if(o.nota){anota(o.nota)}
+  if(o.nota)anota(o.nota);
   nodo.classList.add("vista");
 }
 
+const NOTA_COFRE="Cofre: orden de los cristales en espiral, desde arriba a la izquierda, siguiendo las agujas del reloj.";
 const efectos={
   abrirCofre(nodo){
     E.flags.cofre=true;quita("llave");nodo.classList.add("vista");$("#candado").setAttribute("fill","#6fe0b5");
-    decir(salas.lampara.objetos.cofre.txtAbierto);
-    anota("Cofre: orden de los cristales en espiral, desde arriba a la izquierda, siguiendo las agujas del reloj.");guardar();
+    sonido.exito();
+    decir(salas.lampara.objetos.cofre.txtAbierto);anota(NOTA_COFRE);guardar();
   },
   ponerLente(){
     E.flags.lente=true;quita("lente");$("#lenteLista").setAttribute("display","inline");
+    sonido.pista();
     decir(salas.lampara.objetos.lampara.txtLente);pintaAccion();guardar();
   }
 };
@@ -161,9 +172,10 @@ function restauraSala(id){
 function pedirPista(){
   const S=salas[E.sala],n=E.pistasSala[E.sala]||0;
   if(n>=S.ayudas.length){decir("Ya no quedan más pistas para esta sala.");return}
+  sonido.pista();
   decir(`${al().emo} ${al().nom}: «${S.ayudas[n]}»`);
   E.pistasSala[E.sala]=n+1;
-  if(n>0){E.penal++;$(".hud").outerHTML=hud(S.nombre)}
+  if(n>0){E.penal++;$(".hud").outerHTML=hud(S.nombre);enlazaHud()}
   guardar();
 }
 
@@ -171,7 +183,7 @@ function pintaAccion(){
   const S=salas[E.sala],a=$("#accion");
   if(S.tipo==="codigo"){
     a.innerHTML=`<button class="rueda" aria-label="Primer número">0</button><button class="rueda" aria-label="Segundo número">0</button><button class="rueda" aria-label="Tercer número">0</button><button class="boton primario" id="probar">Abrir candado</button>`;
-    $$(".rueda",a).forEach(r=>r.onclick=()=>{r.textContent=(+r.textContent+1)%10});
+    $$(".rueda",a).forEach(r=>r.onclick=()=>{sonido.clic();r.textContent=(+r.textContent+1)%10});
     $("#probar").onclick=()=>comprueba($$(".rueda",a).map(r=>r.textContent).join(""));
   }else if(S.tipo==="palabra"){
     a.innerHTML=`<input id="palabra" maxlength="12" autocomplete="off" aria-label="Palabra descifrada" placeholder="PALABRA"><button class="boton primario" id="probar">Descifrar</button>`;
@@ -181,15 +193,17 @@ function pintaAccion(){
   }else{
     if(!E.flags.lente){a.innerHTML="";return}
     const col={rojo:"#e0483c",azul:"#2a7de1",verde:"#2fb37a",amarillo:"#f0c230"};
-    a.innerHTML=`<div class="cristales">${Object.keys(col).map(c=>`<button class="cristal" data-c="${c}" style="background:${col[c]}" aria-label="Cristal ${c}"></button>`).join("")}</div><button class="boton" id="reiniciar">Reiniciar</button>`;
+    a.innerHTML=`<div class="cristales">${Object.keys(col).map(c=>`<button class="cristal" data-c="${c}" style="--c:${col[c]}" aria-label="Cristal ${c}"></button>`).join("")}</div><button class="boton" id="reiniciar">Reiniciar</button>`;
+    const notas={rojo:523,azul:659,verde:784,amarillo:1047};
     let pasos=[];
     $$(".cristal",a).forEach(b=>b.onclick=()=>{
       pasos.push(b.dataset.c);
       const i=pasos.length-1;
       if(pasos[i]!==S.secuencia[i]){
         a.classList.remove("tiembla");void a.offsetWidth;a.classList.add("tiembla");
-        pasos=[];decir("Ese no era el orden. Los cristales se apagaron: volvé a empezar.");return;
+        sonido.error();pasos=[];decir("Ese no era el orden. Los cristales se apagaron: volvé a empezar.");return;
       }
+      sonido.tono(notas[b.dataset.c]);
       decir(`Cristal ${pasos.length} de ${S.secuencia.length} encendido.`);
       if(pasos.length===S.secuencia.length)gana();
     });
@@ -201,6 +215,7 @@ function comprueba(intento){
   const S=salas[E.sala];
   if(intento===S.clave)return gana();
   const a=$("#accion");a.classList.remove("tiembla");void a.offsetWidth;a.classList.add("tiembla");
+  sonido.error();
   decir(S.tipo==="codigo"?"El candado no se mueve. Revisá las pistas y probá de nuevo.":"Esa no parece ser la palabra. Probá otra vez.");
 }
 
@@ -209,11 +224,10 @@ function gana(){
   decir(S.victoria);
   $$("#accion button,#accion input").forEach(x=>x.disabled=true);
   $("#btnPista").disabled=true;
-  if(E.sala==="lampara"){$("#luz").setAttribute("display","inline")}
+  if(E.sala==="lampara"){$("#luz").setAttribute("display","inline");sonido.luz()}else sonido.exito();
   (S.premio||[]).forEach(p=>{if(!E.mochila.includes(p))E.mochila.push(p)});
   pintaMochila();
-  const sig=S.sig;
-  setTimeout(()=>ir("historia",sig),2600);
+  setTimeout(()=>ir("historia",S.sig),E.sala==="lampara"?3600:2600);
 }
 
 pinta();
