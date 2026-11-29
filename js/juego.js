@@ -1,18 +1,29 @@
-const CLAVE_GUARDADO="faro_marea_v1";
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$("#app");
 
-const nuevoEstado=finales=>({pantalla:"titulo",nombre:"",genero:"a",arbol:{nodos:[],actual:-1},aliado:"",nodo:"",sala:"",mochila:[],diario:[],penal:0,pistasSala:{},flags:{},finales:finales||[]});
+/* Tres ranuras de partida; los finales y logros son de la jugadora y valen para todas */
+const claveDe=n=>n===1?"faro_marea_v1":`faro_marea_v1_${n}`;
+let ranura=1;
+// El almacenamiento puede no existir en vistas embebidas; el juego sigue sin él
+try{ranura=+localStorage.getItem("faro_ranura")||1}catch(_){}
+function eligeRanura(n){ranura=n;try{localStorage.setItem("faro_ranura",n)}catch(_){}}
+function cargar(n=ranura){
+  try{return JSON.parse(localStorage.getItem(claveDe(n)))}catch(_){return null}
+}
+const leeJson=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))||def}catch(_){return def}};
+const meta=leeJson("faro_meta",{finales:[...new Set(cargar(1)?.finales||[])],logros:[],visto:[]});
+const guardaMeta=()=>{try{localStorage.setItem("faro_meta",JSON.stringify(meta))}catch(_){}};
+const pref=leeJson("faro_ajustes",{grande:false,contraste:false,calma:false});
+const aplicaAjustes=()=>{for(const k of["grande","contraste","calma"])document.documentElement.classList.toggle(k,!!pref[k]);try{localStorage.setItem("faro_ajustes",JSON.stringify(pref))}catch(_){}};
+aplicaAjustes();
+
+const nuevoEstado=()=>({pantalla:"titulo",nombre:"",genero:"a",arbol:{nodos:[],actual:-1},aliado:"",nodo:"",sala:"",mochila:[],diario:[],penal:0,pistasSala:{},flags:{plus:meta.finales.length>=4},finales:[...meta.finales]});
 let E=nuevoEstado();
 let sel=null;
 
 function guardar(){
-  // El almacenamiento puede no existir en vistas embebidas; el juego sigue sin él
-  try{localStorage.setItem(CLAVE_GUARDADO,JSON.stringify(E))}catch(_){}
-}
-function cargar(){
-  try{return JSON.parse(localStorage.getItem(CLAVE_GUARDADO))}catch(_){return null}
+  try{localStorage.setItem(claveDe(ranura),JSON.stringify(E))}catch(_){}
 }
 
 const al=()=>aliados[E.aliado]||{emo:"🐦",nom:"tu amigo"};
@@ -146,9 +157,10 @@ function volverA(k){
   Object.assign(E,structuredClone(n.foto));
   E.arbol.actual=k;E.pantalla=n.p;sel=null;
   if(n.p==="historia")E.nodo=n.id;else E.sala=n.id;
+  meta.visto.includes("mapa")||meta.visto.push("mapa");guardaMeta();chequeaLogros();
   sonido.clic();guardar();muestra();
 }
-const sinMovimiento=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+const sinMovimiento=()=>pref.calma||matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 function maquina(el){
   const palabras=el.textContent.split(" ");
@@ -191,10 +203,11 @@ function chispas(nodo,n=9){
 
 function hud(izq){
   const extra=E.penal?` · pistas extra <b>${E.penal}</b>`:"";
-  return `<div class="hud"><span>${izq}</span><span class="hud-der">${E.aliado?`<span class="chip">${al().emo} ${al().nom}</span>`:""}${extra}<button class="chip" id="btnMapa" aria-label="Mapa de tu camino">🗺️ Mapa</button><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></span></div>`;
+  return `<div class="hud"><span>${izq}</span><span class="hud-der">${E.aliado?`<span class="chip">${al().emo} ${al().nom}</span>`:""}${extra}<button class="chip" id="btnMapa" aria-label="Mapa de tu camino">🗺️ Mapa</button><button class="chip" id="btnAjustes" aria-label="Ajustes">⚙️</button><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></span></div>`;
 }
 function enlazaHud(){
   const m=$("#btnMapa");if(m)m.onclick=abreMapa;
+  const aj=$("#btnAjustes");if(aj)aj.onclick=abreAjustes;
   const b=$("#btnSonido");
   if(b)b.onclick=()=>{const on=sonido.alternar();b.textContent=on?"🔊":"🔇";b.setAttribute("aria-pressed",on)};
 }
@@ -206,36 +219,48 @@ function pinta(){
   else if(E.pantalla==="historia")vistaHistoria(E.nodo);
   else vistaSala(E.sala);
   enlazaHud();
+  sonido.musica(musicaDe());
+  iniciaClima(E.pantalla==="sala"?salas[E.sala].clima:E.pantalla==="historia"?historia[E.nodo].clima:"");
 }
 
 function vistaTitulo(){
   const previo=cargar();
   const hay=previo&&previo.pantalla!=="titulo"&&previo.nombre;
+  const chips=[1,2,3].map(n=>{const g=cargar(n);return `<button class="chip ranura" data-r="${n}" aria-pressed="${n===ranura}">${n} · ${g&&g.nombre?g.nombre:"vacía"}</button>`}).join("");
   app.innerHTML=`
     <div class="arte">${escenas.titulo()}</div>
     <div class="tarjeta">
       <p class="cap">Una aventura con acertijos</p>
       <h1>El Faro de Isla Marea</h1>
       <p class="relato">El faro se apagó y el farero desapareció. Sólo vos podés descubrir qué pasó: resolvé salas llenas de acertijos, descifrá mensajes y decidí cómo termina la historia.</p>
+      <div class="ranuras" role="group" aria-label="Partida">${chips}</div>
       <label class="campo">¿Cómo te llamás?<input id="nombre" maxlength="16" autocomplete="off" value="${hay?previo.nombre:E.nombre}"></label>
-      <fieldset class="genero"><legend>Soy</legend><label><input type="radio" name="genero" value="a" checked><span>Niña</span></label><label><input type="radio" name="genero" value="o"><span>Niño</span></label></fieldset>
-      <button class="boton primario" id="empezar">Empezar aventura</button>
+      <fieldset class="genero"><legend>Soy</legend><label><input type="radio" name="genero" value="a" ${hay&&previo.genero==="o"?"":"checked"}><span>Niña</span></label><label><input type="radio" name="genero" value="o" ${hay&&previo.genero==="o"?"checked":""}><span>Niño</span></label></fieldset>
+      <button class="boton primario" id="empezar">${hay?"Empezar de nuevo en esta partida":"Empezar aventura"}</button>
       ${hay?`<button class="boton" id="seguir">Continuar como ${previo.nombre}</button>`:""}
-      <div class="pie"><span>Finales descubiertos: <b>${(previo?.finales||E.finales).length}/${TOTAL_FINALES}</b></span><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></div>
+      ${meta.finales.length>=4?'<p class="secreto">✨ Secretos del faro desbloqueados</p>':""}
+      <div class="pie"><span>Finales descubiertos: <b>${meta.finales.length}/${TOTAL_FINALES}</b></span><span class="hud-der"><button class="chip" id="btnLogros">🏅 Logros</button><button class="chip" id="btnAjustes" aria-label="Ajustes">⚙️</button><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></span></div>
     </div>`;
+  $$(".ranura").forEach(b=>b.onclick=()=>{sonido.clic();eligeRanura(+b.dataset.r);const n=$("#nombre").value;vistaTitulo();if(!cargar())$("#nombre").value=n});
+  $("#btnLogros").onclick=abreLogros;
   $("#empezar").onclick=()=>{
     const n=$("#nombre").value.trim();
     if(!n){$("#nombre").focus();return}
+    if(hay&&!confirm("Esto borra lo que llevás en esta partida. ¿Empezar de nuevo?"))return;
     sonido.iniciar();sonido.clic();
-    E=nuevoEstado(previo?.finales);E.nombre=n;E.genero=$("input[name=genero]:checked").value;ir("historia","inicio");
+    E=nuevoEstado();E.nombre=n;E.genero=$("input[name=genero]:checked").value;ir("historia","inicio");
   };
-  if(hay)$("#seguir").onclick=()=>{sonido.iniciar();sonido.clic();E=previo;pinta()};
+  if(hay)$("#seguir").onclick=()=>{sonido.iniciar();sonido.clic();E=previo;E.finales=[...new Set([...(E.finales||[]),...meta.finales])];E.flags.plus=E.flags.plus||meta.finales.length>=4;pinta()};
 }
 
 function vistaHistoria(id){
   const n=historia[id];
   const ops=(n.fin?[{t:"Jugar de nuevo",reinicio:true}]:n.ops).filter(o=>cumple(o));
-  if(n.fin&&!E.finales.includes(n.fin))E.finales.push(n.fin);
+  if(n.fin){
+    if(!E.finales.includes(n.fin))E.finales.push(n.fin);
+    if(!meta.finales.includes(n.fin))meta.finales.push(n.fin);
+    guardaMeta();
+  }
   if(n.pon)E.flags[n.pon]=true;
   if(n.nota&&!E.diario.includes(texto(n.nota)))E.diario.push(texto(n.nota));
   guardar();
@@ -243,20 +268,24 @@ function vistaHistoria(id){
   const rango=["","Equipo del faro","Aprendiz brillante",E.genero==="o"?"Maestro del faro":"Maestra del faro"][estrellas];
   app.innerHTML=`
     ${hud(texto(n.cap))}
-    <div class="arte">${escenas[n.arte]()}</div>
+    <div class="arte">${escenas[n.arte]()}${climaHTML(n.clima)}</div>
     <div class="tarjeta">
       <p class="cap">${n.fin?"Fin de la historia":"Historia"}</p>
       <div class="dialogo">${n.habla==="aliado"?retrato(E.aliado,n.animo):n.habla?retrato(n.habla,n.animo):""}<p class="relato" id="relato">${texto(n.txt)}</p></div>
       ${n.fin?`<div class="estrellas" aria-label="${estrellas} estrellas">${"★".repeat(estrellas)}<span>${"★".repeat(3-estrellas)}</span></div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p>`:""}
       <div class="opciones espera">${ops.map((o,i)=>`<button data-i="${i}">${o.ret?retrato(o.ret):""}<span>${texto(o.t)}</span></button>`).join("")}</div>
-      ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${E.finales.length}/${TOTAL_FINALES}</b></span></div>`:""}
+      ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${meta.finales.length}/${TOTAL_FINALES}</b></span><span class="hud-der"><button class="chip" id="btnLogros">🏅 Logros</button><button class="chip" id="btnCompartir">📸 Compartir</button></span></div>`:""}
     </div>`;
-  if(n.fin){sonido.exito();destello();confeti()}
+  if(n.fin){
+    sonido.exito();destello();confeti();
+    $("#btnLogros").onclick=abreLogros;$("#btnCompartir").onclick=()=>compartir(n);
+  }
+  chequeaLogros(!!n.fin);
   if(sinMovimiento())$(".opciones").classList.remove("espera");else maquina($("#relato"));
   $$(".opciones button").forEach(b=>b.onclick=()=>{
     const o=ops[b.dataset.i];
     sonido.clic();
-    if(o.reinicio){E=nuevoEstado(E.finales);guardar();pinta();return}
+    if(o.reinicio){E=nuevoEstado();guardar();pinta();return}
     if(o.aliado)E.aliado=o.aliado;
     if(o.pon)E.flags[o.pon]=true;
     if(o.lleva&&!E.mochila.includes(o.lleva))E.mochila.push(o.lleva);
@@ -268,7 +297,7 @@ function vistaSala(id){
   const S=salas[id];
   app.innerHTML=`
     ${hud(S.nombre)}
-    <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}<filter id="g-grano" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><radialGradient id="g-luzsala"><stop offset="0" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity=".34"/><stop offset="1" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity="0"/></radialGradient><linearGradient id="g-rayo-sala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></linearGradient></defs>${S.svg}<g class="rayosSala" aria-hidden="true"><polygon points="430,0 520,0 300,360 170,360" fill="url(#g-rayo-sala)"/><polygon points="540,0 600,0 460,360 380,360" fill="url(#g-rayo-sala)"/></g><rect width="640" height="360" filter="url(#g-grano)" opacity=".13" style="mix-blend-mode:multiply" aria-hidden="true"/><circle class="luzSala" cx="${(S.luz||[320,80])[0]}" cy="${(S.luz||[320,80])[1]}" r="260" fill="url(#g-luzsala)" style="mix-blend-mode:screen" aria-hidden="true"/>${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/><g id="fx"></g></svg></div>
+    <div class="escena">${climaHTML(S.clima)}<svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}<filter id="g-grano" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><radialGradient id="g-luzsala"><stop offset="0" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity=".34"/><stop offset="1" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity="0"/></radialGradient><linearGradient id="g-rayo-sala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></linearGradient></defs>${S.svg}<g class="rayosSala" aria-hidden="true"><polygon points="430,0 520,0 300,360 170,360" fill="url(#g-rayo-sala)"/><polygon points="540,0 600,0 460,360 380,360" fill="url(#g-rayo-sala)"/></g><rect width="640" height="360" filter="url(#g-grano)" opacity=".13" style="mix-blend-mode:multiply" aria-hidden="true"/><circle class="luzSala" cx="${(S.luz||[320,80])[0]}" cy="${(S.luz||[320,80])[1]}" r="260" fill="url(#g-luzsala)" style="mix-blend-mode:screen" aria-hidden="true"/>${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/><g id="fx"></g></svg></div>
     <p class="msg" id="msg">${S.faroAyuda&&E.flags.farol?"Tu farol alumbra los rincones oscuros: tenés una pista extra gratis en esta sala.":"Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario."}</p>
     <div class="mochila" id="mochila"></div>
     <div class="accion" id="accion"></div>
@@ -369,6 +398,8 @@ function pintaAccion(){
     const enviar=()=>comprueba($("#palabra").value.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().trim());
     $("#probar").onclick=enviar;
     $("#palabra").onkeydown=ev=>{if(ev.key==="Enter")enviar()};
+  }else if(S.tipo==="haz"){
+    juegoHaz(a);
   }else{
     if(S.tipo==="lampara"&&!E.flags.lente){a.innerHTML="";return}
     const piezas=S.piezas||[{id:"rojo",c:"#e0483c",n:523},{id:"azul",c:"#2a7de1",n:659},{id:"verde",c:"#2fb37a",n:784},{id:"amarillo",c:"#f0c230",n:1047}];
@@ -408,7 +439,7 @@ function gana(){
   if(E.sala==="lampara"){$("#luz").setAttribute("display","inline");sonido.luz()}else sonido.exito();
   if(S.pon)E.flags[S.pon]=true;
   (S.premio||[]).forEach(p=>{if(!E.mochila.includes(p))E.mochila.push(p)});
-  pintaMochila();
+  pintaMochila();chequeaLogros(false);
   const k=E.arbol.actual;
   setTimeout(()=>{if(E.arbol.actual===k)ir("historia",S.sig)},E.sala==="lampara"?3600:2600);
 }

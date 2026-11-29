@@ -182,3 +182,46 @@ h1{font:700 clamp(30px,6vw,50px)/1.08 var(--titulo);color:var(--oro);margin:0;le
 .confeti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:cae linear forwards}
 @keyframes cae{to{transform:translate(var(--d),105vh) rotate(var(--g))}}
 @media (prefers-reduced-motion:reduce){.luzSala,.retrato .parp{animation:none}}
+
+/* Clima, minijuego del haz, logros, ajustes y ranuras */
+.arte,.escena{position:relative}
+.clima{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lluvia{position:absolute;inset:-20% 0 0;background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(190,220,255,.35) 14px 15px);background-size:60px 60px;animation:llueve .45s linear infinite;opacity:.55}
+@keyframes llueve{to{background-position:-24px 60px}}
+.relampago{position:absolute;inset:0;background:#e8f1ff;opacity:0}
+.relampago.on{animation:rayo 1s ease-out}
+@keyframes rayo{0%{opacity:0}6%{opacity:.75}12%{opacity:.1}20%{opacity:.55}100%{opacity:0}}
+.clima.niebla i{position:absolute;left:-30%;width:90%;height:38%;border-radius:50%;background:radial-gradient(closest-side,rgba(207,227,245,.32),transparent);animation:bruma 26s linear infinite alternate}
+.clima.niebla i:nth-child(1){top:42%}
+.clima.niebla i:nth-child(2){top:58%;animation-duration:34s;animation-delay:-10s}
+.clima.niebla i:nth-child(3){top:28%;animation-duration:42s;animation-delay:-20s;opacity:.7}
+@keyframes bruma{to{transform:translateX(75%)}}
+.hazUI{display:flex;gap:12px;align-items:center;width:100%}
+.hazUI .boton{touch-action:none;user-select:none;min-width:96px}
+.medidor{flex:1;height:18px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--linea);overflow:hidden}
+.medidor i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c230,#ffe9a8)}
+#hazG{touch-action:none}
+.aviso{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:30;background:linear-gradient(#ffe08a,#f0b94a);color:#3a2410;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:aviso 3.2s ease forwards}
+@keyframes aviso{0%{transform:translateY(-70px);opacity:0}10%,85%{transform:none;opacity:1}100%{transform:translateY(-70px);opacity:0}}
+dialog.logros{max-height:86vh;overflow:auto}
+.coleccion{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:8px}
+.coleccion li{display:grid;gap:2px;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.14);opacity:.6}
+.coleccion li.ok{opacity:1;background:rgba(240,194,48,.2);border:1px solid rgba(240,194,48,.4)}
+.coleccion span{font-size:14px}
+.logros h3{margin:14px 0 4px}.logros small{opacity:.7}
+.secreto{margin:6px 0;font-size:14px;color:var(--luz)}
+
+.ajuste{display:flex;gap:12px;align-items:center;padding:10px 0;font-size:17px}
+.ajuste input{width:22px;height:22px}
+.ranuras{display:flex;gap:8px;flex-wrap:wrap}
+.ranura[aria-pressed=true]{background:var(--luz);color:#2a1a04;border-color:transparent;font-weight:700}
+html.grande .relato,html.grande .msg{font-size:23px}
+html.grande .opciones button,html.grande .boton{font-size:20px}
+html.grande .chip,html.grande .hud,html.grande .diario,html.grande .mochila,html.grande .mochila button{font-size:17px}
+html.contraste{--texto:#fff;--suave:#e4ecf7;--linea:rgba(255,255,255,.55)}
+html.contraste .relato,html.contraste .msg{color:#fff}
+html.contraste body{background:#000}
+html.contraste .tarjeta,html.contraste .msg{background:#0a0a0a}
+html.calma *,html.calma *::before,html.calma *::after{animation:none!important;transition:none!important}
+html.calma .arte .cielo,html.calma .arte .nubes,html.calma .arte .lomas,html.calma .luzSala,html.calma .rayosSala{translate:none}
+@media (max-width:480px){.hazUI .boton{min-width:78px;padding:12px 10px}.hud-der{flex-wrap:wrap;justify-content:flex-end}}
