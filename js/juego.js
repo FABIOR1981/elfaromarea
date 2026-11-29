@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$("#app");
 
-const nuevoEstado=finales=>({pantalla:"titulo",nombre:"",genero:"a",aliado:"",nodo:"",sala:"",mochila:[],diario:[],penal:0,pistasSala:{},flags:{},finales:finales||[]});
+const nuevoEstado=finales=>({pantalla:"titulo",nombre:"",genero:"a",arbol:{nodos:[],actual:-1},aliado:"",nodo:"",sala:"",mochila:[],diario:[],penal:0,pistasSala:{},flags:{},finales:finales||[]});
 let E=nuevoEstado();
 let sel=null;
 
@@ -18,15 +18,62 @@ function cargar(){
 const al=()=>aliados[E.aliado]||{emo:"🐦",nom:"tu amigo"};
 const texto=s=>s.replaceAll("{farero}",E.genero==="o"?"farero":"farera").replaceAll("{La}",E.genero==="o"?"El":"La").replaceAll("{elque}",E.genero==="o"?"el que":"la que").replaceAll("{n}",E.nombre||"Aprendiz").replaceAll("{al}",al().nom);
 const TOTAL_FINALES=Object.values(historia).filter(n=>n.fin).length;
-const cumple=o=>!o.si||o.si.split("&").every(f=>f[0]==="!"?!E.flags[f.slice(1)]:E.flags[f]);
+const cumple=(o,fl=E.flags)=>!o.si||o.si.split("&").every(f=>f[0]==="!"?!fl[f.slice(1)]:fl[f]);
 
 function ir(pantalla,id){
+  registra(pantalla,id);
   E.pantalla=pantalla;
   if(pantalla==="historia")E.nodo=id;
   if(pantalla==="sala"){E.sala=id;sel=null}
   guardar();
+  muestra();
+}
+function muestra(){
   const cambia=()=>{pinta();window.scrollTo({top:0})};
   if(document.startViewTransition&&!sinMovimiento())document.startViewTransition(cambia);else cambia();
+}
+
+/* Árbol del camino: cada etapa guarda una foto del estado para poder volver y elegir distinto */
+const foto=()=>structuredClone({aliado:E.aliado,mochila:E.mochila,diario:E.diario,penal:E.penal,pistasSala:E.pistasSala,flags:E.flags});
+function registra(pantalla,id){
+  const A=E.arbol;
+  let n=A.nodos.find(x=>x.padre===A.actual&&x.p===pantalla&&x.id===id);
+  if(n)n.foto=foto();else{n={k:A.nodos.length,p:pantalla,id,padre:A.actual,foto:foto()};A.nodos.push(n)}
+  A.actual=n.k;
+}
+const etiqueta=n=>n.p==="sala"?salas[n.id].nombre:texto(historia[n.id].cap);
+function sinExplorar(n){
+  const h=n.p==="historia"&&historia[n.id];
+  if(!h||h.fin||!h.ops)return 0;
+  const fl={...n.foto.flags};if(h.pon)fl[h.pon]=true;
+  const destinos=E.arbol.nodos.filter(x=>x.padre===n.k).map(x=>x.p==="sala"?`sala:${x.id}`:x.id);
+  return h.ops.filter(o=>cumple(o,fl)&&!destinos.includes(o.ir)).length;
+}
+function ramaHTML(k,enlace=false){
+  const n=E.arbol.nodos[k],hijos=E.arbol.nodos.filter(x=>x.padre===k);
+  const fin=n.p==="historia"&&historia[n.id].fin,aqui=k===E.arbol.actual,sin=sinExplorar(n);
+  const fila=`<li${enlace?' class="enl"':""}><button class="paso${aqui?" aqui":""}${fin?" final":""}" data-k="${k}"${aqui?' aria-current="step"':""}><span aria-hidden="true">${n.p==="sala"?"🗝️":fin?"⭐":"📖"}</span>${etiqueta(n)}</button>${sin?`<span class="sin">${sin} camino${sin>1?"s":""} sin explorar</span>`:""}`;
+  if(hijos.length===1&&!sin)return `${fila}</li>${ramaHTML(hijos[0].k,true)}`;
+  return `${fila}${hijos.length?`<ul>${hijos.map(h=>ramaHTML(h.k)).join("")}</ul>`:""}</li>`;
+}
+function abreMapa(){
+  sonido.clic();
+  const d=document.createElement("dialog");d.className="mapa";
+  d.innerHTML=`<h2>Tu camino</h2><p>Tocá una etapa para volver ahí y elegir distinto. Lo que hiciste después se deshace.</p><div class="arbolBox"><ul class="arbol">${E.arbol.nodos.filter(n=>n.padre<0).map(n=>ramaHTML(n.k)).join("")}</ul></div><button class="boton" id="cerrarMapa">Cerrar</button>`;
+  document.body.append(d);d.showModal();
+  d.addEventListener("close",()=>d.remove());
+  $("#cerrarMapa",d).onclick=()=>d.close();
+  d.onclick=ev=>{if(ev.target===d)d.close()};
+  $$(".paso",d).forEach(b=>b.onclick=()=>{d.close();volverA(+b.dataset.k)});
+  $(".aqui",d)?.scrollIntoView({block:"center"});
+}
+function volverA(k){
+  const n=E.arbol.nodos[k];
+  if(k===E.arbol.actual)return;
+  Object.assign(E,structuredClone(n.foto));
+  E.arbol.actual=k;E.pantalla=n.p;sel=null;
+  if(n.p==="historia")E.nodo=n.id;else E.sala=n.id;
+  sonido.clic();guardar();muestra();
 }
 const sinMovimiento=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -63,14 +110,17 @@ function chispas(nodo,n=9){
 
 function hud(izq){
   const extra=E.penal?` · pistas extra <b>${E.penal}</b>`:"";
-  return `<div class="hud"><span>${izq}</span><span class="hud-der">${E.aliado?`<span class="chip">${al().emo} ${al().nom}</span>`:""}${extra}<button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></span></div>`;
+  return `<div class="hud"><span>${izq}</span><span class="hud-der">${E.aliado?`<span class="chip">${al().emo} ${al().nom}</span>`:""}${extra}<button class="chip" id="btnMapa" aria-label="Mapa de tu camino">🗺️ Mapa</button><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></span></div>`;
 }
 function enlazaHud(){
+  const m=$("#btnMapa");if(m)m.onclick=abreMapa;
   const b=$("#btnSonido");
   if(b)b.onclick=()=>{const on=sonido.alternar();b.textContent=on?"🔊":"🔇";b.setAttribute("aria-pressed",on)};
 }
 
 function pinta(){
+  E.arbol||=nuevoEstado().arbol;
+  if(E.pantalla!=="titulo"&&E.arbol.actual<0)registra(E.pantalla,E.pantalla==="historia"?E.nodo:E.sala);
   if(E.pantalla==="titulo")vistaTitulo();
   else if(E.pantalla==="historia")vistaHistoria(E.nodo);
   else vistaSala(E.sala);
@@ -103,7 +153,7 @@ function vistaTitulo(){
 
 function vistaHistoria(id){
   const n=historia[id];
-  const ops=(n.fin?[{t:"Jugar de nuevo",reinicio:true}]:n.ops).filter(cumple);
+  const ops=(n.fin?[{t:"Jugar de nuevo",reinicio:true}]:n.ops).filter(o=>cumple(o));
   if(n.fin&&!E.finales.includes(n.fin))E.finales.push(n.fin);
   if(n.pon)E.flags[n.pon]=true;
   if(n.nota&&!E.diario.includes(texto(n.nota)))E.diario.push(texto(n.nota));
@@ -278,7 +328,8 @@ function gana(){
   if(S.pon)E.flags[S.pon]=true;
   (S.premio||[]).forEach(p=>{if(!E.mochila.includes(p))E.mochila.push(p)});
   pintaMochila();
-  setTimeout(()=>ir("historia",S.sig),E.sala==="lampara"?3600:2600);
+  const k=E.arbol.actual;
+  setTimeout(()=>{if(E.arbol.actual===k)ir("historia",S.sig)},E.sala==="lampara"?3600:2600);
 }
 
 pinta();
