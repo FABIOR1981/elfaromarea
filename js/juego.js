@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$("#app");
 
-const nuevoEstado=finales=>({pantalla:"titulo",nombre:"",aliado:"",nodo:"",sala:"",mochila:[],diario:[],penal:0,pistasSala:{},flags:{},finales:finales||[]});
+const nuevoEstado=finales=>({pantalla:"titulo",nombre:"",genero:"a",aliado:"",nodo:"",sala:"",mochila:[],diario:[],penal:0,pistasSala:{},flags:{},finales:finales||[]});
 let E=nuevoEstado();
 let sel=null;
 
@@ -16,7 +16,7 @@ function cargar(){
 }
 
 const al=()=>aliados[E.aliado]||{emo:"🐦",nom:"tu amigo"};
-const texto=s=>s.replaceAll("{n}",E.nombre||"Aprendiz").replaceAll("{al}",al().nom);
+const texto=s=>s.replaceAll("{farero}",E.genero==="o"?"farero":"farera").replaceAll("{La}",E.genero==="o"?"El":"La").replaceAll("{elque}",E.genero==="o"?"el que":"la que").replaceAll("{n}",E.nombre||"Aprendiz").replaceAll("{al}",al().nom);
 const TOTAL_FINALES=Object.values(historia).filter(n=>n.fin).length;
 const cumple=o=>!o.si||o.si.split("&").every(f=>E.flags[f]);
 
@@ -55,6 +55,7 @@ function vistaTitulo(){
       <h1>El Faro de Isla Marea</h1>
       <p class="relato">El faro se apagó y el farero desapareció. Sólo vos podés descubrir qué pasó: resolvé tres salas, descifrá mensajes y decidí cómo termina la historia.</p>
       <label class="campo">¿Cómo te llamás?<input id="nombre" maxlength="16" autocomplete="off" value="${hay?previo.nombre:E.nombre}"></label>
+      <fieldset class="genero"><legend>Soy</legend><label><input type="radio" name="genero" value="a" checked><span>Niña</span></label><label><input type="radio" name="genero" value="o"><span>Niño</span></label></fieldset>
       <button class="boton primario" id="empezar">Empezar aventura</button>
       ${hay?`<button class="boton" id="seguir">Continuar como ${previo.nombre}</button>`:""}
       <div class="pie"><span>Finales descubiertos: <b>${(previo?.finales||E.finales).length}/${TOTAL_FINALES}</b></span><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></div>
@@ -63,7 +64,7 @@ function vistaTitulo(){
     const n=$("#nombre").value.trim();
     if(!n){$("#nombre").focus();return}
     sonido.iniciar();sonido.clic();
-    E=nuevoEstado(previo?.finales);E.nombre=n;ir("historia","inicio");
+    E=nuevoEstado(previo?.finales);E.nombre=n;E.genero=$("input[name=genero]:checked").value;ir("historia","inicio");
   };
   if(hay)$("#seguir").onclick=()=>{sonido.iniciar();sonido.clic();E=previo;pinta()};
 }

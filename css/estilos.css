@@ -92,3 +92,11 @@ h1{font:700 clamp(30px,6vw,50px)/1.08 var(--titulo);color:var(--oro);margin:0;le
 .rayos{animation:pulso 2.6s ease-in-out infinite}
 @keyframes pulso{50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+
+.genero{border:0;padding:0;margin:0;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--suave)}
+.genero legend{float:left;margin-right:10px;padding:0}
+.genero label{cursor:pointer}
+.genero input{position:absolute;opacity:0}
+.genero span{display:inline-block;padding:9px 20px;border-radius:999px;border:1px solid var(--linea);color:var(--texto);font-weight:600}
+.genero input:checked+span{background:var(--oro,#e8b84a);color:#10131c;border-color:transparent}
+.genero input:focus-visible+span{outline:2px solid var(--texto);outline-offset:2px}

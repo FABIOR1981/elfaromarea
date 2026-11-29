@@ -13,7 +13,7 @@ const objetosMochila={
 const historia={
   inicio:{
     arte:"faroApagado",cap:"Capítulo 1 · La luz se apagó",
-    txt:"{n}, aprendiz de farera en la Isla Marea, hace tres noches que la lámpara del faro no enciende. Los barcos pescan a ciegas y el farero Anselmo desapareció dejando todo bajo llave. En la puerta te esperan dos amigos: la gaviota Pepa, que ve todo desde arriba, y Brújula, un gato que siempre encuentra el camino. ¿Con quién vas?",
+    txt:"{n}, aprendiz de {farero} en la Isla Marea, hace tres noches que la lámpara del faro no enciende. Los barcos pescan a ciegas y el farero Anselmo desapareció dejando todo bajo llave. En la puerta te esperan dos amigos: la gaviota Pepa, que ve todo desde arriba, y Brújula, un gato que siempre encuentra el camino. ¿Con quién vas?",
     ops:[{t:"Ir con la gaviota Pepa",aliado:"pepa",ir:"taller_intro"},{t:"Ir con el gato Brújula",aliado:"brujula",ir:"taller_intro"}]
   },
   taller_intro:{
@@ -63,15 +63,15 @@ const historia={
     arte:"faroEncendido",cap:"La luz vuelve",
     txt:"El haz de luz barre el mar y los barcos giran hacia el puerto, uno por uno. Sobre la mesa encontrás una última carta de Anselmo: «Si estás leyendo esto, el faro ya tiene quien lo cuide. Ahora decidí qué hacer con él.»",
     ops:[
-      {t:"Quedarte como farera de la isla",ir:"f_farera"},
+      {t:"Quedarte como {farero} de la isla",ir:"f_farera"},
       {t:"Convertir el faro en una escuela de navegantes",ir:"f_escuela"},
       {t:"Salir en bote a buscar a Anselmo",ir:"f_viaje"},
       {t:"Seguir la pista del diario hasta la cueva secreta",si:"diario",ir:"f_secreto"},
       {t:"Esperar a Bruma en las rocas y atraparlo con la cuerda",si:"diario&cuerda",ir:"f_captura"}
     ]
   },
-  f_farera:{arte:"faroAmanecer",cap:"Final 1 · La farera de Isla Marea",fin:1,
-    txt:"Te quedás en la isla. Cada noche subís la escalera, encendés la lámpara y saludás a los barcos que pasan. Con los años, el puerto te llama «la que nunca falla». Seguís guardando la carta de Anselmo, por si algún día vuelve."},
+  f_farera:{arte:"faroAmanecer",cap:"Final 1 · {La} {farero} de Isla Marea",fin:1,
+    txt:"Te quedás en la isla. Cada noche subís la escalera, encendés la lámpara y saludás a los barcos que pasan. Con los años, el puerto te llama «{elque} nunca falla». Seguís guardando la carta de Anselmo, por si algún día vuelve."},
   f_escuela:{arte:"escuela",cap:"Final 2 · La escuela del faro",fin:2,
     txt:"Convertís la biblioteca en un aula. Los cifrados, los candados y las lámparas se vuelven clases, y chicos de toda la costa vienen a aprender a navegar. En la entrada hay un cartel: «Aquí se aprende mirando con cuidado»."},
   f_viaje:{arte:"viaje",cap:"Final 3 · Rumbo a lo desconocido",fin:3,
