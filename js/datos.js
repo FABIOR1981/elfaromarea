@@ -5,7 +5,9 @@ const aliados={
 
 const objetosMochila={
   llave:{nom:"Llave de bronce",emo:"🗝️"},
-  lente:{nom:"Lente del faro",emo:"💠"}
+  lente:{nom:"Lente del faro",emo:"💠"},
+  farol:{nom:"Farol",emo:"🏮"},
+  cuerda:{nom:"Cuerda",emo:"🪢"}
 };
 
 const historia={
@@ -16,18 +18,46 @@ const historia={
   },
   taller_intro:{
     arte:"puertaFaro",cap:"El taller del farero",
-    txt:"{al} te guía hasta el taller. Todo está cerrado con un candado de tres números. «El farero siempre dejaba las pistas a la vista», dice {al}. Va a hacer falta mirar con cuidado.",
-    ops:[{t:"Entrar al taller",ir:"sala:taller"}]
+    txt:"{al} te guía hasta el taller. Todo está cerrado con un candado de tres números. «El farero siempre dejaba las pistas a la vista», dice {al}. En la puerta cuelgan dos cosas de Anselmo, pero sólo podés llevarte una. ¿Cuál elegís?",
+    ops:[
+      {t:"Llevar el farol: alumbra los rincones oscuros",lleva:"farol",pon:"farol",ir:"sala:taller"},
+      {t:"Llevar la cuerda: sirve para trepar",lleva:"cuerda",pon:"cuerda",ir:"sala:taller"}
+    ]
   },
   cap2:{
     arte:"biblioteca",cap:"Capítulo 2 · El mensaje en clave",
-    txt:"La llave de bronce abre la puerta de la biblioteca del faro. Sobre la pizarra hay un mensaje de Anselmo, pero está escrito en clave: «Para que sólo lo lea quien merece el faro», escribió. Afuera, el viento empieza a silbar.",
-    ops:[{t:"Entrar a la biblioteca",ir:"sala:biblioteca"}]
+    txt:"La llave de bronce abre la puerta de la biblioteca del faro. Sobre la pizarra hay un mensaje de Anselmo, pero está escrito en clave: «Para que sólo lo lea quien merece el faro», escribió. Detrás del estante de la izquierda ves una rendija: parece un pasadizo. ¿Qué hacés primero?",
+    ops:[
+      {t:"Ir directo a la pizarra",ir:"sala:biblioteca"},
+      {t:"Explorar el pasadizo secreto",ir:"pasadizo"}
+    ]
+  },
+  pasadizo:{
+    arte:"pasadizo",cap:"El pasadizo secreto",
+    pon:"diario",nota:"Diario de Anselmo: el Capitán Bruma quiere la lente del faro.",
+    txt:"El pasadizo es estrecho y huele a sal. Al fondo hay una caja con un diario de Anselmo. Una de las últimas páginas dice: «El Capitán Bruma quiere la lente del faro. Si me sigue, la esconderé donde sólo un buen lector pueda encontrarla.» {al} te mira en silencio. Guardás el diario y volvés a la biblioteca.",
+    ops:[{t:"Volver a la pizarra",ir:"sala:biblioteca"}]
   },
   cap3:{
     arte:"torre",cap:"Capítulo 3 · La lámpara",
-    txt:"La lente brilla en tus manos. Arriba, en la sala de la lámpara, el mecanismo espera. Por la ventana ves luces de barcos moviéndose despacio en la oscuridad. Queda poco tiempo.",
+    txt:"La lente brilla en tus manos. Arriba, en la sala de la lámpara, el mecanismo espera. Por la ventana ves luces de barcos moviéndose despacio en la oscuridad. Queda poco tiempo. ¿Cómo subís?",
+    ops:[
+      {t:"Subir por la escalera interior",ir:"sala:lampara"},
+      {t:"Mandar a {al} a explorar la sala primero",ir:"explora"},
+      {t:"Trepar con la cuerda por fuera de la torre",si:"cuerda",ir:"cuerda_cap3"}
+    ]
+  },
+  explora:{
+    arte:"torre",cap:"{al} se adelanta",
+    nota:"{al} exploró: hay un cofre con candado, un vitral de colores y la lámpara sin lente.",
+    txt:"{al} sube primero y vuelve enseguida: «Arriba hay un cofre con candado y un vitral de cuatro colores. Y el centro de la lámpara está vacío, esperando la lente.» Tomás nota y subís con esa ventaja.",
     ops:[{t:"Subir a la sala de la lámpara",ir:"sala:lampara"}]
+  },
+  cuerda_cap3:{
+    arte:"torre",cap:"Por fuera de la torre",
+    nota:"Visto desde la torre: un bote con las luces apagadas rodea la isla.",
+    txt:"Atás la cuerda a la baranda y trepás por fuera. Desde arriba ves, rodeando la isla con las luces apagadas, un bote desconocido. «Ése no es un pescador», susurra {al}. Seguís subiendo hasta la ventana de la sala de la lámpara.",
+    ops:[{t:"Entrar por la ventana",ir:"sala:lampara"}]
   },
   luz:{
     arte:"faroEncendido",cap:"La luz vuelve",
@@ -35,7 +65,9 @@ const historia={
     ops:[
       {t:"Quedarte como farera de la isla",ir:"f_farera"},
       {t:"Convertir el faro en una escuela de navegantes",ir:"f_escuela"},
-      {t:"Salir en bote a buscar a Anselmo",ir:"f_viaje"}
+      {t:"Salir en bote a buscar a Anselmo",ir:"f_viaje"},
+      {t:"Seguir la pista del diario hasta la cueva secreta",si:"diario",ir:"f_secreto"},
+      {t:"Esperar a Bruma en las rocas y atraparlo con la cuerda",si:"diario&cuerda",ir:"f_captura"}
     ]
   },
   f_farera:{arte:"faroAmanecer",cap:"Final 1 · La farera de Isla Marea",fin:1,
@@ -43,7 +75,11 @@ const historia={
   f_escuela:{arte:"escuela",cap:"Final 2 · La escuela del faro",fin:2,
     txt:"Convertís la biblioteca en un aula. Los cifrados, los candados y las lámparas se vuelven clases, y chicos de toda la costa vienen a aprender a navegar. En la entrada hay un cartel: «Aquí se aprende mirando con cuidado»."},
   f_viaje:{arte:"viaje",cap:"Final 3 · Rumbo a lo desconocido",fin:3,
-    txt:"Subís a un bote con {al}. En el horizonte, entre la niebla, titila una luz que no es de ningún faro. Alguien allá también deja pistas. Esto recién empieza."}
+    txt:"Subís a un bote con {al}. En el horizonte, entre la niebla, titila una luz que no es de ningún faro. Alguien allá también deja pistas. Esto recién empieza."},
+  f_secreto:{arte:"secreto",cap:"Final 4 · El secreto de Anselmo",fin:4,
+    txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió para proteger la lente del Capitán Bruma. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche, los tres encienden juntos el faro."},
+  f_captura:{arte:"captura",cap:"Final 5 · La cuerda justa",fin:5,
+    txt:"Con el diario sabés dónde va a anclar el Capitán Bruma. Esperás en las rocas y, cuando su bote pasa sin luces, lanzás la cuerda y lo enganchás de la proa. El puerto entero sale a aplaudir. Desde la cueva aparece Anselmo: «Sabía que eras vos.»"}
 };
 
 /* Materiales compartidos por las salas: bronce, madera, vidrio, luz cálida, viñeta y sombra */

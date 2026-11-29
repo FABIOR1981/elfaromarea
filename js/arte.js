@@ -98,7 +98,29 @@ function bibliotecaVentana(){
   </svg>`;
 }
 
+function pasadizoSVG(){
+  return `<svg viewBox="0 0 880 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un pasadizo de piedra iluminado por antorchas">
+  <defs>
+    <radialGradient id="p-fondo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#b0742f"/><stop offset="1" stop-color="#2a1a10"/></radialGradient>
+    <radialGradient id="p-llama"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="p-vineta" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+  </defs>
+  <rect width="880" height="260" fill="#0a0e1a"/>
+  <polygon points="0,0 330,70 330,190 0,260" fill="#1b2438"/><polygon points="880,0 550,70 550,190 880,260" fill="#161e30"/>
+  <polygon points="0,0 880,0 550,70 330,70" fill="#0f1522"/><polygon points="0,260 330,190 550,190 880,260" fill="#2a1d15"/>
+  <rect x="330" y="70" width="220" height="120" fill="url(#p-fondo)"/>
+  <g stroke="#070b14" stroke-width="2" opacity=".6"><path d="M0 70L330 100M0 130L330 130M0 190L330 160M880 70L550 100M880 130L550 130M880 190L550 160M120 0V220M240 0V200"/></g>
+  <g><circle cx="140" cy="120" r="70" fill="url(#p-llama)"/><rect x="134" y="120" width="12" height="40" fill="#5a3a22"/><path class="llama" d="M140 120Q128 102 140 82Q152 102 140 120Z" fill="#ffd25e"/></g>
+  <g><circle cx="740" cy="120" r="70" fill="url(#p-llama)"/><rect x="734" y="120" width="12" height="40" fill="#5a3a22"/><path class="llama" d="M740 120Q728 102 740 82Q752 102 740 120Z" fill="#ffd25e"/></g>
+  <g transform="translate(440 214)"><path d="M-28 0Q-14 -10 0 -6V10Q-14 4 -28 14Z" fill="#6b4a2a"/><path d="M0 -6Q14 -10 28 0V14Q14 4 0 10Z" fill="#5a3d22"/></g>
+  <rect width="880" height="260" fill="url(#p-vineta)"/></svg>`;
+}
+const cueva=`<path d="M690 262V190Q690 144 744 144T808 190V262Z" fill="#06101c"/><ellipse cx="750" cy="218" rx="28" ry="34" fill="#ffcf7a" opacity=".55"/>`;
+
 const escenas={
+  pasadizo:pasadizoSVG,
+  secreto:()=>cuadro("amanecer",{alt:"Un bote al amanecer frente a una cueva escondida",sol:[300,176,30],barcos:[[500,204,1.5]],extra:cueva,sem:14}),
+  captura:()=>cuadro("mar",{alt:"Dos botes en la noche frente a las rocas",barcos:[[330,206,1.2],[600,200,1.6]],luna:[760,60,20],sem:27}),
   titulo:()=>cuadro("noche",{alt:"Un faro encendido en una isla, de noche",luna:[170,66,26],faro:{x:640,y:212,s:1.15,lit:true},barcos:[[300,196,.55],[420,192,.4]],niebla:true,sem:3}),
   faroApagado:()=>cuadro("noche",{alt:"El faro apagado entre la niebla",luna:[150,74,24],faro:{x:620,y:212,s:1.2,lit:false},barcos:[[320,194,.5]],niebla:true,sem:9}),
   puertaFaro:()=>cuadro("noche",{alt:"La puerta iluminada del faro",faro:{x:440,y:238,s:1.1,lit:false,puerta:true},niebla:true,sem:11}),

@@ -17,6 +17,8 @@ function cargar(){
 
 const al=()=>aliados[E.aliado]||{emo:"🐦",nom:"tu amigo"};
 const texto=s=>s.replaceAll("{n}",E.nombre||"Aprendiz").replaceAll("{al}",al().nom);
+const TOTAL_FINALES=Object.values(historia).filter(n=>n.fin).length;
+const cumple=o=>!o.si||o.si.split("&").every(f=>E.flags[f]);
 
 function ir(pantalla,id){
   E.pantalla=pantalla;
@@ -55,7 +57,7 @@ function vistaTitulo(){
       <label class="campo">¿Cómo te llamás?<input id="nombre" maxlength="16" autocomplete="off" value="${hay?previo.nombre:E.nombre}"></label>
       <button class="boton primario" id="empezar">Empezar aventura</button>
       ${hay?`<button class="boton" id="seguir">Continuar como ${previo.nombre}</button>`:""}
-      <div class="pie"><span>Finales descubiertos: <b>${(previo?.finales||E.finales).length}/3</b></span><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></div>
+      <div class="pie"><span>Finales descubiertos: <b>${(previo?.finales||E.finales).length}/${TOTAL_FINALES}</b></span><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></div>
     </div>`;
   $("#empezar").onclick=()=>{
     const n=$("#nombre").value.trim();
@@ -68,19 +70,22 @@ function vistaTitulo(){
 
 function vistaHistoria(id){
   const n=historia[id];
-  const ops=n.fin?[{t:"Jugar de nuevo",reinicio:true}]:n.ops;
-  if(n.fin&&!E.finales.includes(n.fin)){E.finales.push(n.fin);guardar()}
+  const ops=(n.fin?[{t:"Jugar de nuevo",reinicio:true}]:n.ops).filter(cumple);
+  if(n.fin&&!E.finales.includes(n.fin))E.finales.push(n.fin);
+  if(n.pon)E.flags[n.pon]=true;
+  if(n.nota&&!E.diario.includes(texto(n.nota)))E.diario.push(texto(n.nota));
+  guardar();
   const estrellas=E.penal===0?3:E.penal<=3?2:1;
   const rango=["","Equipo del faro","Aprendiz brillante","Maestra del faro"][estrellas];
   app.innerHTML=`
-    ${hud(n.cap)}
+    ${hud(texto(n.cap))}
     <div class="arte">${escenas[n.arte]()}</div>
     <div class="tarjeta">
       <p class="cap">${n.fin?"Fin de la historia":"Historia"}</p>
       <p class="relato">${texto(n.txt)}</p>
       ${n.fin?`<div class="estrellas" aria-label="${estrellas} estrellas">${"★".repeat(estrellas)}<span>${"★".repeat(3-estrellas)}</span></div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p>`:""}
-      <div class="opciones">${ops.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join("")}</div>
-      ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${E.finales.length}/3</b></span></div>`:""}
+      <div class="opciones">${ops.map((o,i)=>`<button data-i="${i}">${texto(o.t)}</button>`).join("")}</div>
+      ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${E.finales.length}/${TOTAL_FINALES}</b></span></div>`:""}
     </div>`;
   if(n.fin)sonido.exito();
   $$(".opciones button").forEach(b=>b.onclick=()=>{
@@ -88,6 +93,8 @@ function vistaHistoria(id){
     sonido.clic();
     if(o.reinicio){E=nuevoEstado(E.finales);guardar();pinta();return}
     if(o.aliado)E.aliado=o.aliado;
+    if(o.pon)E.flags[o.pon]=true;
+    if(o.lleva&&!E.mochila.includes(o.lleva))E.mochila.push(o.lleva);
     if(o.ir.startsWith("sala:"))ir("sala",o.ir.slice(5));else ir("historia",o.ir);
   });
 }
@@ -97,7 +104,7 @@ function vistaSala(id){
   app.innerHTML=`
     ${hud(S.nombre)}
     <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}</defs>${S.svg}${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/></svg></div>
-    <p class="msg" id="msg">Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario.</p>
+    <p class="msg" id="msg">${id==="lampara"&&E.flags.farol?"Tu farol alumbra los rincones oscuros: tenés una pista extra gratis en esta sala.":"Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario."}</p>
     <div class="mochila" id="mochila"></div>
     <div class="accion" id="accion"></div>
     <div class="barra">
@@ -175,7 +182,8 @@ function pedirPista(){
   sonido.pista();
   decir(`${al().emo} ${al().nom}: «${S.ayudas[n]}»`);
   E.pistasSala[E.sala]=n+1;
-  if(n>0){E.penal++;$(".hud").outerHTML=hud(S.nombre);enlazaHud()}
+  const libres=1+(E.sala==="lampara"&&E.flags.farol?1:0);
+  if(n>=libres){E.penal++;$(".hud").outerHTML=hud(S.nombre);enlazaHud()}
   guardar();
 }
 
