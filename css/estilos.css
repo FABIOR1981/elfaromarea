@@ -1,0 +1,67 @@
+/* Mundo marino nocturno: azul profundo, luz de farol ámbar y una sola nota de coral */
+:root{
+  --noche:#0a1424; --mar:#12283f; --panel:#172d47; --linea:#2c4a6b;
+  --texto:#f3ecdc; --suave:#9fb6cf; --luz:#ffc857; --coral:#ff7a6b; --ok:#6fe0b5;
+  --titulo:"Josefin Sans",system-ui,sans-serif; --relato:"Merienda",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--noche);color:var(--texto);font-family:var(--titulo);line-height:1.5}
+#app{max-width:880px;margin:0 auto;padding:16px 16px 56px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,.obj:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 2px 12px;font-size:14px;color:var(--suave);letter-spacing:.08em;text-transform:uppercase}
+.hud b{color:var(--luz);font-weight:700}
+.chip{background:var(--panel);border:1px solid var(--linea);border-radius:999px;padding:3px 12px;text-transform:none;letter-spacing:0;color:var(--texto)}
+
+/* Título y relato */
+.arte{height:230px;border-radius:20px 20px 0 0;display:flex;justify-content:center;align-items:center;gap:14px;font-size:58px;position:relative;overflow:hidden}
+.arte span{animation:flota 4.5s ease-in-out infinite}
+.arte span:nth-child(2n){animation-delay:-2.2s}
+@keyframes flota{50%{transform:translateY(-8px)}}
+.arte.faro::after{content:"";position:absolute;top:30px;left:50%;width:520px;height:120px;margin-left:-20px;background:linear-gradient(90deg,rgba(255,200,87,.5),transparent);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);transform-origin:0 50%;animation:barrido 6s ease-in-out infinite alternate}
+@keyframes barrido{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.tarjeta{background:var(--panel);border:1px solid var(--linea);border-radius:0 0 20px 20px;padding:22px 24px 26px;display:grid;gap:16px}
+.cap{margin:0;color:var(--luz);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.relato{margin:0;font-family:var(--relato);font-size:18px;line-height:1.7;animation:entra .6s}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;letter-spacing:.02em}
+.opciones{display:grid;gap:10px}
+.opciones button,.boton{text-align:left;font-size:17px;color:var(--texto);background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.55);border-radius:14px;padding:13px 16px;transition:background .2s}
+.opciones button:hover,.boton:hover{background:rgba(255,200,87,.25)}
+.boton.primario{background:var(--luz);color:#2a1d00;font-weight:700;border-color:var(--luz);text-align:center}
+.boton.primario:hover{background:#ffd77f}
+.campo{display:grid;gap:6px;font-size:14px;color:var(--suave)}
+.campo input{font:600 18px var(--titulo);padding:12px 14px;border-radius:12px;border:1px solid var(--linea);background:var(--noche);color:var(--texto)}
+.pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--suave)}
+.estrellas{font-size:34px;letter-spacing:6px}
+
+/* Salas */
+.escena{border-radius:20px;overflow:hidden;border:1px solid var(--linea);background:var(--mar)}
+.escena svg{display:block;width:100%;height:auto}
+.obj{cursor:pointer}
+.obj .halo{fill:none;stroke:var(--luz);stroke-width:4;opacity:0;transition:opacity .2s}
+.obj:hover .halo,.obj:focus .halo{opacity:.7}
+.obj.vista .halo{stroke:var(--ok);stroke-dasharray:6 5;opacity:.45}
+.msg{min-height:58px;margin:12px 0 0;background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:12px 16px;font-family:var(--relato);font-size:16px;line-height:1.6}
+.mochila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;min-height:42px;font-size:14px;color:var(--suave)}
+.mochila button{background:var(--panel);color:var(--texto);border:1px solid var(--linea);border-radius:12px;padding:8px 14px;font-size:15px}
+.mochila button[aria-pressed="true"]{border-color:var(--luz);background:rgba(255,200,87,.2)}
+.accion{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.rueda{width:58px;height:72px;background:var(--noche);border:2px solid var(--luz);color:var(--luz);font:700 34px "Special Elite",monospace;border-radius:12px}
+.accion input{font:700 22px "Special Elite",monospace;letter-spacing:.2em;text-transform:uppercase;width:min(260px,100%);padding:12px 14px;border-radius:12px;border:2px solid var(--luz);background:var(--noche);color:var(--luz)}
+.cristales{display:flex;gap:10px}
+.cristal{width:60px;height:60px;border-radius:14px;border:3px solid rgba(255,255,255,.7)}
+.cristal:active{transform:scale(.94)}
+.tiembla{animation:tiembla .4s}
+@keyframes tiembla{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.barra{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.barra .boton{padding:10px 16px;font-size:15px}
+.diario{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:8px 14px;font-size:14px}
+.diario summary{cursor:pointer;font-weight:600}
+.diario ul{margin:8px 0 4px;padding-left:18px;color:var(--suave)}
+.rayos{animation:pulso 2.4s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.65}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}

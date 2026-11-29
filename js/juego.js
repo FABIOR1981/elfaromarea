@@ -1,0 +1,219 @@
+const CLAVE_GUARDADO="faro_marea_v1";
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$("#app");
+
+const nuevoEstado=finales=>({pantalla:"titulo",nombre:"",aliado:"",nodo:"",sala:"",mochila:[],diario:[],penal:0,pistasSala:{},flags:{},finales:finales||[]});
+let E=nuevoEstado();
+let sel=null;
+
+function guardar(){
+  // El almacenamiento puede no existir en vistas embebidas; el juego sigue sin él
+  try{localStorage.setItem(CLAVE_GUARDADO,JSON.stringify(E))}catch(_){}
+}
+function cargar(){
+  try{return JSON.parse(localStorage.getItem(CLAVE_GUARDADO))}catch(_){return null}
+}
+
+const al=()=>aliados[E.aliado]||{emo:"🐦",nom:"tu amigo"};
+const texto=s=>s.replaceAll("{n}",E.nombre||"Aprendiz").replaceAll("{al}",al().nom);
+
+function ir(pantalla,id){
+  E.pantalla=pantalla;
+  if(pantalla==="historia")E.nodo=id;
+  if(pantalla==="sala"){E.sala=id;sel=null}
+  guardar();
+  pinta();
+  window.scrollTo({top:0});
+}
+
+function hud(izq){
+  const extra=E.penal?` · pistas extra <b>${E.penal}</b>`:"";
+  return `<div class="hud"><span>${izq}</span><span>${E.aliado?`<span class="chip">${al().emo} ${al().nom}</span>`:""}${extra}</span></div>`;
+}
+
+function pinta(){
+  if(E.pantalla==="titulo")return vistaTitulo();
+  if(E.pantalla==="historia")return vistaHistoria(E.nodo);
+  if(E.pantalla==="sala")return vistaSala(E.sala);
+}
+
+function vistaTitulo(){
+  const previo=cargar();
+  const hay=previo&&previo.pantalla!=="titulo"&&previo.nombre;
+  app.innerHTML=`
+    <div class="arte faro" style="background:linear-gradient(#050a16,#10284a 70%,#0d3a3f)"><span>🌊</span><span>🗼</span><span>🌙</span></div>
+    <div class="tarjeta">
+      <p class="cap">Una aventura con acertijos</p>
+      <h1>El Faro de Isla Marea</h1>
+      <p class="relato">El faro se apagó y el farero desapareció. Sólo vos podés descubrir qué pasó: resolvé tres salas, descifrá mensajes y decidí cómo termina la historia.</p>
+      <label class="campo">¿Cómo te llamás?<input id="nombre" maxlength="16" autocomplete="off" value="${hay?previo.nombre:E.nombre}"></label>
+      <button class="boton primario" id="empezar">Empezar aventura</button>
+      ${hay?`<button class="boton" id="seguir">Continuar como ${previo.nombre}</button>`:""}
+      <div class="pie"><span>Finales descubiertos: <b>${(previo?.finales||E.finales).length}/3</b></span></div>
+    </div>`;
+  $("#empezar").onclick=()=>{
+    const n=$("#nombre").value.trim();
+    if(!n){$("#nombre").focus();return}
+    E=nuevoEstado(previo?.finales);E.nombre=n;ir("historia","inicio");
+  };
+  if(hay)$("#seguir").onclick=()=>{E=previo;pinta()};
+}
+
+function vistaHistoria(id){
+  const n=historia[id];
+  const ops=n.fin?[{t:"Jugar de nuevo",reinicio:true}]:n.ops;
+  if(n.fin&&!E.finales.includes(n.fin)){E.finales.push(n.fin);guardar()}
+  const estrellas=E.penal===0?3:E.penal<=3?2:1;
+  const rango=["","Equipo del faro","Aprendiz brillante","Maestra del faro"][estrellas];
+  app.innerHTML=`
+    ${hud(n.cap)}
+    <div class="arte ${n.faro?"faro":""}" style="background:${n.fondo}">${n.arte.map(a=>`<span>${a}</span>`).join("")}</div>
+    <div class="tarjeta">
+      <p class="cap">${n.fin?"Fin de la historia":"Historia"}</p>
+      <p class="relato">${texto(n.txt)}</p>
+      ${n.fin?`<div class="estrellas" aria-label="${estrellas} estrellas">${"⭐".repeat(estrellas)}${"☆".repeat(3-estrellas)}</div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p>`:""}
+      <div class="opciones">${ops.map((o,i)=>`<button data-i="${i}">${o.t}</button>`).join("")}</div>
+      ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${E.finales.length}/3</b></span></div>`:""}
+    </div>`;
+  $$(".opciones button").forEach(b=>b.onclick=()=>{
+    const o=ops[b.dataset.i];
+    if(o.reinicio){E=nuevoEstado(E.finales);guardar();pinta();return}
+    if(o.aliado)E.aliado=o.aliado;
+    if(o.ir.startsWith("sala:"))ir("sala",o.ir.slice(5));else ir("historia",o.ir);
+  });
+}
+
+function vistaSala(id){
+  const S=salas[id];
+  app.innerHTML=`
+    ${hud(S.nombre)}
+    <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}">${S.svg}</svg></div>
+    <p class="msg" id="msg">Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario.</p>
+    <div class="mochila" id="mochila"></div>
+    <div class="accion" id="accion"></div>
+    <div class="barra">
+      <button class="boton" id="btnPista">💡 Pedir pista</button>
+      <details class="diario"><summary>Diario (<span id="nDiario">${E.diario.length}</span>)</summary><ul id="diario"></ul></details>
+    </div>`;
+  pintaDiario();pintaMochila();pintaAccion();restauraSala(id);
+  $$(".obj").forEach(o=>{
+    const toca=()=>tocaObjeto(o.dataset.id,o);
+    o.onclick=toca;
+    o.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();toca()}};
+    if(E.diario.some(d=>d.startsWith(S.objetos[o.dataset.id].nom+":")))o.classList.add("vista");
+  });
+  $("#btnPista").onclick=pedirPista;
+}
+
+const decir=t=>{$("#msg").textContent=t};
+function anota(t){
+  if(!t||E.diario.includes(t))return;
+  E.diario.push(t);guardar();pintaDiario();
+}
+function pintaDiario(){
+  $("#diario").innerHTML=E.diario.map(d=>`<li>${d}</li>`).join("")||"<li>Todavía no anotaste nada.</li>";
+  $("#nDiario").textContent=E.diario.length;
+}
+function pintaMochila(){
+  const m=$("#mochila");
+  m.innerHTML=E.mochila.length?"Mochila: ":"Mochila vacía";
+  E.mochila.forEach(id=>{
+    const it=objetosMochila[id],b=document.createElement("button");
+    b.textContent=`${it.emo} ${it.nom}`;b.setAttribute("aria-pressed",sel===id);
+    b.onclick=()=>{sel=sel===id?null:id;if(sel)decir(`Elegiste: ${it.nom}. Tocá un objeto para usarlo.`);pintaMochila()};
+    m.append(b);
+  });
+}
+
+function tocaObjeto(id,nodo){
+  const S=salas[E.sala],o=S.objetos[id];
+  if(sel){
+    if(o.usa&&o.usa.item===sel){efectos[o.usa.fx](nodo)}else decir("Eso no sirve acá.");
+    sel=null;pintaMochila();return;
+  }
+  let t=o.txt;
+  if(id==="cofre"&&E.flags.cofre){t=o.txtAbierto;anota("Cofre: orden de los cristales en espiral, desde arriba a la izquierda, siguiendo las agujas del reloj.")}
+  if(id==="lampara"&&E.flags.lente)t=o.txtLente;
+  decir(t);
+  if(o.nota){anota(o.nota)}
+  nodo.classList.add("vista");
+}
+
+const efectos={
+  abrirCofre(nodo){
+    E.flags.cofre=true;quita("llave");nodo.classList.add("vista");$("#candado").setAttribute("fill","#6fe0b5");
+    decir(salas.lampara.objetos.cofre.txtAbierto);
+    anota("Cofre: orden de los cristales en espiral, desde arriba a la izquierda, siguiendo las agujas del reloj.");guardar();
+  },
+  ponerLente(){
+    E.flags.lente=true;quita("lente");$("#lenteLista").setAttribute("display","inline");
+    decir(salas.lampara.objetos.lampara.txtLente);pintaAccion();guardar();
+  }
+};
+function quita(item){E.mochila=E.mochila.filter(i=>i!==item)}
+function restauraSala(id){
+  if(id!=="lampara")return;
+  if(E.flags.cofre)$("#candado").setAttribute("fill","#6fe0b5");
+  if(E.flags.lente)$("#lenteLista").setAttribute("display","inline");
+}
+
+function pedirPista(){
+  const S=salas[E.sala],n=E.pistasSala[E.sala]||0;
+  if(n>=S.ayudas.length){decir("Ya no quedan más pistas para esta sala.");return}
+  decir(`${al().emo} ${al().nom}: «${S.ayudas[n]}»`);
+  E.pistasSala[E.sala]=n+1;
+  if(n>0){E.penal++;$(".hud").outerHTML=hud(S.nombre)}
+  guardar();
+}
+
+function pintaAccion(){
+  const S=salas[E.sala],a=$("#accion");
+  if(S.tipo==="codigo"){
+    a.innerHTML=`<button class="rueda" aria-label="Primer número">0</button><button class="rueda" aria-label="Segundo número">0</button><button class="rueda" aria-label="Tercer número">0</button><button class="boton primario" id="probar">Abrir candado</button>`;
+    $$(".rueda",a).forEach(r=>r.onclick=()=>{r.textContent=(+r.textContent+1)%10});
+    $("#probar").onclick=()=>comprueba($$(".rueda",a).map(r=>r.textContent).join(""));
+  }else if(S.tipo==="palabra"){
+    a.innerHTML=`<input id="palabra" maxlength="12" autocomplete="off" aria-label="Palabra descifrada" placeholder="PALABRA"><button class="boton primario" id="probar">Descifrar</button>`;
+    const enviar=()=>comprueba($("#palabra").value.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().trim());
+    $("#probar").onclick=enviar;
+    $("#palabra").onkeydown=ev=>{if(ev.key==="Enter")enviar()};
+  }else{
+    if(!E.flags.lente){a.innerHTML="";return}
+    const col={rojo:"#e0483c",azul:"#2a7de1",verde:"#2fb37a",amarillo:"#f0c230"};
+    a.innerHTML=`<div class="cristales">${Object.keys(col).map(c=>`<button class="cristal" data-c="${c}" style="background:${col[c]}" aria-label="Cristal ${c}"></button>`).join("")}</div><button class="boton" id="reiniciar">Reiniciar</button>`;
+    let pasos=[];
+    $$(".cristal",a).forEach(b=>b.onclick=()=>{
+      pasos.push(b.dataset.c);
+      const i=pasos.length-1;
+      if(pasos[i]!==S.secuencia[i]){
+        a.classList.remove("tiembla");void a.offsetWidth;a.classList.add("tiembla");
+        pasos=[];decir("Ese no era el orden. Los cristales se apagaron: volvé a empezar.");return;
+      }
+      decir(`Cristal ${pasos.length} de ${S.secuencia.length} encendido.`);
+      if(pasos.length===S.secuencia.length)gana();
+    });
+    $("#reiniciar").onclick=()=>{pasos=[];decir("Empezás la secuencia de nuevo.")};
+  }
+}
+
+function comprueba(intento){
+  const S=salas[E.sala];
+  if(intento===S.clave)return gana();
+  const a=$("#accion");a.classList.remove("tiembla");void a.offsetWidth;a.classList.add("tiembla");
+  decir(S.tipo==="codigo"?"El candado no se mueve. Revisá las pistas y probá de nuevo.":"Esa no parece ser la palabra. Probá otra vez.");
+}
+
+function gana(){
+  const S=salas[E.sala];
+  decir(S.victoria);
+  $$("#accion button,#accion input").forEach(x=>x.disabled=true);
+  $("#btnPista").disabled=true;
+  if(E.sala==="lampara"){$("#luz").setAttribute("display","inline")}
+  (S.premio||[]).forEach(p=>{if(!E.mochila.includes(p))E.mochila.push(p)});
+  pintaMochila();
+  const sig=S.sig;
+  setTimeout(()=>ir("historia",sig),2600);
+}
+
+pinta();
