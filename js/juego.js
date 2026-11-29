@@ -62,7 +62,7 @@ function lineas(t,max=15){
 
 /* Carta náutica: cada etapa es una isla; los caminos sin explorar son burbujas con "?" */
 function cartaSVG(){
-  const N=E.arbol.nodos,DX=124,DY=104,pos={},fantasmas=[];
+  const N=E.arbol.nodos,DX=118,DY=92,pos={},fantasmas=[];
   let col=0,prof=0;
   const hijos=k=>N.filter(x=>x.padre===k);
   const rec=(k,d)=>{
@@ -96,7 +96,7 @@ function cartaSVG(){
     </g>`;
   }).join("");
   const rosa=`<g transform="translate(${W-46} 46)" opacity=".5" fill="#6f4a1f"><circle r="17" fill="none" stroke="#6f4a1f" stroke-width="1.5"/><path d="M0 -26L5 -5L26 0L5 5L0 26L-5 5L-26 0L-5 -5Z"/><text y="-30" text-anchor="middle" font-size="10" font-family="Cinzel,serif" font-weight="700">N</text></g>`;
-  return `<svg class="carta" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa de tu camino">
+  return `<svg class="carta" style="max-width:${W}px;max-height:${H}px" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa de tu camino">
     <defs>
       <radialGradient id="c-historia" cx="35%" cy="30%"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#4a8ec0"/></radialGradient>
       <radialGradient id="c-sala" cx="35%" cy="30%"><stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#c8913a"/></radialGradient>
@@ -117,7 +117,6 @@ function abreMapa(){
     const va=()=>{d.close();volverA(+g.dataset.k)};
     g.onclick=va;g.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();va()}};
   });
-  $(".isla.aqui",d)?.scrollIntoView({block:"center",inline:"center"});
 }
 function volverA(k){
   const n=E.arbol.nodos[k];

@@ -143,12 +143,12 @@ h1{font:700 clamp(30px,6vw,50px)/1.08 var(--titulo);color:var(--oro);margin:0;le
 @keyframes gota{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(150px);opacity:0}}
 
 /* Mapa del camino */
-.mapa{width:min(640px,94vw);max-height:90vh;margin:auto;background:#0e1c32;color:var(--texto);border:1px solid var(--linea);border-radius:20px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.mapa{width:min(760px,96vw);max-height:94vh;margin:auto;background:#0e1c32;color:var(--texto);border:1px solid var(--linea);border-radius:20px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .mapa::backdrop{background:rgba(2,6,14,.72)}
 .mapa h2{margin:0 0 6px;font:700 24px var(--titulo);color:var(--oro);letter-spacing:.04em}
 .mapa>p{margin:0 0 14px;color:var(--suave);font-size:15px}
-.pergamino{max-height:58vh;overflow:auto;border-radius:14px;border:3px solid #6f4a1f;background:radial-gradient(ellipse at 50% 40%,#f3e3b4,#dcc58c 75%,#c8aa6c);box-shadow:inset 0 0 40px rgba(111,74,31,.45)}
-.carta{display:block;margin:0 auto;max-width:none}
+.pergamino{height:min(66vh,680px);display:grid;place-items:center;padding:8px;overflow:hidden;border-radius:14px;border:3px solid #6f4a1f;background:radial-gradient(ellipse at 50% 40%,#f3e3b4,#dcc58c 75%,#c8aa6c);box-shadow:inset 0 0 40px rgba(111,74,31,.45)}
+.carta{display:block;width:100%;height:100%}
 .sendero{fill:none;stroke:#7a4f1b;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9;animation:marcha 2.4s linear infinite}
 .sendero.dudoso{stroke-opacity:.45}
 @keyframes marcha{to{stroke-dashoffset:-22}}
@@ -162,3 +162,4 @@ h1{font:700 clamp(30px,6vw,50px)/1.08 var(--titulo);color:var(--oro);margin:0;le
 .signo{font:700 22px var(--titulo);fill:#7a4f1b}
 .leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:13px;color:var(--suave)}
 .mapa .boton{margin-top:14px;width:100%}
+.isla:focus,.isla:focus-visible{outline:none}
