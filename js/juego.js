@@ -49,23 +49,75 @@ function sinExplorar(n){
   const destinos=E.arbol.nodos.filter(x=>x.padre===n.k).map(x=>x.p==="sala"?`sala:${x.id}`:x.id);
   return h.ops.filter(o=>cumple(o,fl)&&!destinos.includes(o.ir)).length;
 }
-function ramaHTML(k,enlace=false){
-  const n=E.arbol.nodos[k],hijos=E.arbol.nodos.filter(x=>x.padre===k);
-  const fin=n.p==="historia"&&historia[n.id].fin,aqui=k===E.arbol.actual,sin=sinExplorar(n);
-  const fila=`<li${enlace?' class="enl"':""}><button class="paso${aqui?" aqui":""}${fin?" final":""}" data-k="${k}"${aqui?' aria-current="step"':""}><span aria-hidden="true">${n.p==="sala"?"🗝️":fin?"⭐":"📖"}</span>${etiqueta(n)}</button>${sin?`<span class="sin">${sin} camino${sin>1?"s":""} sin explorar</span>`:""}`;
-  if(hijos.length===1&&!sin)return `${fila}</li>${ramaHTML(hijos[0].k,true)}`;
-  return `${fila}${hijos.length?`<ul>${hijos.map(h=>ramaHTML(h.k)).join("")}</ul>`:""}</li>`;
+const corto=t=>t.includes("·")?t.split("·").slice(1).join("·").trim():t;
+function lineas(t,max=15){
+  const L=[""];
+  for(const w of t.split(" ")){
+    const probar=`${L.at(-1)} ${w}`.trim();
+    if(probar.length<=max||!L.at(-1))L[L.length-1]=probar;else L.push(w);
+  }
+  if(L.length>2){L.length=2;L[1]=`${L[1].slice(0,max-1)}…`}
+  return L.map(l=>l.length>max?`${l.slice(0,max-1)}…`:l);
+}
+
+/* Carta náutica: cada etapa es una isla; los caminos sin explorar son burbujas con "?" */
+function cartaSVG(){
+  const N=E.arbol.nodos,DX=124,DY=104,pos={},fantasmas=[];
+  let col=0,prof=0;
+  const hijos=k=>N.filter(x=>x.padre===k);
+  const rec=(k,d)=>{
+    prof=Math.max(prof,d);
+    const xs=hijos(k).map(h=>rec(h.k,d+1)),sin=sinExplorar(N[k]);
+    for(let i=0;i<sin;i++){fantasmas.push({k,x:col,d:d+1});xs.push(col++);prof=Math.max(prof,d+1)}
+    const x=xs.length?xs.reduce((a,b)=>a+b)/xs.length:col++;
+    pos[k]={x,d};return x;
+  };
+  N.filter(n=>n.padre<0).forEach(n=>rec(n.k,0));
+  const W=Math.max(col,2)*DX+30,H=(prof+1)*DY+90;
+  const px=(x,d)=>30+DX/2+x*DX+(d?Math.sin(d*1.4)*13:0),py=d=>60+d*DY;
+  const curva=(a,b)=>`M${a.x} ${a.y}C${a.x} ${a.y+DY*.5} ${b.x} ${b.y-DY*.5} ${b.x} ${b.y}`;
+  const P=k=>({x:px(pos[k].x,pos[k].d),y:py(pos[k].d)});
+  const caminos=N.filter(n=>n.padre>=0).map(n=>`<path class="sendero" d="${curva(P(n.padre),P(n.k))}"/>`).join("")
+    +fantasmas.map(f=>`<path class="sendero dudoso" d="${curva(P(f.k),{x:px(f.x,f.d),y:py(f.d)})}"/>`).join("");
+  const dudas=fantasmas.map(f=>`<g transform="translate(${px(f.x,f.d)} ${py(f.d)})" aria-hidden="true"><circle r="19" class="duda"/><text class="signo" y="7" text-anchor="middle">?</text></g>`).join("");
+  const islas=N.map(n=>{
+    const {x,y}=P(n.k),fin=n.p==="historia"&&historia[n.id].fin,aqui=n.k===E.arbol.actual;
+    const tipo=n.p==="sala"?"sala":fin?"final":"historia",ico={sala:"🗝️",final:"⭐",historia:"📖"}[tipo];
+    const et=etiqueta(n),ls=lineas(corto(et));
+    return `<g class="isla ${tipo}${aqui?" aqui":""}" data-k="${n.k}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${et}"${aqui?' aria-current="step"':""}>
+      <title>${et}</title>
+      ${aqui?'<circle class="ola-aqui" r="31"/>':""}
+      <ellipse cy="22" rx="24" ry="6" fill="#000" opacity=".18"/>
+      <circle r="23" fill="url(#c-${tipo})" stroke="#4a2f0d" stroke-width="3"/>
+      <circle r="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+      <text class="icono" y="7" text-anchor="middle">${ico}</text>
+      ${aqui?'<text class="barco" y="-30" text-anchor="middle">⛵</text>':""}
+      <text class="et" y="42" text-anchor="middle">${ls.map((l,i)=>`<tspan x="0" dy="${i?14:0}">${l}</tspan>`).join("")}</text>
+    </g>`;
+  }).join("");
+  const rosa=`<g transform="translate(${W-46} 46)" opacity=".5" fill="#6f4a1f"><circle r="17" fill="none" stroke="#6f4a1f" stroke-width="1.5"/><path d="M0 -26L5 -5L26 0L5 5L0 26L-5 5L-26 0L-5 -5Z"/><text y="-30" text-anchor="middle" font-size="10" font-family="Cinzel,serif" font-weight="700">N</text></g>`;
+  return `<svg class="carta" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa de tu camino">
+    <defs>
+      <radialGradient id="c-historia" cx="35%" cy="30%"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#4a8ec0"/></radialGradient>
+      <radialGradient id="c-sala" cx="35%" cy="30%"><stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#c8913a"/></radialGradient>
+      <radialGradient id="c-final" cx="35%" cy="30%"><stop offset="0" stop-color="#e3d4ff"/><stop offset="1" stop-color="#7a5ad0"/></radialGradient>
+    </defs>${rosa}${caminos}${dudas}${islas}</svg>`;
 }
 function abreMapa(){
   sonido.clic();
   const d=document.createElement("dialog");d.className="mapa";
-  d.innerHTML=`<h2>Tu camino</h2><p>Tocá una etapa para volver ahí y elegir distinto. Lo que hiciste después se deshace.</p><div class="arbolBox"><ul class="arbol">${E.arbol.nodos.filter(n=>n.padre<0).map(n=>ramaHTML(n.k)).join("")}</ul></div><button class="boton" id="cerrarMapa">Cerrar</button>`;
+  d.innerHTML=`<h2>Tu camino</h2><p>Tocá una isla para volver ahí y elegir distinto. Lo que hiciste después se deshace.</p><div class="pergamino">${cartaSVG()}</div>
+    <p class="leyenda"><span>📖 historia</span><span>🗝️ sala</span><span>⭐ final</span><span>⛵ estás acá</span><span>? sin explorar</span></p>
+    <button class="boton" id="cerrarMapa">Cerrar</button>`;
   document.body.append(d);d.showModal();
   d.addEventListener("close",()=>d.remove());
   $("#cerrarMapa",d).onclick=()=>d.close();
   d.onclick=ev=>{if(ev.target===d)d.close()};
-  $$(".paso",d).forEach(b=>b.onclick=()=>{d.close();volverA(+b.dataset.k)});
-  $(".aqui",d)?.scrollIntoView({block:"center"});
+  $$(".isla",d).forEach(g=>{
+    const va=()=>{d.close();volverA(+g.dataset.k)};
+    g.onclick=va;g.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();va()}};
+  });
+  $(".isla.aqui",d)?.scrollIntoView({block:"center",inline:"center"});
 }
 function volverA(k){
   const n=E.arbol.nodos[k];
