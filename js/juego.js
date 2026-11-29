@@ -60,31 +60,53 @@ function lineas(t,max=15){
   return L.map(l=>l.length>max?`${l.slice(0,max-1)}…`:l);
 }
 
-/* Carta náutica: cada etapa es una isla; los caminos sin explorar son burbujas con "?" */
+/* Carta náutica: cada etapa es una isla; los caminos sin explorar son burbujas con "?".
+   Los pasos de transición se omiten y el árbol se parte en bandas para aprovechar todo el pergamino. */
 function cartaSVG(){
-  const N=E.arbol.nodos,DX=118,DY=92,pos={},fantasmas=[];
-  let col=0,prof=0;
-  const hijos=k=>N.filter(x=>x.padre===k);
+  const N=E.arbol.nodos,DX=108,DY=84;
+  const cw=Math.min(760,innerWidth*.96)-60,ch=Math.min(innerHeight*.66,680)-20;
+  const hijosReales=k=>N.filter(x=>x.padre===k);
+  const clave=n=>n.padre<0||n.p==="sala"||n.k===E.arbol.actual||(n.p==="historia"&&historia[n.id].fin)||hijosReales(n.k).length!==1||sinExplorar(n)>0;
+  const kept=N.filter(clave).map(n=>n.k),esK=new Set(kept);
+  const abuelo=k=>{let p=N[k].padre;while(p>=0&&!esK.has(p))p=N[p].padre;return p};
+  const padreK={};kept.forEach(k=>padreK[k]=abuelo(k));
+  const hijosK=k=>kept.filter(x=>padreK[x]===k);
+  const pos={},dudosos={};let col=0,prof=0;
   const rec=(k,d)=>{
     prof=Math.max(prof,d);
-    const xs=hijos(k).map(h=>rec(h.k,d+1)),sin=sinExplorar(N[k]);
-    for(let i=0;i<sin;i++){fantasmas.push({k,x:col,d:d+1});xs.push(col++);prof=Math.max(prof,d+1)}
+    const xs=hijosK(k).map(h=>rec(h,d+1));
+    dudosos[k]=sinExplorar(N[k]);
     const x=xs.length?xs.reduce((a,b)=>a+b)/xs.length:col++;
     pos[k]={x,d};return x;
   };
-  N.filter(n=>n.padre<0).forEach(n=>rec(n.k,0));
-  const W=Math.max(col,2)*DX+30,H=(prof+1)*DY+90;
-  const px=(x,d)=>30+DX/2+x*DX+(d?Math.sin(d*1.4)*13:0),py=d=>60+d*DY;
-  const curva=(a,b)=>`M${a.x} ${a.y}C${a.x} ${a.y+DY*.5} ${b.x} ${b.y-DY*.5} ${b.x} ${b.y}`;
+  kept.filter(k=>padreK[k]<0).forEach(k=>rec(k,0));
+  const items=[...kept.map(k=>pos[k]),...kept.filter(k=>dudosos[k]).map(k=>({x:pos[k].x+.75,d:pos[k].d}))];
+  const probar=K=>{
+    const bandas=Math.ceil((prof+1)/K),off=[];let acc=0;
+    for(let b=0;b<bandas;b++){
+      const xs=items.filter(i=>Math.floor(i.d/K)===b).map(i=>i.x);
+      const mn=xs.length?Math.min(...xs):0,mx=xs.length?Math.max(...xs):0;
+      off[b]=acc-mn;acc+=mx-mn+1.5;
+    }
+    const W=Math.max(acc-.5,2)*DX+30,H=Math.min(K,prof+1)*DY+90;
+    return {K,off,W,H,esc:Math.min(cw/W,ch/H)};
+  };
+  let mejor=probar(prof+1);
+  for(let K=3;K<=prof;K++){const c=probar(K);if(c.esc>mejor.esc*1.02)mejor=c}
+  const {K,off,W,H,esc}=mejor;
+  const fs=Math.min(16,Math.max(12.5,11/Math.min(esc,1))),maxc=Math.max(9,Math.floor(DX*.95/(fs*.56)));
+  const px=(x,d)=>30+DX/2+(x+off[Math.floor(d/K)])*DX+(d%K?Math.sin(d*1.4)*12:0),py=d=>60+(d%K)*DY;
   const P=k=>({x:px(pos[k].x,pos[k].d),y:py(pos[k].d)});
-  const caminos=N.filter(n=>n.padre>=0).map(n=>`<path class="sendero" d="${curva(P(n.padre),P(n.k))}"/>`).join("")
-    +fantasmas.map(f=>`<path class="sendero dudoso" d="${curva(P(f.k),{x:px(f.x,f.d),y:py(f.d)})}"/>`).join("");
-  const dudas=fantasmas.map(f=>`<g transform="translate(${px(f.x,f.d)} ${py(f.d)})" aria-hidden="true"><circle r="19" class="duda"/><text class="signo" y="7" text-anchor="middle">?</text></g>`).join("");
-  const islas=N.map(n=>{
-    const {x,y}=P(n.k),fin=n.p==="historia"&&historia[n.id].fin,aqui=n.k===E.arbol.actual;
+  const curva=(a,b)=>`M${a.x} ${a.y}C${a.x} ${a.y+DY*.5} ${b.x} ${b.y-DY*.5} ${b.x} ${b.y}`;
+  const ghost=k=>({x:P(k).x+DX*.72,y:P(k).y+DY*.42});
+  const caminos=kept.filter(k=>padreK[k]>=0).map(k=>`<path class="sendero" d="${curva(P(padreK[k]),P(k))}"/>`).join("")
+    +kept.filter(k=>dudosos[k]).map(k=>`<path class="sendero dudoso" d="M${P(k).x} ${P(k).y}L${ghost(k).x} ${ghost(k).y}"/>`).join("");
+  const dudas=kept.filter(k=>dudosos[k]).map(k=>`<g transform="translate(${ghost(k).x} ${ghost(k).y})" aria-hidden="true"><circle r="16" class="duda"/><text class="signo" y="7" text-anchor="middle">${dudosos[k]>1?dudosos[k]+"?":"?"}</text></g>`).join("");
+  const islas=kept.map(k=>{
+    const n=N[k],{x,y}=P(k),fin=n.p==="historia"&&historia[n.id].fin,aqui=k===E.arbol.actual;
     const tipo=n.p==="sala"?"sala":fin?"final":"historia",ico={sala:"🗝️",final:"⭐",historia:"📖"}[tipo];
-    const et=etiqueta(n),ls=lineas(corto(et));
-    return `<g class="isla ${tipo}${aqui?" aqui":""}" data-k="${n.k}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${et}"${aqui?' aria-current="step"':""}>
+    const et=etiqueta(n),ls=lineas(corto(et),maxc);
+    return `<g class="isla ${tipo}${aqui?" aqui":""}" data-k="${k}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${et}"${aqui?' aria-current="step"':""}>
       <title>${et}</title>
       ${aqui?'<circle class="ola-aqui" r="31"/>':""}
       <ellipse cy="22" rx="24" ry="6" fill="#000" opacity=".18"/>
@@ -92,11 +114,11 @@ function cartaSVG(){
       <circle r="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
       <text class="icono" y="7" text-anchor="middle">${ico}</text>
       ${aqui?'<text class="barco" y="-30" text-anchor="middle">⛵</text>':""}
-      <text class="et" y="42" text-anchor="middle">${ls.map((l,i)=>`<tspan x="0" dy="${i?14:0}">${l}</tspan>`).join("")}</text>
+      <text class="et" y="42" text-anchor="middle" style="font-size:${fs.toFixed(1)}px">${ls.map((l,i)=>`<tspan x="0" dy="${i?fs*1.1:0}">${l}</tspan>`).join("")}</text>
     </g>`;
   }).join("");
-  const rosa=`<g transform="translate(${W-46} 46)" opacity=".5" fill="#6f4a1f"><circle r="17" fill="none" stroke="#6f4a1f" stroke-width="1.5"/><path d="M0 -26L5 -5L26 0L5 5L0 26L-5 5L-26 0L-5 -5Z"/><text y="-30" text-anchor="middle" font-size="10" font-family="Cinzel,serif" font-weight="700">N</text></g>`;
-  return `<svg class="carta" style="max-width:${W}px;max-height:${H}px" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa de tu camino">
+  const rosa=`<g transform="translate(${W-40} 40)" opacity=".5" fill="#6f4a1f"><circle r="17" fill="none" stroke="#6f4a1f" stroke-width="1.5"/><path d="M0 -26L5 -5L26 0L5 5L0 26L-5 5L-26 0L-5 -5Z"/><text y="-30" text-anchor="middle" font-size="10" font-family="Cinzel,serif" font-weight="700">N</text></g>`;
+  return `<svg class="carta" style="max-width:${Math.round(W*1.7)}px;max-height:${Math.round(H*1.7)}px" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa de tu camino">
     <defs>
       <radialGradient id="c-historia" cx="35%" cy="30%"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#4a8ec0"/></radialGradient>
       <radialGradient id="c-sala" cx="35%" cy="30%"><stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#c8913a"/></radialGradient>
