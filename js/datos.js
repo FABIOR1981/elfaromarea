@@ -4,6 +4,8 @@ const aliados={
 };
 
 const objetosMochila={
+  perla:{nom:"Perla de marea",emo:"🫧"},
+  bitacora:{nom:"Bitácora de Bruma",emo:"📖"},
   llave:{nom:"Llave de bronce",emo:"🗝️"},
   lente:{nom:"Lente del faro",emo:"💠"},
   farol:{nom:"Farol",emo:"🏮"},
@@ -36,7 +38,10 @@ const historia={
     arte:"pasadizo",cap:"El pasadizo secreto",
     pon:"diario",nota:"Diario de Anselmo: el Capitán Bruma quiere la lente del faro.",
     txt:"El pasadizo es estrecho y huele a sal. Al fondo hay una caja con un diario de Anselmo. Una de las últimas páginas dice: «El Capitán Bruma quiere la lente del faro. Si me sigue, la esconderé donde sólo un buen lector pueda encontrarla.» {al} te mira en silencio. Guardás el diario y volvés a la biblioteca.",
-    ops:[{t:"Volver a la pizarra",ir:"sala:biblioteca"}]
+    ops:[
+      {t:"Volver a la pizarra",ir:"sala:biblioteca"},
+      {t:"Seguir el túnel hasta la cueva del mar",si:"!perla",ir:"cueva_ent"}
+    ]
   },
   cap3:{
     arte:"torre",cap:"Capítulo 3 · La lámpara",
@@ -67,7 +72,10 @@ const historia={
       {t:"Convertir el faro en una escuela de navegantes",ir:"f_escuela"},
       {t:"Salir en bote a buscar a Anselmo",ir:"f_viaje"},
       {t:"Seguir la pista del diario hasta la cueva secreta",si:"diario",ir:"f_secreto"},
-      {t:"Esperar a Bruma en las rocas y atraparlo con la cuerda",si:"diario&cuerda",ir:"f_captura"}
+      {t:"Descifrar la señal de luces del faro vecino",si:"!rumbo",ir:"sala:senales"},
+      {t:"Zarpar con Bruma a buscar el Gaviota Gris",si:"bitacora",ir:"f_alianza"},
+      {t:"Seguir el rumbo de la perla hasta la isla del tesoro",si:"perla&rumbo",ir:"f_tesoro"},
+      {t:"Navegar hasta el faro gemelo con el bote de Bruma",si:"rumbo&bitacora",ir:"f_otrofaro"}
     ]
   },
   f_farera:{arte:"faroAmanecer",cap:"Final 1 · {La} {farero} de Isla Marea",fin:1,
@@ -79,7 +87,7 @@ const historia={
   f_secreto:{arte:"secreto",cap:"Final 4 · El secreto de Anselmo",fin:4,
     txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió para proteger la lente del Capitán Bruma. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche, los tres encienden juntos el faro."},
   f_captura:{arte:"captura",cap:"Final 5 · La cuerda justa",fin:5,
-    txt:"Con el diario sabés dónde va a anclar el Capitán Bruma. Esperás en las rocas y, cuando su bote pasa sin luces, lanzás la cuerda y lo enganchás de la proa. El puerto entero sale a aplaudir. Desde la cueva aparece Anselmo: «Sabía que eras vos.»"}
+    txt:"Con el diario sabés por dónde va a escapar el Capitán Bruma. Esperás en las rocas y, cuando su bote pasa sin luces, lanzás la cuerda y lo enganchás de la proa. El puerto entero sale a aplaudir. Desde la cueva aparece Anselmo: «Sabía que eras vos.»"}
 };
 
 /* Materiales compartidos por las salas: bronce, madera, vidrio, luz cálida, viñeta y sombra */
@@ -249,7 +257,7 @@ ${estante(10,24,150,268,4,3)}${estante(480,24,150,268,4,8)}
   },
 
   lampara:{
-    nombre:"La sala de la lámpara",tipo:"lampara",sig:"luz",secuencia:["rojo","azul","verde","amarillo"],
+    nombre:"La sala de la lámpara",tipo:"lampara",faroAyuda:true,sig:"bruma",secuencia:["rojo","azul","verde","amarillo"],
     victoria:"¡Los cuatro cristales se encienden uno tras otro y la lámpara estalla en luz!",
     ayudas:[
       "Hay un cofre con candado en la esquina. Seleccioná la llave en tu mochila y tocá el cofre.",

@@ -21,6 +21,16 @@ const retratos={
     <path d="M46 63L54 63L50 68Z" fill="#e88aa0"/><path d="M50 68Q46 73 42 70M50 68Q54 73 58 70" fill="none" stroke="#c9d4e4" stroke-width="1.4" stroke-linecap="round"/>
     <path d="M30 64L10 60M30 68L11 70M70 64L90 60M70 68L89 70" stroke="#c9d4e4" stroke-width="1.2" stroke-linecap="round"/>
     <circle cx="50" cy="88" r="6.5" fill="#ffc857" stroke="#a9741a" stroke-width="1.5"/><path d="M50 83L52 88L50 93L48 88Z" fill="#a9741a"/>`,
+  bruma:`<circle cx="50" cy="50" r="50" fill="#3a3f52"/>
+    <path d="M8 100Q12 78 50 76Q88 78 92 100Z" fill="#1a1d29"/>
+    <path d="M38 80L50 92L62 80L56 76H44Z" fill="#c8382d"/>
+    <circle cx="50" cy="52" r="22" fill="#d9a888"/>
+    <path d="M30 60Q32 78 50 80Q68 78 70 60Q62 68 50 66Q38 68 30 60Z" fill="#4a4036" opacity=".85"/>
+    <path d="M40 44Q44 41 48 44M54 44Q58 41 62 44" stroke="#2a1d15" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="44" cy="50" r="2.4" fill="#2a1d15"/><circle cx="58" cy="50" r="2.4" fill="#2a1d15"/>
+    <path d="M44 62Q51 66 58 62" stroke="#2a1d15" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M18 38Q50 4 82 38Q50 30 18 38Z" fill="#23283a"/><rect x="26" y="34" width="48" height="8" rx="2" fill="#12151f"/>
+    <circle cx="50" cy="26" r="5" fill="#c8a24a"/>`,
   anselmo:`<circle cx="50" cy="50" r="50" fill="#2d5d86"/>
     <path d="M10 100Q14 78 50 76Q86 78 90 100Z" fill="#1c3558"/>
     <path d="M26 54Q28 86 50 92Q72 86 74 54Q62 70 50 66Q38 70 26 54Z" fill="#f3f1ec"/>

@@ -134,6 +134,72 @@ function pasadizoSVG(){
 }
 const cueva=`<path d="M690 262V190Q690 144 744 144T808 190V262Z" fill="#06101c"/><ellipse cx="750" cy="218" rx="28" ry="34" fill="#ffcf7a" opacity=".55"/>`;
 
+
+function botaBruma(x,y,s){
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="bota">
+    <circle cx="26" cy="-30" r="18" fill="url(#a-halo)" opacity=".5"/>
+    <path d="M-40 0H44L34 14H-30Z" fill="#0c0f18"/><path d="M0 -4V-58" stroke="#0c0f18" stroke-width="2.4"/>
+    <path d="M2 -56V-8H34Z" fill="#161a28"/><path d="M-2 -50V-8H-26Z" fill="#11141f"/>
+    <circle cx="26" cy="-30" r="3.4" fill="#ff6a4d"/>
+  </g></g>`;
+}
+const figuraBruma=`<g transform="translate(470 214)" fill="#0a0d16"><ellipse cy="10" rx="40" ry="8" opacity=".5"/><path d="M-9 8L-7 -26H7L9 8Z"/><circle cy="-32" r="6"/><path d="M-12 -36Q0 -52 12 -36Z"/><rect x="-14" y="-37" width="28" height="3.5"/><path d="M-6 -20L0 -14L6 -20Z" fill="#c8382d"/></g>`;
+const barcoFantasma=`<g opacity=".5" aria-hidden="true"><path d="M360 232H452L440 248H372Z" fill="#9fe0ff"/><path d="M404 232V190L440 230Z" fill="#cfefff"/><path d="M400 230V196L370 230Z" fill="#b8e4fb"/></g>`;
+const isla=`<path d="M470 190Q540 150 620 186Q680 176 740 196V212H470Z" fill="#0a1626"/><circle cx="580" cy="190" r="46" fill="url(#a-halo)"/><circle cx="580" cy="190" r="7" fill="#fff4d2"/><rect x="560" y="196" width="40" height="18" rx="3" fill="#6b4a2a"/><path d="M560 200Q580 186 600 200Z" fill="#8a5e34"/>`;
+
+function cuevaMarSVG(){
+  const r=azar(8);let gotas="";
+  for(let i=0;i<5;i++)gotas+=`<circle class="gota" cx="${120+i*150}" cy="${96+Math.round(r()*30)}" r="2.2" fill="#bfefff" style="animation-delay:-${(r()*3).toFixed(1)}s"/>`;
+  return `<svg viewBox="0 0 880 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Una cueva junto al mar iluminada por la luna">
+  <defs>
+    <linearGradient id="u-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a4c"/><stop offset="1" stop-color="#050f20"/></linearGradient>
+    <radialGradient id="u-halo"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="u-bio"><stop offset="0" stop-color="#7ff3ff" stop-opacity=".85"/><stop offset="1" stop-color="#7ff3ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="u-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a18"/><stop offset="1" stop-color="#25527a"/></linearGradient>
+    <radialGradient id="u-vineta" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+  </defs>
+  <rect width="880" height="320" fill="#06101c"/>
+  <path d="M250 320V150Q250 60 440 60Q630 60 630 150V320Z" fill="url(#u-cielo)"/>
+  ${estrellasSVG(30,170,15,70).replace(/cx="(\d+)"/g,(m,v)=>`cx="${270+v%340}"`)}
+  <circle cx="500" cy="130" r="60" fill="url(#u-halo)"/><circle cx="500" cy="130" r="20" fill="#fff4d2"/>
+  <rect x="250" y="196" width="380" height="130" fill="url(#u-mar)"/>
+  ${olasSVG(204,"#1a5a78",.5,14,4)}
+  <path d="M500 214h26M490 226h46M498 238h30" stroke="#fff4d2" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+  <path d="M0 0H880V46Q820 86 770 40Q720 110 660 50Q620 40 600 90Q560 40 440 52Q320 40 280 90Q240 40 220 50Q160 110 110 40Q60 86 0 46Z" fill="#161e2e"/>
+  <path d="M0 0H300Q240 140 270 320H0Z M880 0H580Q640 140 610 320H880Z" fill="#101827"/>
+  <path d="M120 40L132 100L144 40Z M330 62L340 120L352 62Z M540 62L550 116L562 62Z M720 40L732 94L744 40Z" fill="#232e42"/>
+  <g aria-hidden="true">${gotas}</g>
+  <path d="M0 300Q220 280 440 300T880 300V320H0Z" fill="#0a1a30"/>
+  <circle cx="110" cy="290" r="38" fill="url(#u-bio)"/><circle cx="770" cy="296" r="44" fill="url(#u-bio)"/><circle cx="430" cy="306" r="26" fill="url(#u-bio)"/>
+  <rect width="880" height="320" fill="url(#u-vineta)"/></svg>`;
+}
+
+function camaroteSVG(){
+  return `<svg viewBox="0 0 880 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un camarote de barco con una ventana al mar">
+  <defs>
+    <linearGradient id="k-pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a1c"/><stop offset="1" stop-color="#1c0e07"/></linearGradient>
+    <linearGradient id="k-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c3a"/><stop offset="1" stop-color="#1e4f7a"/></linearGradient>
+    <radialGradient id="k-luz" cx="50%" cy="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="k-vineta" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+    <clipPath id="k-ojo"><circle cx="440" cy="140" r="82"/></clipPath>
+  </defs>
+  <rect width="880" height="320" fill="url(#k-pared)"/>
+  <g stroke="#120805" stroke-width="3" opacity=".7"><path d="M0 60H880M0 120H880M0 180H880M0 240H880M0 300H880"/></g>
+  <circle cx="440" cy="140" r="92" fill="#c8913a"/><circle cx="440" cy="140" r="82" fill="#2a1a0a"/>
+  <g clip-path="url(#k-ojo)"><rect x="350" y="50" width="180" height="180" fill="url(#k-mar)"/>
+    <circle cx="490" cy="110" r="40" fill="url(#k-luz)"/><circle cx="490" cy="110" r="12" fill="#fff6d8"/>
+    <path d="M350 160Q390 150 440 160T530 160V230H350Z" fill="#0d3556"/><path d="M350 186Q392 176 442 186T530 186V230H350Z" fill="#082642"/>
+    <path d="M488 166h20M482 176h32" stroke="#fff3cf" stroke-width="2" opacity=".5" stroke-linecap="round"/></g>
+  <circle cx="440" cy="140" r="82" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3"/>
+  <circle cx="150" cy="150" r="130" fill="url(#k-luz)"/><circle cx="740" cy="170" r="130" fill="url(#k-luz)"/>
+  <rect x="100" y="120" width="10" height="70" fill="#c8913a"/><g fill="#fff0d0"><rect x="86" y="96" width="6" height="24"/><rect x="104" y="90" width="6" height="30"/><rect x="122" y="96" width="6" height="24"/></g>
+  <g class="llama" fill="#ffcf5a"><circle cx="89" cy="92" r="4"/><circle cx="107" cy="86" r="4"/><circle cx="125" cy="92" r="4"/></g>
+  <rect x="640" y="130" width="160" height="110" rx="4" fill="#e8d4a0" stroke="#6f4616" stroke-width="4"/>
+  <g fill="#7a4f1b" opacity=".8"><circle cx="680" cy="170" r="6"/><circle cx="720" cy="160" r="5"/><circle cx="760" cy="190" r="6"/><circle cx="700" cy="210" r="5"/></g>
+  <rect y="270" width="880" height="50" fill="#2a190e"/><rect y="266" width="880" height="6" fill="#7a5638"/>
+  <rect width="880" height="320" fill="url(#k-vineta)"/></svg>`;
+}
+
 const escenas={
   pasadizo:pasadizoSVG,
   secreto:()=>cuadro("amanecer",{alt:"Un bote al amanecer frente a una cueva escondida",sol:[300,176,30],barcos:[[500,204,1.5]],extra:cueva,sem:14}),
@@ -146,6 +212,12 @@ const escenas={
   faroEncendido:()=>cuadro("noche",{alt:"El faro encendido guía a los barcos",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[300,196,.65],[440,192,.5],[520,200,.8]],sem:4}),
   faroAmanecer:()=>cuadro("amanecer",{alt:"El faro al amanecer",sol:[190,170,34],faro:{x:640,y:212,s:1.2,lit:true},barcos:[[390,196,.6]],sem:6}),
   escuela:()=>cuadro("amanecer",{alt:"Chicos aprendiendo frente al faro",sol:[200,170,36],faro:{x:660,y:212,s:1.2,lit:false},extra:chicos,sem:8}),
+  cuevaMar:cuevaMarSVG,
+  camarote:camaroteSVG,
+  brumaLlega:()=>cuadro("noche",{alt:"Un bote oscuro llega a las rocas del faro",luna:[150,70,22],faro:{x:690,y:212,s:1.1,lit:true},barcos:[],extra:botaBruma(320,214,1.5)+figuraBruma,niebla:true,sem:41}),
+  alianza:()=>cuadro("amanecer",{alt:"Dos botes al amanecer sobre un barco que vuelve a flotar",sol:[200,170,34],faro:{x:690,y:212,s:1.1,lit:true},barcos:[[330,198,1.2],[500,200,.9]],extra:barcoFantasma,sem:44}),
+  tesoro:()=>cuadro("mar",{alt:"Una isla con un cofre iluminado por una perla",luna:[160,60,24],barcos:[[360,204,1.3]],extra:isla,sem:47}),
+  otroFaro:()=>cuadro("mar",{alt:"Dos faros iguales se saludan entre la niebla",luna:[420,60,20],faro:{x:690,y:212,s:1,lit:true},extra:faroSVG(210,206,.55,{lit:true}),barcos:[[450,200,.9]],niebla:true,sem:50}),
   viaje:()=>cuadro("mar",{alt:"Un bote rumbo a una luz misteriosa",barcos:[[380,206,2.2]],luna:[120,64,20],extra:luzLejana,sem:31})
 };
 
