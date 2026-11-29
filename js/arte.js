@@ -7,16 +7,16 @@ const paletas={
 
 function azar(s){return()=>(s=s*16807%2147483647)/2147483647}
 
-function estrellasSVG(n,alto,sem){
+function estrellasSVG(n,alto,sem,y0=0){
   const r=azar(sem);let o="";
-  for(let i=0;i<n;i++)o+=`<circle class="estrella" cx="${Math.round(r()*880)}" cy="${Math.round(r()*alto)}" r="${(r()*1.3+.5).toFixed(1)}" fill="#fff" style="animation-delay:${(r()*4).toFixed(1)}s"/>`;
+  for(let i=0;i<n;i++)o+=`<circle class="estrella" cx="${Math.round(r()*880)}" cy="${Math.round(y0+r()*(alto-y0))}" r="${(r()*1.3+.5).toFixed(1)}" fill="#fff" style="animation-delay:${(r()*4).toFixed(1)}s"/>`;
   return o;
 }
 
 function olasSVG(y,color,op,seg,amp){
   let d=`M0 ${y}`;
   for(let i=0;i<22;i++)d+=`q20 ${-amp} 40 0 t40 0`;
-  return `<g class="ola" style="animation-duration:${seg}s"><path d="${d}V270H0z" fill="${color}" opacity="${op}"/></g>`;
+  return `<g class="ola" style="animation-duration:${seg}s"><path d="${d}V340H0z" fill="${color}" opacity="${op}"/></g>`;
 }
 
 function faroSVG(x,y,s,o){
@@ -44,12 +44,26 @@ function barcoSVG(x,y,s){
   </g></g>`;
 }
 
+function nubesSVG(){
+  return `<g class="nubes" aria-hidden="true" fill="#cfe3f5"><ellipse class="nube" cx="150" cy="60" rx="110" ry="9" opacity=".09"/><ellipse class="nube lenta" cx="560" cy="34" rx="150" ry="11" opacity=".08"/><ellipse class="nube" cx="760" cy="96" rx="90" ry="7" opacity=".1"/></g>`;
+}
+function gaviotasSVG(){
+  return [[44,22,0],[70,26,-7],[98,19,-13]].map(([y,d,r])=>`<g class="gaviota" style="--y:${y}px;animation-duration:${d}s;animation-delay:${r}s"><path class="aleteo" d="M-9 0Q-4.5 -6 0 0Q4.5 -6 9 0" fill="none" stroke="#2a2438" stroke-width="1.6" stroke-linecap="round"/></g>`).join("");
+}
+function brillosSVG(sem){
+  const r=azar(sem);let o="";
+  for(let i=0;i<22;i++)o+=`<rect class="brillo" x="${Math.round(r()*860)}" y="${Math.round(178+r()*70)}" width="${Math.round(8+r()*14)}" height="1.6" rx=".8" fill="#fff" style="animation-delay:-${(r()*5).toFixed(1)}s;animation-duration:${(2.4+r()*2.4).toFixed(1)}s"/>`;
+  return `<g aria-hidden="true">${o}</g>`;
+}
+const fugaz=`<g class="fugaz" aria-hidden="true"><path d="M0 0L-46 -18" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></g>`;
+const lomas=`<path d="M0 174Q70 140 150 166T300 174Z" fill="#071326" opacity=".85"/><path d="M640 174Q740 150 820 168T880 172V176H640Z" fill="#071326" opacity=".8"/>`;
+
 function cuadro(clave,o={}){
   const p=paletas[clave];
   const luna=o.luna?`<circle cx="${o.luna[0]}" cy="${o.luna[1]}" r="${o.luna[2]*2.6}" fill="url(#a-halo)" opacity=".55"/><circle cx="${o.luna[0]}" cy="${o.luna[1]}" r="${o.luna[2]}" fill="#fff4d2"/><circle cx="${o.luna[0]-7}" cy="${o.luna[1]+5}" r="${o.luna[2]*.22}" fill="#e6d9b4"/><circle cx="${o.luna[0]+9}" cy="${o.luna[1]-8}" r="${o.luna[2]*.15}" fill="#e6d9b4"/>`:"";
   const reflejo=o.luna?`<g stroke="#fff4d2" stroke-linecap="round" opacity=".35"><path d="M${o.luna[0]-14} 184h28M${o.luna[0]-22} 196h44M${o.luna[0]-10} 208h20"/></g>`:"";
   const sol=o.sol?`<circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2]*3}" fill="url(#a-halo)" opacity=".8"/><circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2]}" fill="#fff0c4"/>`:"";
-  return `<svg viewBox="0 0 880 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${o.alt||"Ilustración"}">
+  return `<svg viewBox="0 0 880 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${o.alt||"Ilustración"}">
   <defs>
     <linearGradient id="a-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.cielo[0]}"/><stop offset=".6" stop-color="${p.cielo[1]}"/><stop offset="1" stop-color="${p.cielo[2]}"/></linearGradient>
     <linearGradient id="a-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.mar[0]}"/><stop offset="1" stop-color="${p.mar[1]}"/></linearGradient>
@@ -61,16 +75,19 @@ function cuadro(clave,o={}){
     <radialGradient id="a-vineta" cx="50%" cy="50%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
     <linearGradient id="a-niebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f5" stop-opacity="0"/><stop offset="1" stop-color="#cfe3f5" stop-opacity=".22"/></linearGradient>
   </defs>
-  <rect width="880" height="260" fill="url(#a-cielo)"/>
-  ${clave==="amanecer"?"":estrellasSVG(70,150,o.sem||5)}${luna}${sol}
-  <rect y="172" width="880" height="100" fill="url(#a-mar)"/>${reflejo}
+  <g transform="translate(0 40)">
+  <rect y="-40" width="880" height="300" fill="url(#a-cielo)"/>
+  ${clave==="amanecer"?"":`<g class="cielo">${estrellasSVG(90,150,o.sem||5,-36)}</g>${nubesSVG()}${fugaz}`}${luna}${sol}
+  ${clave==="amanecer"?`<g aria-hidden="true">${gaviotasSVG()}</g>`:""}${lomas}
+  <rect y="172" width="880" height="160" fill="url(#a-mar)"/><g class="reflejo">${reflejo}</g>${brillosSVG(o.sem||5)}
   ${olasSVG(174,"#1a5a78",.5,16,5)}${olasSVG(188,"#0e3a55",.7,11,6)}
   ${o.faro?faroSVG(o.faro.x,o.faro.y,o.faro.s,o.faro):""}
   ${(o.barcos||[]).map(b=>barcoSVG(b[0],b[1],b[2])).join("")}
   ${olasSVG(216,"#071b30",.95,9,7)}${olasSVG(238,"#040f1d",1,7,8)}
   ${o.niebla?`<g class="niebla"><ellipse cx="200" cy="200" rx="260" ry="26" fill="url(#a-niebla)"/><ellipse cx="640" cy="214" rx="300" ry="30" fill="url(#a-niebla)"/></g>`:""}
   ${o.extra||""}
-  <rect width="880" height="260" fill="url(#a-vineta)"/>
+  </g>
+  <rect width="880" height="320" fill="url(#a-vineta)"/>
   </svg>`;
 }
 

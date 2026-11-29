@@ -14,9 +14,9 @@ const historia={
   inicio:{
     arte:"faroApagado",cap:"Capítulo 1 · La luz se apagó",
     txt:"{n}, aprendiz de {farero} en la Isla Marea, hace tres noches que la lámpara del faro no enciende. Los barcos pescan a ciegas y el farero Anselmo desapareció dejando todo bajo llave. En la puerta te esperan dos amigos: la gaviota Pepa, que ve todo desde arriba, y Brújula, un gato que siempre encuentra el camino. ¿Con quién vas?",
-    ops:[{t:"Ir con la gaviota Pepa",aliado:"pepa",ir:"taller_intro"},{t:"Ir con el gato Brújula",aliado:"brujula",ir:"taller_intro"}]
+    ops:[{ret:"pepa",t:"Ir con la gaviota Pepa",aliado:"pepa",ir:"taller_intro"},{ret:"brujula",t:"Ir con el gato Brújula",aliado:"brujula",ir:"taller_intro"}]
   },
-  taller_intro:{
+  taller_intro:{habla:"aliado",
     arte:"puertaFaro",cap:"El taller del farero",
     txt:"{al} te guía hasta el taller. Todo está cerrado con un candado de tres números. «El farero siempre dejaba las pistas a la vista», dice {al}. En la puerta cuelgan dos cosas de Anselmo, pero sólo podés llevarte una. ¿Cuál elegís?",
     ops:[
@@ -32,7 +32,7 @@ const historia={
       {t:"Explorar el pasadizo secreto",ir:"pasadizo"}
     ]
   },
-  pasadizo:{
+  pasadizo:{habla:"anselmo",
     arte:"pasadizo",cap:"El pasadizo secreto",
     pon:"diario",nota:"Diario de Anselmo: el Capitán Bruma quiere la lente del faro.",
     txt:"El pasadizo es estrecho y huele a sal. Al fondo hay una caja con un diario de Anselmo. Una de las últimas páginas dice: «El Capitán Bruma quiere la lente del faro. Si me sigue, la esconderé donde sólo un buen lector pueda encontrarla.» {al} te mira en silencio. Guardás el diario y volvés a la biblioteca.",
@@ -47,19 +47,19 @@ const historia={
       {t:"Trepar con la cuerda por fuera de la torre",si:"cuerda",ir:"cuerda_cap3"}
     ]
   },
-  explora:{
+  explora:{habla:"aliado",
     arte:"torre",cap:"{al} se adelanta",
     nota:"{al} exploró: hay un cofre con candado, un vitral de colores y la lámpara sin lente.",
     txt:"{al} sube primero y vuelve enseguida: «Arriba hay un cofre con candado y un vitral de cuatro colores. Y el centro de la lámpara está vacío, esperando la lente.» Tomás nota y subís con esa ventaja.",
     ops:[{t:"Subir a la sala de la lámpara",ir:"sala:lampara"}]
   },
-  cuerda_cap3:{
+  cuerda_cap3:{habla:"aliado",
     arte:"torre",cap:"Por fuera de la torre",
     nota:"Visto desde la torre: un bote con las luces apagadas rodea la isla.",
     txt:"Atás la cuerda a la baranda y trepás por fuera. Desde arriba ves, rodeando la isla con las luces apagadas, un bote desconocido. «Ése no es un pescador», susurra {al}. Seguís subiendo hasta la ventana de la sala de la lámpara.",
     ops:[{t:"Entrar por la ventana",ir:"sala:lampara"}]
   },
-  luz:{
+  luz:{habla:"anselmo",
     arte:"faroEncendido",cap:"La luz vuelve",
     txt:"El haz de luz barre el mar y los barcos giran hacia el puerto, uno por uno. Sobre la mesa encontrás una última carta de Anselmo: «Si estás leyendo esto, el faro ya tiene quien lo cuide. Ahora decidí qué hacer con él.»",
     ops:[

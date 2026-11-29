@@ -25,8 +25,40 @@ function ir(pantalla,id){
   if(pantalla==="historia")E.nodo=id;
   if(pantalla==="sala"){E.sala=id;sel=null}
   guardar();
-  pinta();
-  window.scrollTo({top:0});
+  const cambia=()=>{pinta();window.scrollTo({top:0})};
+  if(document.startViewTransition&&!sinMovimiento())document.startViewTransition(cambia);else cambia();
+}
+const sinMovimiento=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function maquina(el){
+  const palabras=el.textContent.split(" ");
+  el.setAttribute("aria-label",el.textContent);
+  el.textContent="";
+  const sp=palabras.map((p,i)=>{
+    const s=document.createElement("span");s.className="pal";s.textContent=p;
+    el.append(s,i<palabras.length-1?" ":"");return s;
+  });
+  const paso=Math.min(38,2400/palabras.length);
+  let i=0;
+  const fin=()=>{clearInterval(t);sp.forEach(s=>s.classList.add("on"));$(".opciones")?.classList.remove("espera")};
+  const t=setInterval(()=>{sp[i++]?.classList.add("on");if(i>=sp.length){clearInterval(t);setTimeout(fin,250)}},paso);
+  el.closest(".tarjeta").addEventListener("click",fin,{once:true});
+}
+
+function destello(){
+  const d=document.createElement("div");d.className="destello";
+  document.body.append(d);setTimeout(()=>d.remove(),1000);
+}
+function chispas(nodo,n=9){
+  const svg=nodo.ownerSVGElement,fx=$("#fx",svg);
+  if(!fx||sinMovimiento())return;
+  const r=nodo.getBoundingClientRect(),p=new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform(svg.getScreenCTM().inverse());
+  for(let i=0;i<n;i++){
+    const c=document.createElementNS("http://www.w3.org/2000/svg","circle"),a=i/n*6.283;
+    c.setAttribute("cx",p.x);c.setAttribute("cy",p.y);c.setAttribute("r",2.6);c.setAttribute("class","chispa");
+    c.style.setProperty("--dx",`${Math.cos(a)*36}px`);c.style.setProperty("--dy",`${Math.sin(a)*36}px`);
+    fx.append(c);setTimeout(()=>c.remove(),750);
+  }
 }
 
 function hud(izq){
@@ -77,18 +109,19 @@ function vistaHistoria(id){
   if(n.nota&&!E.diario.includes(texto(n.nota)))E.diario.push(texto(n.nota));
   guardar();
   const estrellas=E.penal===0?3:E.penal<=3?2:1;
-  const rango=["","Equipo del faro","Aprendiz brillante","Maestra del faro"][estrellas];
+  const rango=["","Equipo del faro","Aprendiz brillante",E.genero==="o"?"Maestro del faro":"Maestra del faro"][estrellas];
   app.innerHTML=`
     ${hud(texto(n.cap))}
     <div class="arte">${escenas[n.arte]()}</div>
     <div class="tarjeta">
       <p class="cap">${n.fin?"Fin de la historia":"Historia"}</p>
-      <p class="relato">${texto(n.txt)}</p>
+      <div class="dialogo">${n.habla==="aliado"?retrato(E.aliado):n.habla?retrato(n.habla):""}<p class="relato" id="relato">${texto(n.txt)}</p></div>
       ${n.fin?`<div class="estrellas" aria-label="${estrellas} estrellas">${"★".repeat(estrellas)}<span>${"★".repeat(3-estrellas)}</span></div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p>`:""}
-      <div class="opciones">${ops.map((o,i)=>`<button data-i="${i}">${texto(o.t)}</button>`).join("")}</div>
+      <div class="opciones espera">${ops.map((o,i)=>`<button data-i="${i}">${o.ret?retrato(o.ret):""}<span>${texto(o.t)}</span></button>`).join("")}</div>
       ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${E.finales.length}/${TOTAL_FINALES}</b></span></div>`:""}
     </div>`;
-  if(n.fin)sonido.exito();
+  if(n.fin){sonido.exito();destello()}
+  if(sinMovimiento())$(".opciones").classList.remove("espera");else maquina($("#relato"));
   $$(".opciones button").forEach(b=>b.onclick=()=>{
     const o=ops[b.dataset.i];
     sonido.clic();
@@ -104,7 +137,7 @@ function vistaSala(id){
   const S=salas[id];
   app.innerHTML=`
     ${hud(S.nombre)}
-    <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}</defs>${S.svg}${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/></svg></div>
+    <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}<linearGradient id="g-rayo-sala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></linearGradient></defs>${S.svg}<g class="rayosSala" aria-hidden="true"><polygon points="430,0 520,0 300,360 170,360" fill="url(#g-rayo-sala)"/><polygon points="540,0 600,0 460,360 380,360" fill="url(#g-rayo-sala)"/></g>${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/><g id="fx"></g></svg></div>
     <p class="msg" id="msg">${id==="lampara"&&E.flags.farol?"Tu farol alumbra los rincones oscuros: tenés una pista extra gratis en esta sala.":"Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario."}</p>
     <div class="mochila" id="mochila"></div>
     <div class="accion" id="accion"></div>
@@ -144,7 +177,7 @@ function pintaMochila(){
 
 function tocaObjeto(id,nodo){
   const S=salas[E.sala],o=S.objetos[id];
-  sonido.clic();
+  sonido.clic();chispas(nodo);
   if(sel){
     if(o.usa&&o.usa.item===sel){efectos[o.usa.fx](nodo)}else{sonido.error();decir("Eso no sirve acá.")}
     sel=null;pintaMochila();return;
@@ -161,12 +194,12 @@ const NOTA_COFRE="Cofre: orden de los cristales en espiral, desde arriba a la iz
 const efectos={
   abrirCofre(nodo){
     E.flags.cofre=true;quita("llave");nodo.classList.add("vista");$("#candado").setAttribute("fill","#6fe0b5");
-    sonido.exito();
+    sonido.exito();destello();
     decir(salas.lampara.objetos.cofre.txtAbierto);anota(NOTA_COFRE);guardar();
   },
   ponerLente(){
     E.flags.lente=true;quita("lente");$("#lenteLista").setAttribute("display","inline");
-    sonido.pista();
+    sonido.pista();destello();
     decir(salas.lampara.objetos.lampara.txtLente);pintaAccion();guardar();
   }
 };
@@ -233,6 +266,7 @@ function gana(){
   decir(S.victoria);
   $$("#accion button,#accion input").forEach(x=>x.disabled=true);
   $("#btnPista").disabled=true;
+  destello();
   if(E.sala==="lampara"){$("#luz").setAttribute("display","inline");sonido.luz()}else sonido.exito();
   (S.premio||[]).forEach(p=>{if(!E.mochila.includes(p))E.mochila.push(p)});
   pintaMochila();
