@@ -56,7 +56,7 @@ function brillosSVG(sem){
   return `<g aria-hidden="true">${o}</g>`;
 }
 const fugaz=`<g class="fugaz" aria-hidden="true"><path d="M0 0L-46 -18" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></g>`;
-const lomas=`<path d="M0 174Q70 140 150 166T300 174Z" fill="#071326" opacity=".85"/><path d="M640 174Q740 150 820 168T880 172V176H640Z" fill="#071326" opacity=".8"/>`;
+const lomas=`<g class="lomas"><path d="M-20 174Q70 140 150 166T300 174Z" fill="#071326" opacity=".85"/><path d="M640 174Q740 150 820 168T900 172V176H640Z" fill="#071326" opacity=".8"/></g>`;
 
 function cuadro(clave,o={}){
   const p=paletas[clave];

@@ -160,11 +160,19 @@ function maquina(el){
   });
   const paso=Math.min(38,2400/palabras.length);
   let i=0;
-  const fin=()=>{clearInterval(t);sp.forEach(s=>s.classList.add("on"));$(".opciones")?.classList.remove("espera")};
+  const boca=el.closest(".tarjeta").querySelector(".dialogo .retrato");boca?.classList.add("habla");
+  const fin=()=>{boca?.classList.remove("habla");clearInterval(t);sp.forEach(s=>s.classList.add("on"));$(".opciones")?.classList.remove("espera")};
   const t=setInterval(()=>{sp[i++]?.classList.add("on");if(i>=sp.length){clearInterval(t);setTimeout(fin,250)}},paso);
   el.closest(".tarjeta").addEventListener("click",fin,{once:true});
 }
 
+function confeti(n=38){
+  if(sinMovimiento())return;
+  const col=["#ffc857","#e0483c","#2fb37a","#4a8ec0","#b693ff","#fff4d2"],c=document.createElement("div");
+  c.className="confeti";c.setAttribute("aria-hidden","true");
+  c.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${col[i%col.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.5+Math.random()*1.2).toFixed(2)}s;--d:${Math.round(Math.random()*160-80)}px;--g:${Math.round(Math.random()*720)}deg"></i>`).join("");
+  document.body.append(c);setTimeout(()=>c.remove(),3200);
+}
 function destello(){
   const d=document.createElement("div");d.className="destello";
   document.body.append(d);setTimeout(()=>d.remove(),1000);
@@ -238,12 +246,12 @@ function vistaHistoria(id){
     <div class="arte">${escenas[n.arte]()}</div>
     <div class="tarjeta">
       <p class="cap">${n.fin?"Fin de la historia":"Historia"}</p>
-      <div class="dialogo">${n.habla==="aliado"?retrato(E.aliado):n.habla?retrato(n.habla):""}<p class="relato" id="relato">${texto(n.txt)}</p></div>
+      <div class="dialogo">${n.habla==="aliado"?retrato(E.aliado,n.animo):n.habla?retrato(n.habla,n.animo):""}<p class="relato" id="relato">${texto(n.txt)}</p></div>
       ${n.fin?`<div class="estrellas" aria-label="${estrellas} estrellas">${"★".repeat(estrellas)}<span>${"★".repeat(3-estrellas)}</span></div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p>`:""}
       <div class="opciones espera">${ops.map((o,i)=>`<button data-i="${i}">${o.ret?retrato(o.ret):""}<span>${texto(o.t)}</span></button>`).join("")}</div>
       ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${E.finales.length}/${TOTAL_FINALES}</b></span></div>`:""}
     </div>`;
-  if(n.fin){sonido.exito();destello()}
+  if(n.fin){sonido.exito();destello();confeti()}
   if(sinMovimiento())$(".opciones").classList.remove("espera");else maquina($("#relato"));
   $$(".opciones button").forEach(b=>b.onclick=()=>{
     const o=ops[b.dataset.i];
@@ -260,7 +268,7 @@ function vistaSala(id){
   const S=salas[id];
   app.innerHTML=`
     ${hud(S.nombre)}
-    <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}<linearGradient id="g-rayo-sala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></linearGradient></defs>${S.svg}<g class="rayosSala" aria-hidden="true"><polygon points="430,0 520,0 300,360 170,360" fill="url(#g-rayo-sala)"/><polygon points="540,0 600,0 460,360 380,360" fill="url(#g-rayo-sala)"/></g>${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/><g id="fx"></g></svg></div>
+    <div class="escena"><svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}<filter id="g-grano" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><radialGradient id="g-luzsala"><stop offset="0" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity=".34"/><stop offset="1" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity="0"/></radialGradient><linearGradient id="g-rayo-sala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></linearGradient></defs>${S.svg}<g class="rayosSala" aria-hidden="true"><polygon points="430,0 520,0 300,360 170,360" fill="url(#g-rayo-sala)"/><polygon points="540,0 600,0 460,360 380,360" fill="url(#g-rayo-sala)"/></g><rect width="640" height="360" filter="url(#g-grano)" opacity=".13" style="mix-blend-mode:multiply" aria-hidden="true"/><circle class="luzSala" cx="${(S.luz||[320,80])[0]}" cy="${(S.luz||[320,80])[1]}" r="260" fill="url(#g-luzsala)" style="mix-blend-mode:screen" aria-hidden="true"/>${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/><g id="fx"></g></svg></div>
     <p class="msg" id="msg">${S.faroAyuda&&E.flags.farol?"Tu farol alumbra los rincones oscuros: tenés una pista extra gratis en esta sala.":"Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario."}</p>
     <div class="mochila" id="mochila"></div>
     <div class="accion" id="accion"></div>
@@ -396,7 +404,7 @@ function gana(){
   decir(S.victoria);
   $$("#accion button,#accion input").forEach(x=>x.disabled=true);
   $("#btnPista").disabled=true;
-  destello();
+  destello();confeti();
   if(E.sala==="lampara"){$("#luz").setAttribute("display","inline");sonido.luz()}else sonido.exito();
   if(S.pon)E.flags[S.pon]=true;
   (S.premio||[]).forEach(p=>{if(!E.mochila.includes(p))E.mochila.push(p)});
@@ -406,3 +414,10 @@ function gana(){
 }
 
 pinta();
+
+addEventListener("pointermove",e=>{
+  if(sinMovimiento())return;
+  const r=document.documentElement.style;
+  r.setProperty("--px",((e.clientX/innerWidth-.5)*2).toFixed(3));
+  r.setProperty("--py",((e.clientY/innerHeight-.5)*2).toFixed(3));
+},{passive:true});

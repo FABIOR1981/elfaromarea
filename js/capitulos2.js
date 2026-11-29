@@ -5,7 +5,7 @@ Object.assign(historia,{
     txt:"Seguís el túnel hasta que huele a mar de verdad. Se abre una cueva inundada por la marea, con piedras redondas en el suelo y tallas en las paredes. En la entrada, un cartel de Anselmo: «Lo que se enciende en orden, se abre.»",
     ops:[{t:"Entrar a la cueva",ir:"sala:cueva"}]
   },
-  cueva_sal:{habla:"aliado",
+  cueva_sal:{habla:"aliado",animo:"sorpresa",
     arte:"cuevaMar",cap:"La perla de la marea",
     nota:"La perla de la marea brilla como una luna chiquita.",
     txt:"La perla late con una luz tibia en tu mano. {al} la mira sin pestañear: «Eso no es una piedra cualquiera. Apunta a algún lugar.» Volvés por el túnel.",
@@ -14,7 +14,7 @@ Object.assign(historia,{
       {t:"Volver al faro",si:"escondida",ir:"luz"}
     ]
   },
-  bruma:{habla:"bruma",
+  bruma:{habla:"bruma",animo:"enojo",
     arte:"brumaLlega",cap:"Capítulo 4 · Una visita de noche",
     txt:"El haz de luz barre el mar y los barcos giran hacia el puerto. Pero un bote sin luces atraca en las rocas y un hombre alto sube la escalera del faro. Lleva sombrero de capitán y un pañuelo rojo. «Buenas noches. Soy el Capitán Bruma. Vengo por la lente de Anselmo.» {al} se queda muy quieto.",
     ops:[
@@ -22,7 +22,7 @@ Object.assign(historia,{
       {t:"Cerrarle la puerta y esconder la lente",ir:"bruma_puerta"}
     ]
   },
-  bruma_habla:{habla:"bruma",
+  bruma_habla:{habla:"bruma",animo:"triste",
     arte:"brumaLlega",cap:"La historia de Bruma",
     pon:"bruma_amigo",nota:"Bruma busca su barco, el Gaviota Gris, hundido una noche sin luz.",
     txt:"Bruma se saca el sombrero. «Hace años mi barco, el Gaviota Gris, se hundió una noche en que este faro estaba apagado. Mi tripulación se salvó, pero el barco no. La lente de Anselmo junta tanta luz que podría mostrarme dónde quedó.» No parece un villano: parece alguien que perdió algo. Te invita a ver su camarote.",
@@ -31,7 +31,7 @@ Object.assign(historia,{
       {t:"Decirle que lo vas a pensar",ir:"luz"}
     ]
   },
-  bruma_puerta:{habla:"aliado",
+  bruma_puerta:{habla:"aliado",animo:"miedo",
     arte:"puertaFaro",cap:"La puerta cerrada",
     pon:"escondida",nota:"Escondiste la lente. Bruma se fue a su bote, pero no se fue lejos.",
     txt:"Cerrás la puerta con llave y escondés la lente. Desde la ventana ves a Bruma bajar hasta su bote, mirar hacia arriba un rato largo y quedarse anclado en la oscuridad. «Va a volver», susurra {al}. ¿Qué hacés?",
@@ -41,13 +41,13 @@ Object.assign(historia,{
       {t:"Subir a la lámpara y descansar",ir:"luz"}
     ]
   },
-  camarote_fin:{habla:"bruma",
+  camarote_fin:{habla:"bruma",animo:"triste",
     arte:"camarote",cap:"La bitácora",
     nota:"Bitácora de Bruma: la última posición del Gaviota Gris está marcada con una cruz.",
     txt:"La bitácora cuenta todo: el temporal, la noche sin luz y una cruz dibujada en el mar. «Nunca quise robar la lente», dice Bruma. «Sólo quería volver a ver mi barco. ¿Me ayudás?» Volvés al faro con la bitácora bajo el brazo.",
     ops:[{t:"Volver al faro",ir:"luz"}]
   },
-  senales_fin:{habla:"aliado",
+  senales_fin:{habla:"aliado",animo:"sorpresa",
     arte:"viaje",cap:"La señal tiene respuesta",
     nota:"Señal del faro vecino: MAREA. Después marca un rumbo en el mapa.",
     txt:"Las luces de la ventana se detienen y la palabra queda flotando en el aire: MAREA. Después, el faro vecino apunta su haz hacia un punto del mapa. «Alguien nos está llamando», dice {al}. Volvés a la sala principal con el rumbo anotado.",
@@ -75,7 +75,7 @@ function morseSVG(codigo,x,y,paso=22,fill="#3a2410"){
 
 Object.assign(salas,{
   cueva:{
-    nombre:"La cueva del mar",tipo:"orden",faroAyuda:true,sig:"cueva_sal",pon:"perla",premio:["perla"],
+    nombre:"La cueva del mar",luz:[322,296],luzColor:"#bfefff",tipo:"orden",faroAyuda:true,sig:"cueva_sal",pon:"perla",premio:["perla"],
     secuencia:["sol","luna","estrella","ola"],unidad:"Piedra",estado:"activada",
     errorSec:"Las piedras se apagaron: ése no es el orden. Volvé a empezar.",
     piezas:[{id:"sol",c:"#f0a830",e:"☀️",n:523},{id:"luna",c:"#cfd8ea",e:"🌙",n:659},{id:"estrella",c:"#ffe27a",e:"⭐",n:784},{id:"ola",c:"#3c8fe0",e:"🌊",n:1047}],
@@ -133,7 +133,7 @@ Object.assign(salas,{
   },
 
   camarote:{
-    nombre:"El camarote de Bruma",tipo:"codigo",clave:"5372",sig:"camarote_fin",pon:"bitacora",premio:["bitacora"],
+    nombre:"El camarote de Bruma",luz:[540,254],luzColor:"#ffcf7a",tipo:"codigo",clave:"5372",sig:"camarote_fin",pon:"bitacora",premio:["bitacora"],
     victoria:"¡Clic! El baúl se abre y adentro hay una bitácora vieja con una cruz dibujada en el mar.",
     ayudas:[
       "Cada objeto del camarote esconde un número. Tocá todo.",
@@ -198,7 +198,7 @@ Object.assign(salas,{
   },
 
   senales:{
-    nombre:"La sala de señales",tipo:"palabra",clave:"MAREA",sig:"senales_fin",pon:"rumbo",
+    nombre:"La sala de señales",luz:[519,265],luzColor:"#ffe27a",tipo:"palabra",clave:"MAREA",sig:"senales_fin",pon:"rumbo",
     victoria:"Las luces de la ventana se detienen. La palabra era MAREA, y debajo el faro vecino marca un rumbo en el mapa.",
     ayudas:[
       "Cada grupo de rayas y puntos del libro es una letra.",

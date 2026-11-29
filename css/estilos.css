@@ -163,3 +163,22 @@ h1{font:700 clamp(30px,6vw,50px)/1.08 var(--titulo);color:var(--oro);margin:0;le
 .leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:13px;color:var(--suave)}
 .mapa .boton{margin-top:14px;width:100%}
 .isla:focus,.isla:focus-visible{outline:none}
+
+/* Gráficos: luz, sombras, parpadeo, parallax y confeti */
+.escena svg .obj{filter:drop-shadow(0 5px 4px rgba(0,0,0,.45))}
+@keyframes brillito{50%{filter:drop-shadow(0 5px 4px rgba(0,0,0,.45)) drop-shadow(0 0 7px rgba(255,208,110,.85))}}
+.escena svg .obj:hover{animation:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,208,110,.9)) brightness(1.12)}
+.luzSala{animation:vela 3.6s ease-in-out infinite;translate:calc(var(--px,0)*-8px) calc(var(--py,0)*-5px)}
+@keyframes vela{0%,100%{opacity:.92}35%{opacity:.7}55%{opacity:1}75%{opacity:.8}}
+.rayosSala{translate:calc(var(--px,0)*16px) calc(var(--py,0)*8px)}
+.arte .cielo{translate:calc(var(--px,0)*-10px) calc(var(--py,0)*-4px)}
+.arte .nubes{translate:calc(var(--px,0)*-16px) 0}
+.arte .lomas{translate:calc(var(--px,0)*12px) 0}
+.retrato .parp{animation:parpadeo 5s infinite}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.retrato.habla .boca{animation:habla .24s ease-in-out infinite alternate}
+@keyframes habla{to{transform:scaleY(1.5)}}
+.confeti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.confeti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:cae linear forwards}
+@keyframes cae{to{transform:translate(var(--d),105vh) rotate(var(--g))}}
+@media (prefers-reduced-motion:reduce){.luzSala,.retrato .parp{animation:none}}
