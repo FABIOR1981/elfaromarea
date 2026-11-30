@@ -144,7 +144,7 @@ function pasadizoSVG(){
   [30,80,130,180,230,280].forEach(x=>{const t=x/330;bloques+=`<path d="M${x} ${-5+t*75}V${260-t*70}"/>`;bloques+=`<path d="M${880-x} ${-5+t*75}V${260-t*70}"/>`});
   [150,215,280,345,410,475,540,605,670,735].forEach(x=>{lajas+=`<path d="M${x} 262L${440+(x-440)*.38} 190"/>`});
   [196,206,222,244].forEach(y=>{lajas+=`<path d="M${330-(y-190)*4.7} ${y}H${550+(y-190)*4.7}"/>`});
-  const antorcha=(x,s)=>`<g transform="translate(${x} 128)"><circle cy="-6" r="86" fill="url(#p-llama)"/><path d="M-14 38L-6 8H6L14 38Z" fill="#3a2a1c"/><rect x="-9" y="2" width="18" height="10" rx="2" fill="url(#g-bronce)"/><rect x="-3" y="10" width="6" height="40" fill="#5a3a22"/><path d="M-22 44H22" stroke="#2a1a10" stroke-width="5"/><path class="llama" d="M0 8Q-14 -12 0 -36Q14 -12 0 8Z" fill="#ffd25e"/><path d="M0 4Q-6 -8 0 -20Q6 -8 0 4Z" fill="#fff4c2"/></g>`;
+  const antorcha=(x,s)=>`<g transform="translate(${x} 128) scale(.85)"><circle cy="-6" r="86" fill="url(#p-llama)"/><path d="M-14 38L-6 8H6L14 38Z" fill="#3a2a1c"/><rect x="-9" y="2" width="18" height="10" rx="2" fill="url(#g-bronce)"/><rect x="-3" y="10" width="6" height="40" fill="#5a3a22"/><path d="M-22 44H22" stroke="#2a1a10" stroke-width="5"/><path class="llama" d="M0 8Q-14 -12 0 -36Q14 -12 0 8Z" fill="#ffd25e"/><path d="M0 4Q-6 -8 0 -20Q6 -8 0 4Z" fill="#fff4c2"/></g>`;
   return `<svg viewBox="0 0 880 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un pasadizo de piedra iluminado por antorchas">
   <defs>
     ${DEFS}
@@ -165,7 +165,7 @@ function pasadizoSVG(){
   <g stroke="#0c0704" stroke-width="2" opacity=".6" fill="none">${lajas}</g>
   <g fill="#000" opacity=".55"><polygon points="0,0 60,0 330,70 330,190 0,120" opacity=".5"/></g>
   <ellipse cx="440" cy="226" rx="190" ry="26" fill="url(#p-charco)"/>
-  ${antorcha(214)}${antorcha(666)}
+  ${antorcha(300)}${antorcha(580)}
   <path d="M0 0Q16 40 4 90M880 0Q864 40 876 90" stroke="#fff" stroke-width="1" opacity=".18" fill="none"/>
   <g transform="translate(440 222)"><ellipse cy="12" rx="38" ry="5" fill="#000" opacity=".4"/><path d="M-28 0Q-14 -10 0 -6V10Q-14 4 -28 14Z" fill="#6b4a2a"/><path d="M0 -6Q14 -10 28 0V14Q14 4 0 10Z" fill="#5a3d22"/><path d="M-22 2Q-12 -4 -2 -1M-22 7Q-12 1 -2 4M4 -1Q14 -4 22 2M4 4Q14 1 22 7" stroke="#e8d4a0" stroke-width="1.2" opacity=".6" fill="none"/></g>
   <g fill="#ffe9a8" opacity=".5">${Array.from({length:16},(_,n)=>`<circle cx="${250+(n*47)%380}" cy="${60+(n*29)%150}" r="${(1+(n%3)*.5).toFixed(1)}"/>`).join("")}</g>
@@ -243,13 +243,13 @@ function camaroteSVG(){
   <circle cx="440" cy="140" r="82" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>${remaches}
   <path d="M370 222L300 300H620L520 222Z" fill="url(#k-haz)"/>
   <circle cx="150" cy="150" r="130" fill="url(#k-luz)"/><circle cx="740" cy="170" r="130" fill="url(#k-luz)"/>
-  <ellipse cx="108" cy="190" rx="30" ry="5" fill="#000" opacity=".35"/><rect x="100" y="120" width="16" height="70" rx="3" fill="url(#g-bronce)"/><rect x="90" y="186" width="36" height="8" rx="2" fill="url(#g-bronce)"/>
+  <g transform="translate(92 0)"><ellipse cx="108" cy="190" rx="30" ry="5" fill="#000" opacity=".35"/><rect x="100" y="120" width="16" height="70" rx="3" fill="url(#g-bronce)"/><rect x="90" y="186" width="36" height="8" rx="2" fill="url(#g-bronce)"/>
   <g fill="#fff0d0"><rect x="86" y="96" width="6" height="24"/><rect x="104" y="90" width="6" height="30"/><rect x="122" y="96" width="6" height="24"/></g>
-  <g class="llama" fill="#ffcf5a"><circle cx="89" cy="92" r="4"/><circle cx="107" cy="86" r="4"/><circle cx="125" cy="92" r="4"/></g>
-  <g class="relieve"><rect x="640" y="130" width="160" height="110" rx="4" fill="#e8d4a0" stroke="#6f4616" stroke-width="5"/></g>
+  <g class="llama" fill="#ffcf5a"><circle cx="89" cy="92" r="4"/><circle cx="107" cy="86" r="4"/><circle cx="125" cy="92" r="4"/></g></g>
+  <g transform="translate(-84 0)"><g class="relieve"><rect x="640" y="130" width="160" height="110" rx="4" fill="#e8d4a0" stroke="#6f4616" stroke-width="5"/></g>
   <g fill="#7a4f1b" opacity=".85"><circle cx="680" cy="170" r="6"/><circle cx="720" cy="160" r="5"/><circle cx="760" cy="190" r="6"/><circle cx="700" cy="210" r="5"/></g>
   <path d="M668 176Q690 150 716 166T758 192" stroke="#b5522a" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
-  <circle cx="650" cy="138" r="3" fill="#c0392b"/><circle cx="790" cy="138" r="3" fill="#2e6fb0"/>
+  <circle cx="650" cy="138" r="3" fill="#c0392b"/><circle cx="790" cy="138" r="3" fill="#2e6fb0"/></g>
   <rect y="270" width="880" height="50" fill="url(#g-madera-osc)" filter="url(#madera)"/><rect y="266" width="880" height="6" fill="#7a5638"/>
   <polygon points="300,296 580,296 620,318 260,318" fill="#6a1f2b"/><polygon points="316,299 564,299 596,314 284,314" fill="#1f2f55"/><polygon points="340,302 540,302 560,311 320,311" fill="#8e2c39"/>
   <g transform="translate(790 262)"><ellipse cy="14" rx="40" ry="6" fill="#000" opacity=".4"/><ellipse rx="30" ry="9" fill="#d8c08a"/><ellipse rx="22" ry="6" fill="#c0a56a"/><ellipse cy="-8" rx="30" ry="9" fill="#e8d4a0"/><ellipse cy="-8" rx="20" ry="5" fill="#c0a56a"/></g>
