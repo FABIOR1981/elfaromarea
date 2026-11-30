@@ -327,17 +327,17 @@ ${alfombra([176,304],[484,304],[548,356],[112,356],["#1f4a3a","#3a2a14","#2a6a52
   },
 
   lampara:{
-    nombre:"La sala de la lámpara",tipo:"lampara",faroAyuda:true,sig:"bruma",secuencia:["rojo","azul","verde","amarillo"],
+    nombre:"La sala de la lámpara",tipo:"lampara",faroAyuda:true,sig:"bruma",secuencia:["azul","amarillo","rojo","verde"],
     victoria:"¡Los cuatro cristales se encienden uno tras otro y la lámpara estalla en luz!",
     ayudas:[
       "Hay un cofre con candado en la esquina. Seleccioná la llave en tu mochila y tocá el cofre.",
       "La lente va en el centro de la lámpara. Seleccionala en la mochila y tocá la lámpara.",
-      "El vitral tiene 4 colores. La nota del cofre dice cómo leerlos: en espiral, desde arriba a la izquierda, siguiendo las agujas del reloj."
+      "Ninguna pista dice el orden completo: juntá lo que dicen el cofre y la ventana. Uno marca cuál va primero, el otro cuál va último y cuáles van en el medio."
     ],
     objetos:{
-      ventana:{nom:"Ventana",txt:"Por la ventana se ven las luces de varios barcos que dan vueltas, perdidos en la oscuridad."},
-      vitral:{nom:"Vitral",txt:"Un vitral de cuatro cristales: rojo arriba a la izquierda, azul arriba a la derecha, verde abajo a la derecha y amarillo abajo a la izquierda.",nota:"Vitral: rojo (arriba izq.), azul (arriba der.), verde (abajo der.), amarillo (abajo izq.)."},
-      cofre:{nom:"Cofre",txt:"Un cofre con un candado de bronce. Necesitás una llave.",txtAbierto:"El cofre está abierto. Dentro hay una nota: «Encendé los cristales en espiral, desde arriba a la izquierda y siguiendo las agujas del reloj.»",nota:"",usa:{item:"llave",fx:"abrirCofre"}},
+      ventana:{nom:"Ventana",txt:"Tres barcos dan vueltas, perdidos. Sus faroles son de colores. Alguien dejó escrito en el vidrio: «El barco dorado entra antes que el rojo, y el verde entra último, pegado a las rocas.»",nota:"Ventana: el dorado (amarillo) va antes que el rojo; el verde va último."},
+      vitral:{nom:"Vitral",txt:"Un vitral de cuatro cristales: rojo, azul, verde y amarillo. Parece esperar un orden, pero el vitral no dice cuál."},
+      cofre:{nom:"Cofre",txt:"Un cofre con un candado de bronce. Necesitás una llave.",txtAbierto:"El cofre está abierto. Dentro hay una nota: «La lámpara despierta primero con el color del mar.»",nota:"",usa:{item:"llave",fx:"abrirCofre"}},
       lampara:{nom:"Lámpara",txt:"El centro de la lámpara está vacío: falta la lente.",txtLente:"La lente está en su lugar. Ahora falta encender los cristales en el orden correcto.",usa:{item:"lente",fx:"ponerLente"}}
     },
     svg:`
@@ -363,8 +363,8 @@ ${alfombra([196,304],[452,304],[512,356],[136,356],["#1f3a5e","#14233a","#2a5a8a
   <path d="M40 292V122Q40 56 104 56Q168 56 168 122V292Z" fill="url(#l-cielo)"/>
   <circle cx="132" cy="110" r="26" fill="url(#l-halo)" opacity=".5"/><circle cx="132" cy="110" r="9" fill="#fff4d2"/>
   <g fill="#fff"><circle cx="70" cy="90" r="1.4"/><circle cx="92" cy="130" r="1"/><circle cx="150" cy="150" r="1.2"/><circle cx="64" cy="170" r="1"/></g>
-  <g fill="#ffd27a"><circle cx="76" cy="214" r="3"/><circle cx="126" cy="188" r="3"/><circle cx="98" cy="252" r="3"/></g>
-  <g fill="url(#l-halo)" opacity=".7"><circle cx="76" cy="214" r="12"/><circle cx="126" cy="188" r="12"/><circle cx="98" cy="252" r="12"/></g>
+  <circle cx="76" cy="214" r="3" fill="#ffd27a"/><circle cx="126" cy="188" r="3" fill="#ff6b5e"/><circle cx="98" cy="252" r="3" fill="#7fe0a8"/>
+  <circle cx="76" cy="214" r="12" fill="#ffd27a" opacity=".3"/><circle cx="126" cy="188" r="12" fill="#ff6b5e" opacity=".3"/><circle cx="98" cy="252" r="12" fill="#7fe0a8" opacity=".3"/>
   <path d="M44 264Q72 252 104 264T164 264V292H44Z" fill="#0b2f56"/>
   <path d="M104 56V292M40 160H168" stroke="#4a5d77" stroke-width="4"/>
   <path d="M40 292V122Q40 56 104 56Q168 56 168 122V292Z" fill="none" stroke="url(#l-piedra)" stroke-width="12"/>

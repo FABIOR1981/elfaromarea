@@ -76,23 +76,23 @@ function morseSVG(codigo,x,y,paso=22,fill="#3a2410"){
 Object.assign(salas,{
   cueva:{
     nombre:"La cueva del mar",luz:[322,296],luzColor:"#bfefff",tipo:"orden",faroAyuda:true,sig:"cueva_sal",pon:"perla",premio:["perla"],
-    secuencia:["sol","luna","estrella","ola"],unidad:"Piedra",estado:"activada",
+    secuencia:["sol","luna","estrella","concha","ola"],unidad:"Piedra",estado:"activada",
     errorSec:"Las piedras se apagaron: ése no es el orden. Volvé a empezar.",
-    piezas:[{id:"sol",c:"#f0a830",e:"☀️",n:523},{id:"luna",c:"#cfd8ea",e:"🌙",n:659},{id:"estrella",c:"#ffe27a",e:"⭐",n:784},{id:"ola",c:"#3c8fe0",e:"🌊",n:1047}],
-    victoria:"Las cuatro piedras se encienden una tras otra y el agua del fondo se abre: dentro de una concha aparece una perla que brilla como una luna chiquita.",
+    piezas:[{id:"sol",c:"#f0a830",e:"☀️",n:523},{id:"luna",c:"#cfd8ea",e:"🌙",n:659},{id:"estrella",c:"#ffe27a",e:"⭐",n:784},{id:"concha",c:"#f4b6c2",e:"🐚",n:880},{id:"ola",c:"#3c8fe0",e:"🌊",n:1047}],
+    victoria:"Las cinco piedras se encienden una tras otra y el agua del fondo se abre: dentro de una concha aparece una perla que brilla como una luna chiquita.",
     ayudas:[
-      "Las paredes de la cueva guardan pistas sobre el orden de las piedras. Tocá todo.",
-      "El sol va primero y la ola va última. Te falta saber cuál sigue.",
-      "La pista que falta está en la grieta: con un farol se alumbra el fondo; con una cuerda se baja."
+      "Hay cuatro pistas en la cueva y ninguna dice todo el orden. Tocá todo, hasta lo que parece decoración.",
+      "El sol va primero y la ola va última. La luna va antes que la estrella. Falta ubicar la concha.",
+      "La pista de la concha está en el charco. La de la luna y la estrella, en la grieta: se alumbra con un farol o se baja con una cuerda."
     ],
     objetos:{
-      sol:{nom:"Pared del sol",txt:"Una talla de sol con rayos en la pared izquierda. Debajo dice: «Al empezar el día, el sol abre el camino.»",nota:"Pared del sol: el sol va primero."},
+      sol:{nom:"Pared del sol",txt:"Una talla de sol con rayos en la pared izquierda. Debajo dice: «Antes de que nadie despierte, el sol ya abrió el camino.»",nota:"Pared del sol: el sol va primero."},
       ola:{nom:"Pared de la ola",txt:"Una talla de olas en la pared derecha. Debajo dice: «Al final, siempre llega la ola.»",nota:"Pared de la ola: la ola va última."},
       grieta:{nom:"Grieta",flagLuz:"grieta",txt:"Una grieta oscura y profunda. Algo brilla allá abajo, pero no llegás a ver qué es. Hace falta alumbrar el fondo con un farol o bajar con una cuerda.",
         txtFarol:"Alumbrás el fondo de la grieta y ves una piedra grabada: «La luna va antes que la estrella.»",
         txtCuerda:"Atás la cuerda a una roca y bajás despacio. En el fondo hay una piedra grabada: «La luna va antes que la estrella.»",
         notaFarol:"Grieta: la luna va antes que la estrella.",usa:{item:"cuerda",fx:"bajarGrieta"}},
-      charco:{nom:"Charco",txt:"Un charco de agua clara con pececitos de colores. No tiene nada que ver con el acertijo, pero es muy lindo."}
+      charco:{nom:"Charco",txt:"Los pececitos nadan en fila y se detienen frente a una concha vacía. En el borde hay una marca: «La concha duerme justo después de la estrella.»",nota:"Charco: la concha va justo después de la estrella."}
     },
     svg:`
 <defs>

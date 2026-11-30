@@ -353,7 +353,7 @@ function tocaObjeto(id,nodo){
   nodo.classList.add("vista");
 }
 
-const NOTA_COFRE="Cofre: orden de los cristales en espiral, desde arriba a la izquierda, siguiendo las agujas del reloj.";
+const NOTA_COFRE="Cofre: el primer cristal es el color del mar.";
 const efectos={
   abrirCofre(nodo){
     E.flags.cofre=true;quita("llave");nodo.classList.add("vista");$("#candado").setAttribute("fill","#6fe0b5");
