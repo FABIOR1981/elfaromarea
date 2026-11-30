@@ -99,11 +99,11 @@ const DEFS=`
   <radialGradient id="g-calido"><stop offset="0" stop-color="#ffb84d" stop-opacity=".5"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
   <radialGradient id="g-vineta" cx="50%" cy="48%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
   <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".5"/></filter>
+  <linearGradient id="g-hondo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".5" stop-color="#000" stop-opacity="0"/></linearGradient>
   <filter id="suave"><feGaussianBlur stdDeviation="6"/></filter>`;
 
 /* Alfombra en perspectiva con borde, medallón y flecos; se calcula sobre un trapecio del piso */
-const ALFOMBRA=(()=>{
-  const A=[150,304],B=[490,304],C=[548,354],D=[92,354];
+const alfombra=(A,B,C,D,k=["#6a1f2b","#1f2f55","#8e2c39","#c0392b","#d6a24a"])=>{
   const P=(u,v)=>{const x0=A[0]+(D[0]-A[0])*v,x1=B[0]+(C[0]-B[0])*v,y=A[1]+(D[1]-A[1])*v;return[x0+(x1-x0)*u,y]};
   const f=p=>p[0].toFixed(1)+","+p[1].toFixed(1);
   const poly=(u0,v0,u1,v1)=>[P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)].map(f).join(" ");
@@ -116,20 +116,21 @@ const ALFOMBRA=(()=>{
   <polygon points="${poly(-.02,.02,1.02,1.12)}" fill="#000" opacity=".4" filter="url(#suave)"/>
   <g stroke="#e8d9b0" stroke-width="1.3" stroke-linecap="round" opacity=".9">${flecos}</g>
   <polygon points="${poly(0,0,1,1)}" fill="#6a1f2b"/>
-  <polygon points="${poly(.025,.07,.975,.93)}" fill="#1f2f55"/>
-  <g fill="#d6a24a" opacity=".95">${puntos}</g>
-  <polygon points="${poly(.07,.2,.93,.8)}" fill="#8e2c39"/>
-  <polygon points="${poly(.085,.25,.915,.75)}" fill="none" stroke="#d6a24a" stroke-width="1.2"/>
-  <polygon points="${rombo(.5,.5,.17,.3)}" fill="#d6a24a"/>
-  <polygon points="${rombo(.5,.5,.12,.22)}" fill="#1f2f55"/>
-  <polygon points="${rombo(.5,.5,.065,.12)}" fill="#c0392b"/>
-  <polygon points="${rombo(.24,.5,.06,.12)}" fill="#d6a24a"/><polygon points="${rombo(.76,.5,.06,.12)}" fill="#d6a24a"/>
-  <polygon points="${rombo(.34,.5,.035,.07)}" fill="#1f2f55"/><polygon points="${rombo(.66,.5,.035,.07)}" fill="#1f2f55"/>
+  <polygon points="${poly(.025,.07,.975,.93)}" fill="${k[1]}"/>
+  <g fill="${k[4]}" opacity=".95">${puntos}</g>
+  <polygon points="${poly(.07,.2,.93,.8)}" fill="${k[2]}"/>
+  <polygon points="${poly(.085,.25,.915,.75)}" fill="none" stroke="${k[4]}" stroke-width="1.2"/>
+  <polygon points="${rombo(.5,.5,.17,.3)}" fill="${k[4]}"/>
+  <polygon points="${rombo(.5,.5,.12,.22)}" fill="${k[1]}"/>
+  <polygon points="${rombo(.5,.5,.065,.12)}" fill="${k[3]}"/>
+  <polygon points="${rombo(.24,.5,.06,.12)}" fill="${k[4]}"/><polygon points="${rombo(.76,.5,.06,.12)}" fill="${k[4]}"/>
+  <polygon points="${rombo(.34,.5,.035,.07)}" fill="${k[1]}"/><polygon points="${rombo(.66,.5,.035,.07)}" fill="${k[1]}"/>
   <g stroke="#000" stroke-width=".6" opacity=".16">${tejido}</g>
   <polygon points="${poly(0,0,1,1)}" fill="url(#t-luzalf)"/>
   <polygon points="${poly(0,0,1,1)}" fill="none" stroke="#2a0d12" stroke-width="1.4"/>
 </g>`;
-})();
+};
+const ALFOMBRA=alfombra([150,304],[490,304],[548,354],[92,354]);
 
 /* Una concha de caracol en espiral: tres vueltas, estrías y boca */
 const concha=(x,y,r,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})">
@@ -294,6 +295,13 @@ ${estante(10,24,150,268,4,3)}${estante(480,24,150,268,4,8)}
   <rect x="415" y="65" width="52" height="64" fill="url(#g-vidrio)"/>
   <rect class="halo" x="402" y="52" width="78" height="90" rx="6"/>
 </g>
+${alfombra([176,304],[484,304],[548,356],[112,356],["#1f4a3a","#3a2a14","#2a6a52","#c0392b","#e0b24a"])}
+<g class="relieve"><path d="M498 34L512 292M522 34L536 292" stroke="url(#g-madera)" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g stroke="#5a3a22" stroke-width="5" stroke-linecap="round">${[70,110,150,190,230,268].map(y=>`<path d="M${498+(y-34)*.055} ${y}H${522+(y-34)*.055}"/>`).join("")}</g>
+<path d="M470 34H560" stroke="url(#g-bronce)" stroke-width="4"/>
+<g aria-hidden="true"><ellipse cx="84" cy="299" rx="34" ry="5" fill="#000" opacity=".4"/>
+<rect x="58" y="286" width="52" height="12" rx="2" fill="#7b2a3a"/><rect x="58" y="287" width="52" height="2" fill="#fff" opacity=".2"/><rect x="64" y="275" width="42" height="11" rx="2" fill="#34506e"/><rect x="64" y="276" width="42" height="2" fill="#fff" opacity=".2"/><rect x="70" y="265" width="34" height="10" rx="2" fill="#c79a3a"/><rect x="70" y="266" width="34" height="2" fill="#fff" opacity=".25"/>
+<path d="M58 292h52M64 280h42M70 270h34" stroke="#f3e8cb" stroke-width="1.4" opacity=".6"/></g>
 <rect x="190" y="236" width="270" height="56" fill="url(#g-madera-osc)"/>
 <rect x="184" y="230" width="282" height="12" rx="3" fill="url(#g-madera)" filter="url(#sombra)"/>
 <g class="obj" data-id="disco" tabindex="0" role="button" aria-label="Disco de cifrado">

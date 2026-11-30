@@ -102,21 +102,36 @@ const chicos=[500,524,552,580].map((x,i)=>`<g transform="translate(${x} 224)" fi
 const luzLejana=`<circle cx="790" cy="172" r="46" fill="url(#a-halo2)"/><circle cx="790" cy="172" r="4" fill="#e6ffff"/>`;
 
 function bibliotecaVentana(){
+  const polvo=Array.from({length:26},(_,i)=>`<circle cx="${(300+(i*53)%300)}" cy="${(30+(i*37)%200)}" r="${(1+(i%3)*.6).toFixed(1)}" fill="#ffe9a8" opacity="${(.25+(i%4)*.12).toFixed(2)}"/>`).join("");
   return `<svg viewBox="0 0 880 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Una biblioteca con una ventana al mar de noche">
   <defs>
     ${DEFS}
     <radialGradient id="a-halo"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
     <linearGradient id="v-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a18"/><stop offset="1" stop-color="#1d466e"/></linearGradient>
-    <radialGradient id="v-luz" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#ffc857" stop-opacity=".55"/><stop offset="1" stop-color="#ffc857" stop-opacity="0"/></radialGradient>
+    <radialGradient id="v-luz" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#ffc857" stop-opacity=".5"/><stop offset="1" stop-color="#ffc857" stop-opacity="0"/></radialGradient>
+    <linearGradient id="v-haz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd8ff" stop-opacity=".32"/><stop offset="1" stop-color="#bcd8ff" stop-opacity="0"/></linearGradient>
     <clipPath id="v-arco"><path d="M372 270V96Q372 28 440 28Q508 28 508 96V270Z"/></clipPath>
   </defs>
   <rect width="880" height="260" fill="#1d1428"/>
-  ${estante(36,10,270,260,4,3)}${estante(574,10,270,260,4,8)}
-  <path d="M364 270V96Q364 20 440 20Q516 20 516 96V270Z" fill="url(#g-madera)"/>
+  <g stroke="#fff" stroke-width="1" opacity=".04"><path d="M310 0V230M350 0V230M390 0V230M430 0V230M470 0V230M510 0V230M550 0V230"/></g>
+  ${estante(36,10,270,226,4,3)}${estante(574,10,270,226,4,8)}
+  <g class="relieve"><path d="M364 270V96Q364 20 440 20Q516 20 516 96V270Z" fill="url(#g-madera)"/></g>
   <g clip-path="url(#v-arco)"><rect x="360" y="20" width="160" height="250" fill="url(#v-cielo)"/>${estrellasSVG(26,140,12).replace(/cx="(\d+)"/g,(m,v)=>`cx="${360+v%160}"`)}
     <circle cx="470" cy="80" r="40" fill="url(#a-halo)" opacity=".5"/><circle cx="470" cy="80" r="16" fill="#fff4d2"/>
-    <path d="M360 200Q400 190 440 200T520 200V270H360Z" fill="#0f3a5a"/><path d="M360 224Q400 214 440 224T520 224V270H360Z" fill="#082340"/></g>
-  <path d="M440 20V270M364 150H516" stroke="#5a3a22" stroke-width="5"/>
+    <path d="M360 200Q400 190 440 200T520 200V270H360Z" fill="#0f3a5a"/><path d="M360 224Q400 214 440 224T520 224V270H360Z" fill="#082340"/>
+    <path d="M404 212l26-1M418 222l34-1" stroke="#9fd0ff" stroke-width="1.5" opacity=".45"/></g>
+  <path d="M440 20V236M364 150H516" stroke="#5a3a22" stroke-width="5"/><path d="M364 150H516" stroke="#e0a870" stroke-width="1.2" opacity=".4" transform="translate(0 -2)"/>
+  <path d="M376 236L300 262H640L516 236Z" fill="url(#v-haz)"/>
+  <rect y="232" width="880" height="28" fill="url(#g-madera-osc)"/><path d="M0 246H880" stroke="#160b05" stroke-width="2" opacity=".7"/><rect y="230" width="880" height="4" fill="#7a5638"/>
+  <g transform="translate(0 0)">
+    <polygon points="352,258 528,258 560,240 320,240" fill="#6a1f2b"/><polygon points="360,255 520,255 544,243 336,243" fill="#1f2f55"/><polygon points="372,252 508,252 524,246 356,246" fill="#8e2c39"/>
+  </g>
+  <rect x="332" y="206" width="216" height="9" rx="3" fill="url(#g-madera)" filter="url(#sombra)"/><rect x="346" y="214" width="8" height="30" fill="url(#g-madera-osc)"/><rect x="526" y="214" width="8" height="30" fill="url(#g-madera-osc)"/>
+  <path d="M470 206q18-10 36-3v9q-18-6-36 3zM506 203q16-6 30 3v9q-14-5-30-3z" fill="#f3e8cb" stroke="#8a5a2a" stroke-width="1.4"/>
+  <path d="M372 206v-12" stroke="#8a6a2a" stroke-width="3"/><rect x="360" y="203" width="26" height="5" rx="2" fill="url(#g-bronce)"/><path d="M352 196Q372 176 392 196Z" fill="#3aa078"/>
+  <circle cx="372" cy="196" r="64" fill="url(#g-calido)" opacity=".6"/>
+  <rect x="420" y="198" width="34" height="8" fill="#7b2a3a"/><rect x="424" y="191" width="30" height="7" fill="#2e6fb0"/>
+  ${polvo}
   <rect width="880" height="260" fill="url(#v-luz)"/>
   <rect width="880" height="260" fill="url(#g-vineta)"/>
   </svg>`;
@@ -237,19 +252,21 @@ function polvoSVG(){
 
 /* Estante con libros de colores variados */
 function estante(x,y,w,h,filas,sem){
-  const r=azar(sem),cols=["#9b2d2d","#2e6fb0","#2f7f7a","#c79a3a","#5b4fb0","#7a3b6e","#3b7a4a","#b5622e"];
+  const r=azar(sem),cols=["#9b2d2d","#2e6fb0","#2f7f7a","#c79a3a","#5b4fb0","#7a3b6e","#3b7a4a","#b5622e","#7b2a3a","#34506e"];
   const fh=(h-12)/filas;
-  let o=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#g-madera)"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" fill="#1c110b"/>`;
+  let o=`<g class="relieve"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="url(#g-madera)"/></g><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" fill="#140b07"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" fill="url(#g-hondo)"/>`;
   for(let f=0;f<filas;f++){
     const base=y+6+(f+1)*fh;let cx=x+10;
     while(cx<x+w-22){
-      const bw=9+Math.floor(r()*9),bh=fh*(.6+r()*.3),c=cols[Math.floor(r()*cols.length)],top=(base-bh-4).toFixed(1);
-      o+=`<rect x="${cx}" y="${top}" width="${bw}" height="${bh.toFixed(1)}" fill="${c}"/><rect x="${cx}" y="${top}" width="${bw}" height="3" fill="#fff" opacity=".18"/><rect x="${cx}" y="${(base-bh*.7-4).toFixed(1)}" width="${bw}" height="2" fill="#e8c46a" opacity=".8"/>`;
+      if(r()<.07){o+=`<ellipse cx="${(cx+7).toFixed(1)}" cy="${(base-5).toFixed(1)}" rx="8" ry="2" fill="#000" opacity=".4"/><path d="M${(cx+1).toFixed(1)} ${(base-4).toFixed(1)}h12l-2-9h-8z" fill="#c79a3a"/><ellipse cx="${(cx+7).toFixed(1)}" cy="${(base-13).toFixed(1)}" rx="6" ry="2" fill="#ffe6a8"/>`;cx+=18;continue}
+      const bw=8+Math.floor(r()*10),bh=fh*(.55+r()*.35),c=cols[Math.floor(r()*cols.length)],top=(base-bh-4);
+      const inc=r()<.08?(r()<.5?-9:9):0,t=inc?`transform="rotate(${inc} ${(cx+bw/2).toFixed(1)} ${(base-4).toFixed(1)})"`:"";
+      o+=`<g ${t}><rect x="${cx}" y="${top.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" fill="${c}"/><rect x="${cx+bw-3}" y="${top.toFixed(1)}" width="3" height="${bh.toFixed(1)}" fill="#000" opacity=".28"/><rect x="${cx}" y="${top.toFixed(1)}" width="2" height="${bh.toFixed(1)}" fill="#fff" opacity=".16"/><rect x="${cx}" y="${top.toFixed(1)}" width="${bw}" height="3" fill="#fff" opacity=".18"/><rect x="${cx}" y="${(base-bh*.78-4).toFixed(1)}" width="${bw}" height="2" fill="#e8c46a" opacity=".85"/><rect x="${cx}" y="${(base-bh*.3-4).toFixed(1)}" width="${bw}" height="1.6" fill="#e8c46a" opacity=".6"/><rect x="${(cx+bw*.25).toFixed(1)}" y="${(base-bh*.6-4).toFixed(1)}" width="${(bw*.5).toFixed(1)}" height="4" rx="1" fill="#f3e8cb" opacity=".55"/></g>`;
       cx+=bw+1;
     }
-    o+=`<rect x="${x+6}" y="${(base-4).toFixed(1)}" width="${w-12}" height="6" fill="url(#g-madera)"/>`;
+    o+=`<rect x="${x+6}" y="${(base-4).toFixed(1)}" width="${w-12}" height="7" fill="url(#g-madera)"/><rect x="${x+6}" y="${(base-4).toFixed(1)}" width="${w-12}" height="1.6" fill="#ffd9a0" opacity=".5"/><rect x="${x+6}" y="${(base+3).toFixed(1)}" width="${w-12}" height="5" fill="#000" opacity=".35"/>`;
   }
-  return o;
+  return o+`<rect x="${x+6}" y="${y+6}" width="9" height="${h-12}" fill="#000" opacity=".3"/>`;
 }
 
 /* Rueda de letras del disco de cifrado */
