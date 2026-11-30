@@ -315,19 +315,44 @@ function vistaSala(id){
     if(E.diario.some(d=>d.startsWith(S.objetos[o.dataset.id].nom+":")))o.classList.add("vista");
   });
   $("#btnPista").onclick=pedirPista;
-  rellenaFondo($(".escena"));
+  ajustaEscena($(".escena"),S);
 }
 
-/* Copia difuminada de la escena detrás de ella: rellena las franjas cuando la caja no tiene su proporción */
-function rellenaFondo(esc){
+/* La sala se re-encuadra a la caja disponible: la pared y el piso se extienden, sin franjas ni rellenos */
+function ajustaEscena(esc,S){
   const sv=esc.querySelector("svg[role=img]");if(!sv)return;
-  const f=document.createElement("div");f.className="fondoClon";f.setAttribute("aria-hidden","true");
-  f.innerHTML=sv.outerHTML;
-  f.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
-  f.querySelectorAll("[data-id],[tabindex],[role],[aria-label]").forEach(e=>["data-id","tabindex","role","aria-label"].forEach(a=>e.removeAttribute(a)));
-  f.querySelectorAll(".obj").forEach(e=>e.classList.remove("obj"));
-  f.firstElementChild.setAttribute("preserveAspectRatio","xMidYMid slice");
-  esc.prepend(f);
+  sv.querySelectorAll("rect").forEach(r=>{
+    if(r.closest(".obj")||r.getAttribute("width")!=="640"||r.getAttribute("x"))return;
+    r.setAttribute("x","-1200");r.setAttribute("width","3040");
+  });
+  sv.querySelectorAll("path:not(.halo)").forEach(p=>{
+    if(p.closest(".obj"))return;
+    const d=p.getAttribute("d");if(!d||!/H640|V292|V360|M\d+ 0V/.test(d))return;
+    p.setAttribute("d",d.replace(/M0 (\d+)H640/g,"M-1200 $1H1840").replace(/M(\d+) 0V(\d+)/g,"M$1 -800V$2").replace(/M(\d+) 292V360/g,"M$1 292V1200"));
+  });
+  const ext=S.ext;
+  if(ext&&!sv.querySelector(".ext")){
+    const oscuro=(c,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*f)).toString(16).padStart(2,"0")).join("");
+    const grad=(id,base)=>{const c=[.7,.95,1.12,.95,.7].map(f=>oscuro(base,f));return `<linearGradient id="${id}" x1="0" x2="1" y1="0" y2="0">${c.map((k,i)=>`<stop offset="${i/4}" stop-color="${k}"/>`).join("")}</linearGradient>`};
+    const fade=(id,a,b)=>`<linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${a}"/><stop offset="1" stop-color="#fff" stop-opacity="${b}"/></linearGradient>`;
+    const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","ext");g.setAttribute("pointer-events","none");
+    g.innerHTML=`<defs>${grad("ext-t",ext.t)}${grad("ext-b",ext.b)}
+      <linearGradient id="ext-ft" x1="0" x2="0" y1="0" y2="1"><stop offset=".973" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <linearGradient id="ext-fb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".028" stop-color="#fff"/></linearGradient>
+      <mask id="ext-mt" maskUnits="userSpaceOnUse" x="-2400" y="-1000" width="5440" height="1024"><rect x="-2400" y="-1000" width="5440" height="1024" fill="url(#ext-ft)"/></mask>
+      <mask id="ext-mb" maskUnits="userSpaceOnUse" x="-2400" y="336" width="5440" height="1000"><rect x="-2400" y="336" width="5440" height="1000" fill="url(#ext-fb)"/></mask></defs>
+      <rect x="-2400" y="0" width="2401" height="360" fill="${oscuro(ext.t,.7)}"/><rect x="639" y="0" width="2401" height="360" fill="${oscuro(ext.t,.7)}"/>
+      <rect x="-2400" y="-1000" width="5440" height="1024" fill="url(#ext-t)" mask="url(#ext-mt)"/><rect x="-2400" y="336" width="5440" height="1000" fill="url(#ext-b)" mask="url(#ext-mb)"/>`;
+    sv.appendChild(g);
+  }
+  const encuadra=()=>{
+    const cw=esc.clientWidth,ch=esc.clientHeight;if(!cw||!ch)return;
+    const a=cw/ch;let x=0,y=0,w=640,h=360;
+    if(a<16/9){h=640/a;y=-(h-360)*.4}else{w=360*a;x=-(w-640)/2}
+    sv.setAttribute("viewBox",`${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  };
+  encuadra();
+  if(window.ResizeObserver){if(esc._ro)esc._ro.disconnect();esc._ro=new ResizeObserver(encuadra);esc._ro.observe(esc)}
 }
 
 const decir=t=>{$("#msg").textContent=t};

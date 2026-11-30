@@ -54,3 +54,7 @@ Object.assign(salas,{
 historia.bruma.clima=historia.bruma_puerta.clima=historia.bruma_habla.clima="niebla";
 salas.cueva.musica="cueva";
 const MUSICA={bruma:"tension",bruma_habla:"tension",bruma_puerta:"tension",alerta:"tension",cueva_ent:"cueva",cueva_sal:"cueva",luz:"triunfo",camarote_fin:"misterio",senales_fin:"misterio"};
+
+/* Colores base de pared/techo (t) y piso/agua (b) de cada sala: sirven para extender la escena cuando la caja es más alta o ancha que 16:9 */
+const EXT_SALAS={taller:{t:"#1a2a40",b:"#1a0f0b"},biblioteca:{t:"#2c2038",b:"#1a100b"},lampara:{t:"#15233a",b:"#191826"},cueva:{t:"#131c2b",b:"#07131f"},camarote:{t:"#2e1b11",b:"#1a0e08"},senales:{t:"#101b2e",b:"#1a110b"},haz:{t:"#060a1b",b:"#061326"}};
+Object.entries(EXT_SALAS).forEach(([k,v])=>{salas[k].ext=v});
