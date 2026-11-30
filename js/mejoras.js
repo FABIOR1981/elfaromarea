@@ -69,12 +69,14 @@ const musicaDe=()=>E.pantalla==="titulo"?"calma":E.pantalla==="sala"?salas[E.sal
 
 /* Minijuego: mantener el haz del faro sobre el barco */
 const HAZ={lampara:[78,60],largo:900,ancho:.13,seg:6};
+const hazAjuste=()=>E.flags.facil?{ancho:.2,seg:4}:{ancho:HAZ.ancho,seg:HAZ.seg};
 const hazCtl={ang:.7,barco:0};
 function juegoHaz(a){
   const g=$("#hazG"),svg=g.ownerSVGElement,[lx,ly]=HAZ.lampara;
   a.innerHTML=`<div class="hazUI"><button class="boton" id="hazIzq" aria-label="Acercar el haz a la costa">◀ Cerca</button><div class="medidor" role="progressbar" aria-label="Barco guiado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="hazBarra"></i></div><button class="boton" id="hazDer" aria-label="Alejar el haz hacia el mar">Lejos ▶</button></div>`;
   g.innerHTML=`<polygon id="hazRayo" fill="#fff0b5" opacity=".42"/><g id="hazBarco"><ellipse cy="14" rx="40" ry="6" fill="#000" opacity=".3"/><path d="M-30 0H30L22 12H-22Z" fill="#8a6a4a"/><path d="M0 -4V-46" stroke="#cdbf9f" stroke-width="2"/><path d="M2 -44V-8H26Z" fill="#eadfc4"/><path d="M-2 -40V-8H-20Z" fill="#cdbf9f"/></g>`;
   const rayo=$("#hazRayo"),barco=$("#hazBarco"),barra=$("#hazBarra"),medidor=barra.parentNode;
+  const aj=hazAjuste();
   let t=0,prog=0,ultimo=performance.now(),mueve=0,fin=false;
   const limita=v=>Math.max(.12,Math.min(1.3,v));
   const punto=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());hazCtl.ang=limita(Math.atan2(p.y-ly,p.x-lx))};
@@ -95,10 +97,10 @@ function juegoHaz(a){
     if(mueve)hazCtl.ang=limita(hazCtl.ang+mueve*dt*1.2);
     const bx=370+170*Math.sin(.55*t)+(prog>.4?45*Math.sin(1.6*t):0),by=252+5*Math.sin(2.1*t);
     hazCtl.barco=Math.atan2(by-ly,bx-lx);
-    const dentro=Math.abs(hazCtl.ang-hazCtl.barco)<HAZ.ancho;
-    prog=Math.max(0,Math.min(1,prog+(dentro?dt/HAZ.seg:-dt/(HAZ.seg*1.6))));
+    const dentro=Math.abs(hazCtl.ang-hazCtl.barco)<aj.ancho;
+    prog=Math.max(0,Math.min(1,prog+(dentro?dt/aj.seg:-dt/(aj.seg*1.6))));
     const p=d=>`${lx+HAZ.largo*Math.cos(hazCtl.ang+d)},${ly+HAZ.largo*Math.sin(hazCtl.ang+d)}`;
-    rayo.setAttribute("points",`${lx},${ly} ${p(-HAZ.ancho)} ${p(HAZ.ancho)}`);
+    rayo.setAttribute("points",`${lx},${ly} ${p(-aj.ancho)} ${p(aj.ancho)}`);
     barco.setAttribute("transform",`translate(${bx} ${by}) rotate(${3*Math.sin(2.1*t)})`);
     barco.style.filter=dentro?"drop-shadow(0 0 8px #fff0b5)":"";
     barra.style.width=`${prog*100}%`;medidor.setAttribute("aria-valuenow",Math.round(prog*100));

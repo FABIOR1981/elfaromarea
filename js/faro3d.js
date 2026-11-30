@@ -219,10 +219,12 @@ async function faro3D(marco){
   marco.prepend(_c);_c.style.opacity=0;
   const raiz=document.documentElement.style,t0=performance.now(),mueve=!sinMovimiento();
   const mirax=mundo.tieneFaro?mundo.faroX*.72:0,mira=mundo.tieneFaro?5.2:3.6,altura=mundo.tieneFaro?4.2:3.2;
-  let listo=false;
+  let listo=false,par=0;
+  const lento=matchMedia("(pointer:coarse)").matches;
   function cuadro(){
     if(mia!==_ficha||!_c.isConnected){obs.disconnect();return}
-    if(!document.hidden){
+    par^=1;
+    if(!document.hidden&&(!mueve||!(lento&&par))){
       const t=(performance.now()-t0)/1000;
       const px=parseFloat(raiz.getPropertyValue("--px"))||0,py=parseFloat(raiz.getPropertyValue("--py"))||0;
       cam.position.set(mirax-3.8+px*1.1,altura-py*.5,15.5);cam.lookAt(mirax+px*.3,mira,0);

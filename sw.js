@@ -1,4 +1,4 @@
-const VERSION="faro-v4";
+const VERSION="faro-v5";
 const BASE=["./","index.html","css/estilos.css","css/fuentes.css","js/faro3d.js","js/arte.js","js/sonido.js","js/personajes.js","js/datos.js","js/capitulos2.js","js/extras.js","js/mejoras.js","js/juego.js","manifest.webmanifest","iconos/faro-192.png","iconos/faro-512.png"];
 
 self.addEventListener("install",e=>{

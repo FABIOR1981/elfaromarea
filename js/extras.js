@@ -3,18 +3,18 @@ Object.assign(historia,{
   alerta:{habla:"aliado",animo:"miedo",
     arte:"torre",cap:"Tormenta sobre el mar",clima:"tormenta",
     txt:"La lámpara gira, pero el viento trae una tormenta. Un barco pesquero se acerca a las rocas sin ver el peligro. «¡Hay que guiarlo con el haz!», grita {al}. «¡Movelo vos, rápido!»",
-    ops:[{t:"Tomar el mando de la lámpara",ir:"sala:haz"}]
+    ops:[{t:"Tomar el mando de la lámpara",ir:"sala:haz"},{t:"Pedirle a {al} que te ayude a apuntar (más fácil)",pon:"facil",ir:"sala:haz"}]
   },
   salvado:{habla:"aliado",animo:"feliz",
     arte:"faroEncendido",cap:"El barco está a salvo",
     nota:"El barco pesquero llegó a puerto gracias a tu haz de luz.",
     txt:"El barco esquiva las rocas y entra al puerto entre aplausos. Pero en la oscuridad, un bote sin luces atraca en la isla y alguien alto sube la escalera.",
-    ops:[{t:"Ir a ver quién es",ir:"bruma"}]
+    ops:[{t:"Ir a ver quién es",ir:"bruma"},{t:"Saludar a los pescadores antes de ir",pon:"pescadores",ir:"bruma"}]
   },
   recuerdos:{habla:"anselmo",animo:"feliz",
     arte:"faroEncendido",cap:"Los recuerdos del faro",
     txt:"Apoyás la mano en la lente y el faro te muestra imágenes: Anselmo de joven, Bruma remando bajo la lluvia, y todos los chicos que van a ser faroleros después de vos. «Cada luz recuerda a quien la cuidó», susurra una voz.",
-    ops:[{t:"Dejar que el faro te recuerde",ir:"f_recuerdos"}]
+    ops:[{t:"Dejar que el faro te recuerde",ir:"f_recuerdos"},{t:"Guardar el secreto y volver",ir:"luz"}]
   },
   f_recuerdos:{arte:"faroAmanecer",cap:"Final 9 · La memoria del faro",fin:9,
     txt:"Desde esa noche, el faro guarda tu nombre junto al de Anselmo, el de Bruma y el de todos los que cuidaron la luz. Cada vez que alguien lo enciende, una estrella nueva aparece en el cielo: la tuya."}
@@ -23,7 +23,7 @@ historia.luz.ops.push({t:"✨ Pedirle al faro que te muestre sus recuerdos",si:"
 salas.lampara.sig="alerta";
 Object.assign(salas,{
   haz:{
-    nombre:"La lámpara en la tormenta",tipo:"haz",sig:"salvado",musica:"tension",
+    nombre:"La lámpara en la tormenta",tipo:"haz",intro:"Apuntá el haz hacia el barco y mantenelo encima hasta que la barra se llene.",sig:"salvado",musica:"tension",
     victoria:"¡El barco pasó entre las rocas y llegó al puerto! Tu pulso fue firme.",
     pon:"salvado",clima:"tormenta",ayudas:[
       "Mové el mouse o el dedo para apuntar el haz del faro. Mantenelo sobre el barco.",
