@@ -101,6 +101,73 @@ const DEFS=`
   <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".5"/></filter>
   <filter id="suave"><feGaussianBlur stdDeviation="6"/></filter>`;
 
+/* Alfombra en perspectiva con borde, medallón y flecos; se calcula sobre un trapecio del piso */
+const ALFOMBRA=(()=>{
+  const A=[150,304],B=[490,304],C=[548,354],D=[92,354];
+  const P=(u,v)=>{const x0=A[0]+(D[0]-A[0])*v,x1=B[0]+(C[0]-B[0])*v,y=A[1]+(D[1]-A[1])*v;return[x0+(x1-x0)*u,y]};
+  const f=p=>p[0].toFixed(1)+","+p[1].toFixed(1);
+  const poly=(u0,v0,u1,v1)=>[P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)].map(f).join(" ");
+  const rombo=(u,v,du,dv)=>[P(u,v-dv),P(u+du,v),P(u,v+dv),P(u-du,v)].map(f).join(" ");
+  let flecos="",puntos="",tejido="";
+  for(let i=0;i<=16;i++){const v=.05+i*.055;[0,1].forEach(l=>{const p=P(l,v),q=[p[0]+(l?7:-7)*(.8+v*.3),p[1]+.6];flecos+=`<path d="M${f(p)}L${f(q)}"/>`})}
+  for(let i=0;i<16;i++){const u=.07+i*.0575;[.135,.865].forEach(v=>{const p=P(u,v);puntos+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.5"/>`})}
+  for(let i=1;i<22;i++){const v=i/22;tejido+=`<path d="M${f(P(0,v))}L${f(P(1,v))}"/>`}
+  return `<g aria-hidden="true">
+  <polygon points="${poly(-.02,.02,1.02,1.12)}" fill="#000" opacity=".4" filter="url(#suave)"/>
+  <g stroke="#e8d9b0" stroke-width="1.3" stroke-linecap="round" opacity=".9">${flecos}</g>
+  <polygon points="${poly(0,0,1,1)}" fill="#6a1f2b"/>
+  <polygon points="${poly(.025,.07,.975,.93)}" fill="#1f2f55"/>
+  <g fill="#d6a24a" opacity=".95">${puntos}</g>
+  <polygon points="${poly(.07,.2,.93,.8)}" fill="#8e2c39"/>
+  <polygon points="${poly(.085,.25,.915,.75)}" fill="none" stroke="#d6a24a" stroke-width="1.2"/>
+  <polygon points="${rombo(.5,.5,.17,.3)}" fill="#d6a24a"/>
+  <polygon points="${rombo(.5,.5,.12,.22)}" fill="#1f2f55"/>
+  <polygon points="${rombo(.5,.5,.065,.12)}" fill="#c0392b"/>
+  <polygon points="${rombo(.24,.5,.06,.12)}" fill="#d6a24a"/><polygon points="${rombo(.76,.5,.06,.12)}" fill="#d6a24a"/>
+  <polygon points="${rombo(.34,.5,.035,.07)}" fill="#1f2f55"/><polygon points="${rombo(.66,.5,.035,.07)}" fill="#1f2f55"/>
+  <g stroke="#000" stroke-width=".6" opacity=".16">${tejido}</g>
+  <polygon points="${poly(0,0,1,1)}" fill="url(#t-luzalf)"/>
+  <polygon points="${poly(0,0,1,1)}" fill="none" stroke="#2a0d12" stroke-width="1.4"/>
+</g>`;
+})();
+
+/* Una concha de caracol en espiral: tres vueltas, estrías y boca */
+const concha=(x,y,r,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})">
+  <ellipse cx="0" cy="11" rx="12" ry="2.4" fill="#000" opacity=".25"/>
+  <path d="M-3.5 -15.5Q-2.8 -19 -1.5 -15.5Z" fill="#c97352" stroke="#8a4328" stroke-width=".8"/>
+  <ellipse cx="-3" cy="-11" rx="5.6" ry="4.6" fill="url(#t-concha2)" stroke="#9a4e30" stroke-width="1"/>
+  <ellipse cx="-2" cy="-4" rx="8.4" ry="6.6" fill="url(#t-concha2)" stroke="#9a4e30" stroke-width="1"/>
+  <ellipse cx="0" cy="3.5" rx="11.5" ry="8.4" fill="url(#t-concha2)" stroke="#9a4e30" stroke-width="1.1"/>
+  <g fill="none" stroke="#a85a3a" stroke-width="1" opacity=".75" stroke-linecap="round"><path d="M-10 1Q0 -3 10.5 2"/><path d="M-8 6Q0 3 9 7"/><path d="M-7 -4Q-2 -7 5 -4"/><path d="M-5.5 -10Q-3 -12 -.5 -10"/></g>
+  <path d="M3 4.5Q9 4 9.5 9Q5 12 1.5 10Q1 6.5 3 4.5Z" fill="#7a3a22"/><path d="M3 4.5Q9 4 9.5 9" fill="none" stroke="#ffd9c2" stroke-width="1.4" stroke-linecap="round"/>
+  <ellipse cx="-4.5" cy="-1" rx="3" ry="1.6" fill="#fff" opacity=".4" transform="rotate(-25 -4.5 -1)"/>
+</g>`;
+
+/* Frasco de vidrio con tapón de corcho, arena en capas y dos caracoles */
+const FRASCO=`<g class="obj" data-id="caracoles" tabindex="0" role="button" aria-label="Frasco con caracoles" transform="translate(0 32)">
+  <rect x="420" y="214" width="170" height="11" fill="url(#g-madera)" filter="url(#sombra)"/>
+  <path d="M440 225v14M570 225v14" stroke="#6f4616" stroke-width="4"/>
+  <ellipse cx="502" cy="215" rx="40" ry="4.5" fill="#000" opacity=".4" filter="url(#suave)"/>
+  <path d="M480 158Q464 162 464 178V204Q464 215 475 215H529Q540 215 540 204V178Q540 162 524 158Z" fill="#0b1a26" opacity=".35"/>
+  <clipPath id="t-frasco"><path d="M480 158Q464 162 464 178V204Q464 215 475 215H529Q540 215 540 204V178Q540 162 524 158Z"/></clipPath>
+  <g clip-path="url(#t-frasco)">
+    <path d="M462 192Q476 186 490 191T520 190T542 191V218H462Z" fill="url(#t-arena)"/>
+    <path d="M462 203Q484 199 502 204T542 202V218H462Z" fill="#d1b985" opacity=".7"/>
+    <g fill="#8c7440" opacity=".65"><circle cx="472" cy="198" r="1"/><circle cx="498" cy="206" r="1.1"/><circle cx="526" cy="200" r="1"/><circle cx="510" cy="210" r="1"/><circle cx="480" cy="209" r="1.2"/><circle cx="534" cy="208" r="1"/></g>
+    <ellipse cx="505" cy="209" rx="5" ry="3" fill="#9a8c7a"/><ellipse cx="505" cy="208" rx="3" ry="1.6" fill="#b8ab9a"/>
+  </g>
+  ${concha(485,186,18,1)}${concha(520,185,-24,.95)}
+  <path d="M480 158Q464 162 464 178V204Q464 215 475 215H529Q540 215 540 204V178Q540 162 524 158Z" fill="url(#t-vidrio2)" stroke="#d3eef8" stroke-width="1.8" stroke-opacity=".85"/>
+  <path d="M480 158V146H524V158" fill="url(#t-vidrio2)" stroke="#d3eef8" stroke-width="1.6" stroke-opacity=".85"/>
+  <path d="M481 146h42" stroke="#d3eef8" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M482 134H522L524 148H480Z" fill="url(#t-corcho)" stroke="#6a4a26" stroke-width="1.2"/>
+  <ellipse cx="502" cy="134" rx="20" ry="3.4" fill="#c99a62" stroke="#6a4a26" stroke-width="1"/>
+  <g stroke="#7d5a30" stroke-width="1" opacity=".6" fill="none"><path d="M488 138q3 2 6 0M500 141q4 2 7 0M510 137q3 2 6 0M492 144q3 1 5 0"/></g>
+  <path d="M472 170Q470 166 476 164" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M470 174V198" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <path d="M533 176V190" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+  <rect class="halo" x="454" y="126" width="94" height="96" rx="8"/>
+</g>`;
+
 const salas={
   taller:{
     nombre:"El taller del farero",tipo:"codigo",clave:"592",sig:"cap2",premio:["llave"],
@@ -123,6 +190,11 @@ const salas={
   <linearGradient id="t-papel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e5b6"/><stop offset="1" stop-color="#d4bb7c"/></linearGradient>
   <radialGradient id="t-cara"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e3d3ae"/></radialGradient>
   <radialGradient id="t-concha" cx="35%" cy="35%"><stop offset="0" stop-color="#ffd9c2"/><stop offset="1" stop-color="#d6805c"/></radialGradient>
+  <linearGradient id="t-vidrio2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d6f0fa" stop-opacity=".42"/><stop offset=".25" stop-color="#bfe3f2" stop-opacity=".1"/><stop offset=".75" stop-color="#bfe3f2" stop-opacity=".08"/><stop offset="1" stop-color="#d6f0fa" stop-opacity=".34"/></linearGradient>
+  <linearGradient id="t-arena" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecdcaa"/><stop offset="1" stop-color="#bda26a"/></linearGradient>
+  <linearGradient id="t-corcho" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d1a56e"/><stop offset=".5" stop-color="#b98a55"/><stop offset="1" stop-color="#8f6738"/></linearGradient>
+  <linearGradient id="t-luzalf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+  <radialGradient id="t-concha2" cx="35%" cy="30%"><stop offset="0" stop-color="#fff0e0"/><stop offset=".55" stop-color="#e9a07c"/><stop offset="1" stop-color="#b8603e"/></radialGradient>
   <clipPath id="t-ojo"><circle cx="320" cy="104" r="56"/></clipPath>
 </defs>
 <rect width="640" height="360" fill="url(#t-pared)"/>
@@ -132,7 +204,7 @@ const salas={
 <rect y="292" width="640" height="68" fill="url(#g-madera-osc)"/>
 <path d="M0 318H640M0 342H640M120 292V360M300 292V360M470 292V360M600 292V360" stroke="#160b05" stroke-width="2.5" opacity=".8"/>
 <rect y="288" width="640" height="6" fill="#7a5638"/>
-<rect x="200" y="320" width="250" height="32" rx="8" fill="#6e2a30" stroke="#d6a24a" stroke-width="2" stroke-dasharray="8 5" opacity=".92"/>
+${ALFOMBRA}
 
 <circle cx="320" cy="112" r="72" fill="#000" opacity=".4" filter="url(#suave)"/>
 <circle cx="320" cy="104" r="67" fill="url(#g-bronce)"/><circle cx="320" cy="104" r="58" fill="#3d2a10"/>
@@ -165,17 +237,7 @@ const salas={
   <circle cx="500" cy="104" r="40" fill="url(#g-vidrio)"/>
   <circle class="halo" cx="500" cy="104" r="58"/>
 </g>
-<g class="obj" data-id="caracoles" tabindex="0" role="button" aria-label="Frasco con caracoles" transform="translate(0 24)">
-  <rect x="420" y="214" width="170" height="11" fill="url(#g-madera)" filter="url(#sombra)"/>
-  <path d="M440 225v14M570 225v14" stroke="#6f4616" stroke-width="4"/>
-  <rect x="470" y="162" width="62" height="52" rx="10" fill="#bfe3f2" fill-opacity=".2" stroke="#bfe3f2" stroke-width="2.5"/>
-  <rect x="480" y="150" width="42" height="14" rx="3" fill="#b98a55"/><path d="M486 150v14M496 150v14M506 150v14M516 150v14" stroke="#8a6035" stroke-width="1.5"/>
-  <path d="M474 198Q490 192 502 198T530 198V212Q502 218 474 212Z" fill="#e0cb92"/>
-  <g stroke="#a85a3a" stroke-width="1.5"><circle cx="490" cy="194" r="10" fill="url(#t-concha)"/><circle cx="514" cy="195" r="10" fill="url(#t-concha)"/></g>
-  <path d="M490 194m-5 0a5 5 0 1 1 5 5M514 195m-5 0a5 5 0 1 1 5 5" stroke="#a85a3a" stroke-width="1.5" fill="none"/>
-  <path d="M476 168V204" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-  <rect class="halo" x="462" y="146" width="78" height="80" rx="8"/>
-</g>
+${FRASCO}
 <g class="obj" data-id="cajon" tabindex="0" role="button" aria-label="Cajón con candado">
   <rect x="44" y="224" width="252" height="12" rx="3" fill="url(#g-madera)" filter="url(#sombra)"/>
   <rect x="52" y="236" width="236" height="56" fill="url(#g-madera-osc)"/>
