@@ -1,0 +1,17 @@
+{
+  "name": "El Faro de Isla Marea",
+  "short_name": "Faro Marea",
+  "description": "Aventura y escape room: devolvé la luz al faro de Isla Marea.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1830",
+  "theme_color": "#0a1830",
+  "icons": [
+    {"src": "iconos/faro-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "iconos/faro-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "iconos/faro-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
