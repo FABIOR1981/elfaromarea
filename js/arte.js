@@ -138,20 +138,37 @@ function bibliotecaVentana(){
 }
 
 function pasadizoSVG(){
+  const V=[440,130];let juntas="",lajas="",bloques="";
+  for(let k=1;k<7;k++){const y=70*(1-k/7)+0,yy=130-60*(1-k/7)*1;}
+  [-40,10,60,110,160,210,260,310].forEach(y=>{juntas+=`<path d="M0 ${y}L330 ${130+(y-130)*.45}M880 ${y}L550 ${130+(y-130)*.45}"/>`});
+  [30,80,130,180,230,280].forEach(x=>{const t=x/330;bloques+=`<path d="M${x} ${-5+t*75}V${260-t*70}"/>`;bloques+=`<path d="M${880-x} ${-5+t*75}V${260-t*70}"/>`});
+  [150,215,280,345,410,475,540,605,670,735].forEach(x=>{lajas+=`<path d="M${x} 262L${440+(x-440)*.38} 190"/>`});
+  [196,206,222,244].forEach(y=>{lajas+=`<path d="M${330-(y-190)*4.7} ${y}H${550+(y-190)*4.7}"/>`});
+  const antorcha=(x,s)=>`<g transform="translate(${x} 128)"><circle cy="-6" r="86" fill="url(#p-llama)"/><path d="M-14 38L-6 8H6L14 38Z" fill="#3a2a1c"/><rect x="-9" y="2" width="18" height="10" rx="2" fill="url(#g-bronce)"/><rect x="-3" y="10" width="6" height="40" fill="#5a3a22"/><path d="M-22 44H22" stroke="#2a1a10" stroke-width="5"/><path class="llama" d="M0 8Q-14 -12 0 -36Q14 -12 0 8Z" fill="#ffd25e"/><path d="M0 4Q-6 -8 0 -20Q6 -8 0 4Z" fill="#fff4c2"/></g>`;
   return `<svg viewBox="0 0 880 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un pasadizo de piedra iluminado por antorchas">
   <defs>
-    <radialGradient id="p-fondo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#b0742f"/><stop offset="1" stop-color="#2a1a10"/></radialGradient>
-    <radialGradient id="p-llama"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
-    <radialGradient id="p-vineta" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+    ${DEFS}
+    <radialGradient id="p-fondo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff0c0"/><stop offset=".45" stop-color="#d89a48"/><stop offset="1" stop-color="#3a2410"/></radialGradient>
+    <radialGradient id="p-llama"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="p-muro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#232d44"/><stop offset="1" stop-color="#3a3f58"/></linearGradient>
+    <linearGradient id="p-muro2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#1c2438"/><stop offset="1" stop-color="#383a52"/></linearGradient>
+    <linearGradient id="p-suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3f2a"/><stop offset="1" stop-color="#1a110b"/></linearGradient>
+    <radialGradient id="p-charco" cx="50%" cy="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="p-vineta" cx="50%" cy="50%" r="75%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
   </defs>
   <rect width="880" height="260" fill="#0a0e1a"/>
-  <polygon points="0,0 330,70 330,190 0,260" fill="#1b2438"/><polygon points="880,0 550,70 550,190 880,260" fill="#161e30"/>
-  <polygon points="0,0 880,0 550,70 330,70" fill="#0f1522"/><polygon points="0,260 330,190 550,190 880,260" fill="#2a1d15"/>
   <rect x="330" y="70" width="220" height="120" fill="url(#p-fondo)"/>
-  <g stroke="#070b14" stroke-width="2" opacity=".6"><path d="M0 70L330 100M0 130L330 130M0 190L330 160M880 70L550 100M880 130L550 130M880 190L550 160M120 0V220M240 0V200"/></g>
-  <g><circle cx="140" cy="120" r="70" fill="url(#p-llama)"/><rect x="134" y="120" width="12" height="40" fill="#5a3a22"/><path class="llama" d="M140 120Q128 102 140 82Q152 102 140 120Z" fill="#ffd25e"/></g>
-  <g><circle cx="740" cy="120" r="70" fill="url(#p-llama)"/><rect x="734" y="120" width="12" height="40" fill="#5a3a22"/><path class="llama" d="M740 120Q728 102 740 82Q752 102 740 120Z" fill="#ffd25e"/></g>
-  <g transform="translate(440 214)"><path d="M-28 0Q-14 -10 0 -6V10Q-14 4 -28 14Z" fill="#6b4a2a"/><path d="M0 -6Q14 -10 28 0V14Q14 4 0 10Z" fill="#5a3d22"/></g>
+  <path d="M345 190V110Q345 82 440 82Q535 82 535 110V190Z" fill="#fff4cc" opacity=".55"/>
+  <polygon points="0,0 330,70 330,190 0,260" fill="url(#p-muro)" filter="url(#rugoso)"/><polygon points="880,0 550,70 550,190 880,260" fill="url(#p-muro2)" filter="url(#rugoso)"/>
+  <polygon points="0,0 880,0 550,70 330,70" fill="#0f1522" filter="url(#rugoso)"/><polygon points="0,260 330,190 550,190 880,260" fill="url(#p-suelo)" filter="url(#rugoso)"/>
+  <g stroke="#05080f" stroke-width="2.4" opacity=".7" fill="none">${juntas}${bloques}</g>
+  <g stroke="#0c0704" stroke-width="2" opacity=".6" fill="none">${lajas}</g>
+  <g fill="#000" opacity=".55"><polygon points="0,0 60,0 330,70 330,190 0,120" opacity=".5"/></g>
+  <ellipse cx="440" cy="226" rx="190" ry="26" fill="url(#p-charco)"/>
+  ${antorcha(214)}${antorcha(666)}
+  <path d="M0 0Q16 40 4 90M880 0Q864 40 876 90" stroke="#fff" stroke-width="1" opacity=".18" fill="none"/>
+  <g transform="translate(440 222)"><ellipse cy="12" rx="38" ry="5" fill="#000" opacity=".4"/><path d="M-28 0Q-14 -10 0 -6V10Q-14 4 -28 14Z" fill="#6b4a2a"/><path d="M0 -6Q14 -10 28 0V14Q14 4 0 10Z" fill="#5a3d22"/><path d="M-22 2Q-12 -4 -2 -1M-22 7Q-12 1 -2 4M4 -1Q14 -4 22 2M4 4Q14 1 22 7" stroke="#e8d4a0" stroke-width="1.2" opacity=".6" fill="none"/></g>
+  <g fill="#ffe9a8" opacity=".5">${Array.from({length:16},(_,n)=>`<circle cx="${250+(n*47)%380}" cy="${60+(n*29)%150}" r="${(1+(n%3)*.5).toFixed(1)}"/>`).join("")}</g>
   <rect width="880" height="260" fill="url(#p-vineta)"/></svg>`;
 }
 const cueva=`<path d="M690 262V190Q690 144 744 144T808 190V262Z" fill="#06101c"/><ellipse cx="750" cy="218" rx="28" ry="34" fill="#ffcf7a" opacity=".55"/>`;
@@ -187,38 +204,55 @@ function cuevaMarSVG(){
   <rect x="250" y="196" width="380" height="130" fill="url(#u-mar)"/>
   ${olasSVG(204,"#1a5a78",.5,14,4)}
   <path d="M500 214h26M490 226h46M498 238h30" stroke="#fff4d2" stroke-width="2" stroke-linecap="round" opacity=".4"/>
-  <path d="M0 0H880V46Q820 86 770 40Q720 110 660 50Q620 40 600 90Q560 40 440 52Q320 40 280 90Q240 40 220 50Q160 110 110 40Q60 86 0 46Z" fill="#161e2e"/>
+  <path d="M0 0H880V46Q820 86 770 40Q720 110 660 50Q620 40 600 90Q560 40 440 52Q320 40 280 90Q240 40 220 50Q160 110 110 40Q60 86 0 46Z" fill="#1d2840" filter="url(#rugoso)"/>
   <path d="M0 0H300Q240 140 270 320H0Z M880 0H580Q640 140 610 320H880Z" fill="#101827"/>
   <path d="M120 40L132 100L144 40Z M330 62L340 120L352 62Z M540 62L550 116L562 62Z M720 40L732 94L744 40Z" fill="#232e42"/>
+  
   <g aria-hidden="true">${gotas}</g>
+  <path d="M276 232Q330 224 372 232M520 244Q570 236 612 244" stroke="#a8e4ff" stroke-width="1.5" fill="none" opacity=".35"/>
   <path d="M0 300Q220 280 440 300T880 300V320H0Z" fill="#0a1a30"/>
+  <path d="M0 320V282Q40 262 84 284Q120 300 150 320Z M880 320V276Q840 256 796 280Q760 296 730 320Z" fill="#0e1830" filter="url(#rugoso)"/>
+  <path d="M30 292Q60 284 84 290M810 288Q790 280 770 286" stroke="#bfefff" stroke-width="1.6" fill="none" opacity=".45"/>
   <circle cx="110" cy="290" r="38" fill="url(#u-bio)"/><circle cx="770" cy="296" r="44" fill="url(#u-bio)"/><circle cx="430" cy="306" r="26" fill="url(#u-bio)"/>
   <rect width="880" height="320" fill="url(#u-vineta)"/></svg>`;
 }
 
 function camaroteSVG(){
+  const tablas=[0,1,2,3,4,5].map(n=>`<rect y="${n*54}" width="880" height="52" fill="${n%2?"#5a3420":"#68402a"}"/>`).join("");
+  const remaches=Array.from({length:12},(_,n)=>{const a=n*Math.PI/6;return `<circle cx="${(440+Math.cos(a)*88).toFixed(1)}" cy="${(140+Math.sin(a)*88).toFixed(1)}" r="3.4" fill="url(#g-bronce)"/>`}).join("");
   return `<svg viewBox="0 0 880 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un camarote de barco con una ventana al mar">
   <defs>
+    ${DEFS}
     <linearGradient id="k-pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a1c"/><stop offset="1" stop-color="#1c0e07"/></linearGradient>
     <linearGradient id="k-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c3a"/><stop offset="1" stop-color="#1e4f7a"/></linearGradient>
     <radialGradient id="k-luz" cx="50%" cy="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
-    <radialGradient id="k-vineta" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+    <radialGradient id="k-vineta" cx="50%" cy="50%" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
+    <linearGradient id="k-haz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd8ff" stop-opacity=".3"/><stop offset="1" stop-color="#bcd8ff" stop-opacity="0"/></linearGradient>
     <clipPath id="k-ojo"><circle cx="440" cy="140" r="82"/></clipPath>
   </defs>
-  <rect width="880" height="320" fill="url(#k-pared)"/>
-  <g stroke="#120805" stroke-width="3" opacity=".7"><path d="M0 60H880M0 120H880M0 180H880M0 240H880M0 300H880"/></g>
-  <circle cx="440" cy="140" r="92" fill="#c8913a"/><circle cx="440" cy="140" r="82" fill="#2a1a0a"/>
+  <g filter="url(#madera)">${tablas}</g>
+  <g stroke="#120805" stroke-width="3" opacity=".75"><path d="M0 54H880M0 108H880M0 162H880M0 216H880M0 270H880"/></g>
+  <g fill="url(#g-bronce)" opacity=".9"><circle cx="30" cy="54" r="2.6"/><circle cx="30" cy="162" r="2.6"/><circle cx="850" cy="108" r="2.6"/><circle cx="850" cy="216" r="2.6"/></g>
+  <path d="M410 0V34" stroke="#2a1a10" stroke-width="3"/><g transform="translate(410 34)"><circle cy="26" r="62" fill="url(#k-luz)"/><path d="M-12 8H12L16 44H-16Z" fill="#2a1a10" stroke="url(#g-bronce)" stroke-width="3"/><path d="M-9 14H9L12 40H-12Z" fill="#ffd25e" opacity=".85"/><path d="M-16 8Q0 -8 16 8" fill="none" stroke="url(#g-bronce)" stroke-width="3"/></g>
+  <g class="relieve"><circle cx="440" cy="140" r="96" fill="url(#g-bronce)"/></g><circle cx="440" cy="140" r="82" fill="#2a1a0a"/>
   <g clip-path="url(#k-ojo)"><rect x="350" y="50" width="180" height="180" fill="url(#k-mar)"/>
     <circle cx="490" cy="110" r="40" fill="url(#k-luz)"/><circle cx="490" cy="110" r="12" fill="#fff6d8"/>
     <path d="M350 160Q390 150 440 160T530 160V230H350Z" fill="#0d3556"/><path d="M350 186Q392 176 442 186T530 186V230H350Z" fill="#082642"/>
-    <path d="M488 166h20M482 176h32" stroke="#fff3cf" stroke-width="2" opacity=".5" stroke-linecap="round"/></g>
-  <circle cx="440" cy="140" r="82" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3"/>
+    <path d="M488 166h20M482 176h32" stroke="#fff3cf" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+    <path d="M360 60L460 230L395 230Z" fill="#fff" opacity=".07"/></g>
+  <circle cx="440" cy="140" r="82" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>${remaches}
+  <path d="M370 222L300 300H620L520 222Z" fill="url(#k-haz)"/>
   <circle cx="150" cy="150" r="130" fill="url(#k-luz)"/><circle cx="740" cy="170" r="130" fill="url(#k-luz)"/>
-  <rect x="100" y="120" width="10" height="70" fill="#c8913a"/><g fill="#fff0d0"><rect x="86" y="96" width="6" height="24"/><rect x="104" y="90" width="6" height="30"/><rect x="122" y="96" width="6" height="24"/></g>
+  <ellipse cx="108" cy="190" rx="30" ry="5" fill="#000" opacity=".35"/><rect x="100" y="120" width="16" height="70" rx="3" fill="url(#g-bronce)"/><rect x="90" y="186" width="36" height="8" rx="2" fill="url(#g-bronce)"/>
+  <g fill="#fff0d0"><rect x="86" y="96" width="6" height="24"/><rect x="104" y="90" width="6" height="30"/><rect x="122" y="96" width="6" height="24"/></g>
   <g class="llama" fill="#ffcf5a"><circle cx="89" cy="92" r="4"/><circle cx="107" cy="86" r="4"/><circle cx="125" cy="92" r="4"/></g>
-  <rect x="640" y="130" width="160" height="110" rx="4" fill="#e8d4a0" stroke="#6f4616" stroke-width="4"/>
-  <g fill="#7a4f1b" opacity=".8"><circle cx="680" cy="170" r="6"/><circle cx="720" cy="160" r="5"/><circle cx="760" cy="190" r="6"/><circle cx="700" cy="210" r="5"/></g>
-  <rect y="270" width="880" height="50" fill="#2a190e"/><rect y="266" width="880" height="6" fill="#7a5638"/>
+  <g class="relieve"><rect x="640" y="130" width="160" height="110" rx="4" fill="#e8d4a0" stroke="#6f4616" stroke-width="5"/></g>
+  <g fill="#7a4f1b" opacity=".85"><circle cx="680" cy="170" r="6"/><circle cx="720" cy="160" r="5"/><circle cx="760" cy="190" r="6"/><circle cx="700" cy="210" r="5"/></g>
+  <path d="M668 176Q690 150 716 166T758 192" stroke="#b5522a" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <circle cx="650" cy="138" r="3" fill="#c0392b"/><circle cx="790" cy="138" r="3" fill="#2e6fb0"/>
+  <rect y="270" width="880" height="50" fill="url(#g-madera-osc)" filter="url(#madera)"/><rect y="266" width="880" height="6" fill="#7a5638"/>
+  <polygon points="300,296 580,296 620,318 260,318" fill="#6a1f2b"/><polygon points="316,299 564,299 596,314 284,314" fill="#1f2f55"/><polygon points="340,302 540,302 560,311 320,311" fill="#8e2c39"/>
+  <g transform="translate(790 262)"><ellipse cy="14" rx="40" ry="6" fill="#000" opacity=".4"/><ellipse rx="30" ry="9" fill="#d8c08a"/><ellipse rx="22" ry="6" fill="#c0a56a"/><ellipse cy="-8" rx="30" ry="9" fill="#e8d4a0"/><ellipse cy="-8" rx="20" ry="5" fill="#c0a56a"/></g>
   <rect width="880" height="320" fill="url(#k-vineta)"/></svg>`;
 }
 

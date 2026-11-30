@@ -31,11 +31,23 @@ Object.assign(salas,{
       "No hace falta apurarse: seguí al barco con calma y la barra se llena sola."
     ],
     objetos:{},
-    svg:`<rect width="640" height="360" fill="#0a1426"/><rect y="215" width="640" height="145" fill="#0d2a44"/>
+    svg:`<defs>
+        <linearGradient id="h-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05091a"/><stop offset="1" stop-color="#1c2f52"/></linearGradient>
+        <linearGradient id="h-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16406a"/><stop offset="1" stop-color="#050f20"/></linearGradient>
+        <radialGradient id="h-reflejo" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".35"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="h-torre" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4ead2"/><stop offset=".6" stop-color="#cfc3a6"/><stop offset="1" stop-color="#8a8068"/></linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#h-cielo)"/>
+      <g filter="url(#suave)"><g fill="#0b1426" opacity=".9"><ellipse cx="120" cy="40" rx="150" ry="30"/><ellipse cx="420" cy="26" rx="190" ry="34"/><ellipse cx="600" cy="70" rx="120" ry="26"/></g>
+      <g fill="#243a5e" opacity=".55"><ellipse cx="260" cy="70" rx="130" ry="20"/><ellipse cx="520" cy="110" rx="110" ry="16"/></g></g>
+      <rect y="215" width="640" height="145" fill="url(#h-mar)"/>
+      <path d="M300 215H640V360H260Z" fill="url(#h-reflejo)"/>
       <g class="olasHaz" opacity=".6" fill="none" stroke="#5aa9d6" stroke-width="2" stroke-linecap="round"><path d="M0 240q40-14 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0"/><path d="M0 280q40-14 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0"/></g>
-      <path d="M440 216l44-30 40 28 50-24 66 26V230H440Z" fill="#06101c"/>
+      <g class="olasHaz" opacity=".35" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M0 258q30-10 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/><path d="M0 318q30-10 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/></g>
+      <path d="M440 216l44-30 40 28 50-24 66 26V232H440Z" fill="#0a1626" filter="url(#rugoso)"/><path d="M0 232Q40 220 80 230T170 228V250H0Z" fill="#0a1626" filter="url(#rugoso)"/>
+      <path d="M440 232h200" stroke="#cfe6ff" stroke-width="3" stroke-dasharray="14 10" opacity=".45"/>
       <g id="hazG"></g>
-      <g transform="translate(78 215)"><path d="M-26 0H26L17 -140H-17Z" fill="#eadfc4"/><path d="M-22 -40H22M-19 -90H19" stroke="#c4413a" stroke-width="22" opacity=".9"/><rect x="-16" y="-170" width="32" height="30" fill="#fff0b5" stroke="#2a2f3a" stroke-width="3"/><path d="M-22 -170H22L0 -192Z" fill="#2a2f3a"/></g>`
+      <g transform="translate(78 215)" class="relieve"><path d="M-26 0H26L17 -140H-17Z" fill="url(#h-torre)"/><path d="M-22 -40H22M-19 -90H19" stroke="#c4413a" stroke-width="22" opacity=".9"/><rect x="-16" y="-170" width="32" height="30" fill="#fff0b5" stroke="#2a2f3a" stroke-width="3"/><path d="M-22 -170H22L0 -192Z" fill="#2a2f3a"/></g>`
   }
 });
 

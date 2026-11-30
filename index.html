@@ -23,6 +23,18 @@
       <feComposite in="brillo" in2="SourceAlpha" operator="in" result="brillo2"/>
       <feComposite in="vivo" in2="brillo2" operator="arithmetic" k1="0" k2="1" k3=".6" k4="0"/>
     </filter>
+    <filter id="rugoso" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .07" numOctaves="4" seed="7" result="r"/>
+      <feDiffuseLighting in="r" surfaceScale="3" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+      <feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+      <feBlend in="SourceGraphic" in2="d2" mode="multiply"/>
+    </filter>
+    <filter id="madera" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .22" numOctaves="3" seed="3" result="r"/>
+      <feDiffuseLighting in="r" surfaceScale="1.8" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting>
+      <feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+      <feBlend in="SourceGraphic" in2="d2" mode="multiply"/>
+    </filter>
   </defs>
 </svg>
 <main id="app"></main>

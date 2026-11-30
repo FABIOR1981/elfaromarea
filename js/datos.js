@@ -354,8 +354,10 @@ ${alfombra([176,304],[484,304],[548,356],[112,356],["#1f4a3a","#3a2a14","#2a6a52
   <linearGradient id="l-verde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe0a8"/><stop offset="1" stop-color="#1b7d52"/></linearGradient>
   <linearGradient id="l-amarillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#c78f12"/></linearGradient>
 </defs>
-<rect width="640" height="360" fill="url(#l-pared)"/><rect width="640" height="292" fill="url(#l-sillar)"/>
+<rect width="640" height="360" fill="url(#l-pared)"/><rect width="640" height="292" fill="#5a6c86" opacity=".22" filter="url(#rugoso)"/><rect width="640" height="292" fill="url(#l-sillar)"/>
+<g stroke="#2a3a52" stroke-width="7" fill="none" stroke-linecap="round"><path d="M180 0V70H236M640 22H560"/></g><g fill="url(#g-bronce)"><circle cx="180" cy="70" r="6"/><circle cx="236" cy="70" r="5"/><circle cx="560" cy="22" r="5"/></g>
 <rect y="292" width="640" height="68" fill="url(#l-baldosa)"/><rect y="288" width="640" height="6" fill="#4a5d77"/>
+${alfombra([196,304],[452,304],[512,356],[136,356],["#1f3a5e","#14233a","#2a5a8a","#c0392b","#d6a24a"])}
 <path d="M470 292L424 340H560L600 292Z" fill="#e0483c" opacity=".12"/><path d="M510 292L486 330H640L640 292Z" fill="#2a7de1" opacity=".1"/>
 <g class="obj" data-id="ventana" tabindex="0" role="button" aria-label="Ventana">
   <path d="M40 292V122Q40 56 104 56Q168 56 168 122V292Z" fill="url(#l-cielo)"/>
