@@ -315,6 +315,19 @@ function vistaSala(id){
     if(E.diario.some(d=>d.startsWith(S.objetos[o.dataset.id].nom+":")))o.classList.add("vista");
   });
   $("#btnPista").onclick=pedirPista;
+  rellenaFondo($(".escena"));
+}
+
+/* Copia difuminada de la escena detrás de ella: rellena las franjas cuando la caja no tiene su proporción */
+function rellenaFondo(esc){
+  const sv=esc.querySelector("svg[role=img]");if(!sv)return;
+  const f=document.createElement("div");f.className="fondoClon";f.setAttribute("aria-hidden","true");
+  f.innerHTML=sv.outerHTML;
+  f.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  f.querySelectorAll("[data-id],[tabindex],[role],[aria-label]").forEach(e=>["data-id","tabindex","role","aria-label"].forEach(a=>e.removeAttribute(a)));
+  f.querySelectorAll(".obj").forEach(e=>e.classList.remove("obj"));
+  f.firstElementChild.setAttribute("preserveAspectRatio","xMidYMid slice");
+  esc.prepend(f);
 }
 
 const decir=t=>{$("#msg").textContent=t};
