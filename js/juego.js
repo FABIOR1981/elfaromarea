@@ -300,13 +300,13 @@ function vistaSala(id){
   app.innerHTML=`
     ${hud(S.nombre)}
     <div class="escena">${climaHTML(S.clima)}<svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}<filter id="g-grano" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><radialGradient id="g-luzsala"><stop offset="0" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity=".34"/><stop offset="1" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity="0"/></radialGradient><linearGradient id="g-rayo-sala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></linearGradient></defs>${S.svg}<g class="rayosSala" aria-hidden="true"><polygon points="430,0 520,0 300,360 170,360" fill="url(#g-rayo-sala)"/><polygon points="540,0 600,0 460,360 380,360" fill="url(#g-rayo-sala)"/></g><rect width="640" height="360" filter="url(#g-grano)" opacity=".13" style="mix-blend-mode:multiply" aria-hidden="true"/><circle class="luzSala" cx="${(S.luz||[320,80])[0]}" cy="${(S.luz||[320,80])[1]}" r="260" fill="url(#g-luzsala)" style="mix-blend-mode:screen" aria-hidden="true"/>${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/><g id="fx"></g></svg></div>
-    <p class="msg" id="msg">${S.intro?S.intro:S.faroAyuda&&E.flags.farol?"Tu farol alumbra los rincones oscuros: tenés una pista extra gratis en esta sala.":"Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario."}</p>
+    <div class="lado"><p class="msg" id="msg">${S.intro?S.intro:S.faroAyuda&&E.flags.farol?"Tu farol alumbra los rincones oscuros: tenés una pista extra gratis en esta sala.":"Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario."}</p>
     <div class="mochila" id="mochila"></div>
     <div class="accion" id="accion"></div>
     <div class="barra">
       <button class="boton" id="btnPista">💡 Pedir pista</button>
       <details class="diario"><summary>Diario (<span id="nDiario">${E.diario.length}</span>)</summary><ul id="diario"></ul></details>
-    </div>`;
+    </div></div>`;
   pintaDiario();pintaMochila();pintaAccion();restauraSala(id);
   $$(".obj").forEach(o=>{
     const toca=()=>tocaObjeto(o.dataset.id,o);
