@@ -63,7 +63,8 @@ function cuadro(clave,o={}){
   const luna=o.luna?`<circle cx="${o.luna[0]}" cy="${o.luna[1]}" r="${o.luna[2]*2.6}" fill="url(#a-halo)" opacity=".55"/><circle cx="${o.luna[0]}" cy="${o.luna[1]}" r="${o.luna[2]}" fill="#fff4d2"/><circle cx="${o.luna[0]-7}" cy="${o.luna[1]+5}" r="${o.luna[2]*.22}" fill="#e6d9b4"/><circle cx="${o.luna[0]+9}" cy="${o.luna[1]-8}" r="${o.luna[2]*.15}" fill="#e6d9b4"/>`:"";
   const reflejo=o.luna?`<g stroke="#fff4d2" stroke-linecap="round" opacity=".35"><path d="M${o.luna[0]-14} 184h28M${o.luna[0]-22} 196h44M${o.luna[0]-10} 208h20"/></g>`:"";
   const sol=o.sol?`<circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2]*3}" fill="url(#a-halo)" opacity=".8"/><circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2]}" fill="#fff0c4"/>`:"";
-  return `<svg viewBox="0 0 880 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${o.alt||"Ilustración"}">
+  const datos3d=JSON.stringify({clave,luna:o.luna,sol:o.sol,faro:o.faro&&{x:o.faro.x,s:o.faro.s,lit:o.faro.lit,puerta:o.faro.puerta},barcos:o.barcos,niebla:o.niebla,e3:o.e3}).replace(/"/g,"&quot;");
+  return `<svg viewBox="0 0 880 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${o.alt||"Ilustración"}" data-esc="${datos3d}">
   <defs>
     <linearGradient id="a-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.cielo[0]}"/><stop offset=".6" stop-color="${p.cielo[1]}"/><stop offset="1" stop-color="${p.cielo[2]}"/></linearGradient>
     <linearGradient id="a-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.mar[0]}"/><stop offset="1" stop-color="${p.mar[1]}"/></linearGradient>
@@ -217,14 +218,14 @@ const escenas={
   torre:()=>cuadro("mar",{alt:"Barcos perdidos en la oscuridad vistos desde la torre",barcos:[[160,196,.7],[390,190,.5],[700,200,.8],[800,188,.45]],luna:[560,60,20],sem:21}),
   faroEncendido:()=>cuadro("noche",{alt:"El faro encendido guía a los barcos",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[300,196,.65],[440,192,.5],[520,200,.8]],sem:4}),
   faroAmanecer:()=>cuadro("amanecer",{alt:"El faro al amanecer",sol:[190,170,34],faro:{x:640,y:212,s:1.2,lit:true},barcos:[[390,196,.6]],sem:6}),
-  escuela:()=>cuadro("amanecer",{alt:"Chicos aprendiendo frente al faro",sol:[200,170,36],faro:{x:660,y:212,s:1.2,lit:false},extra:chicos,sem:8}),
+  escuela:()=>cuadro("amanecer",{e3:["chicos"],alt:"Chicos aprendiendo frente al faro",sol:[200,170,36],faro:{x:660,y:212,s:1.2,lit:false},extra:chicos,sem:8}),
   cuevaMar:cuevaMarSVG,
   camarote:camaroteSVG,
-  brumaLlega:()=>cuadro("noche",{alt:"Un bote oscuro llega a las rocas del faro",luna:[150,70,22],faro:{x:690,y:212,s:1.1,lit:true},barcos:[],extra:botaBruma(320,214,1.5)+figuraBruma,niebla:true,sem:41}),
-  alianza:()=>cuadro("amanecer",{alt:"Dos botes al amanecer sobre un barco que vuelve a flotar",sol:[200,170,34],faro:{x:690,y:212,s:1.1,lit:true},barcos:[[330,198,1.2],[500,200,.9]],extra:barcoFantasma,sem:44}),
-  tesoro:()=>cuadro("mar",{alt:"Una isla con un cofre iluminado por una perla",luna:[160,60,24],barcos:[[360,204,1.3]],extra:isla,sem:47}),
-  otroFaro:()=>cuadro("mar",{alt:"Dos faros iguales se saludan entre la niebla",luna:[420,60,20],faro:{x:690,y:212,s:1,lit:true},extra:faroSVG(210,206,.55,{lit:true}),barcos:[[450,200,.9]],niebla:true,sem:50}),
-  viaje:()=>cuadro("mar",{alt:"Un bote rumbo a una luz misteriosa",barcos:[[380,206,2.2]],luna:[120,64,20],extra:luzLejana,sem:31})
+  brumaLlega:()=>cuadro("noche",{e3:["bruma"],alt:"Un bote oscuro llega a las rocas del faro",luna:[150,70,22],faro:{x:690,y:212,s:1.1,lit:true},barcos:[],extra:botaBruma(320,214,1.5)+figuraBruma,niebla:true,sem:41}),
+  alianza:()=>cuadro("amanecer",{e3:["fantasma"],alt:"Dos botes al amanecer sobre un barco que vuelve a flotar",sol:[200,170,34],faro:{x:690,y:212,s:1.1,lit:true},barcos:[[330,198,1.2],[500,200,.9]],extra:barcoFantasma,sem:44}),
+  tesoro:()=>cuadro("mar",{e3:["isla"],alt:"Una isla con un cofre iluminado por una perla",luna:[160,60,24],barcos:[[360,204,1.3]],extra:isla,sem:47}),
+  otroFaro:()=>cuadro("mar",{e3:["faro2"],alt:"Dos faros iguales se saludan entre la niebla",luna:[420,60,20],faro:{x:690,y:212,s:1,lit:true},extra:faroSVG(210,206,.55,{lit:true}),barcos:[[450,200,.9]],niebla:true,sem:50}),
+  viaje:()=>cuadro("mar",{e3:["luz"],alt:"Un bote rumbo a una luz misteriosa",barcos:[[380,206,2.2]],luna:[120,64,20],extra:luzLejana,sem:31})
 };
 
 /* Partículas de polvo que flotan en las salas */

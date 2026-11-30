@@ -282,6 +282,7 @@ function vistaHistoria(id){
     $("#btnLogros").onclick=abreLogros;$("#btnCompartir").onclick=()=>compartir(n);
   }
   chequeaLogros(!!n.fin);
+  faro3D($(".arte"));
   if(sinMovimiento())$(".opciones").classList.remove("espera");else maquina($("#relato"));
   $$(".opciones button").forEach(b=>b.onclick=()=>{
     const o=ops[b.dataset.i];
