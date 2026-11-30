@@ -22,7 +22,7 @@ function olasSVG(y,color,op,seg,amp){
 function faroSVG(x,y,s,o){
   const id="f"+Math.round(x);
   const franjas=[0,1,2,3,4].map(i=>`<rect x="-30" y="${-130+i*26}" width="60" height="26" fill="${i%2?"#d8453a":"#f4ecd8"}"/>`).join("");
-  return `<g transform="translate(${x} ${y}) scale(${s})">
+  return `<g class="relieve" transform="translate(${x} ${y}) scale(${s})">
     <path d="M-70 8Q-50 -14 -34 -10H34Q56 -14 78 8V30H-70Z" fill="#0a111c"/>
     <clipPath id="${id}"><path d="M-26 0H26L17 -130H-17Z"/></clipPath>
     <g clip-path="url(#${id})">${franjas}<rect x="-30" y="-130" width="60" height="130" fill="url(#a-torre)"/></g>
@@ -86,6 +86,12 @@ function cuadro(clave,o={}){
   ${olasSVG(216,"#071b30",.95,9,7)}${olasSVG(238,"#040f1d",1,7,8)}
   ${o.niebla?`<g class="niebla"><ellipse cx="200" cy="200" rx="260" ry="26" fill="url(#a-niebla)"/><ellipse cx="640" cy="214" rx="300" ry="30" fill="url(#a-niebla)"/></g>`:""}
   ${o.extra||""}
+  </g>
+  <g class="primerPlano" aria-hidden="true">
+    <path d="M-60 330V262Q-20 238 34 250Q70 258 96 280Q122 296 160 330Z" fill="#050a12"/>
+    <path d="M-60 262Q-20 238 34 250Q70 258 96 280" fill="none" stroke="#5f86ad" stroke-width="1.6" opacity=".45"/>
+    <path d="M760 330Q790 292 828 280Q864 262 900 266Q930 270 950 290V330Z" fill="#050a12"/>
+    <path d="M828 280Q864 262 900 266Q930 270 950 290" fill="none" stroke="#5f86ad" stroke-width="1.6" opacity=".45"/>
   </g>
   <rect width="880" height="320" fill="url(#a-vineta)"/>
   </svg>`;

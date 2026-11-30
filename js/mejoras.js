@@ -131,3 +131,16 @@ function compartir(n){
     const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=archivo.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   });
 }
+
+/* En pantallas táctiles no hay mouse: un vaivén lento da la misma sensación de profundidad */
+if(matchMedia("(pointer:coarse)").matches){
+  const raiz=document.documentElement.style;
+  const vaiven=t=>{
+    if(!sinMovimiento()){
+      raiz.setProperty("--px",(Math.sin(t/2600)*.7).toFixed(3));
+      raiz.setProperty("--py",(Math.cos(t/3400)*.5).toFixed(3));
+    }
+    requestAnimationFrame(vaiven);
+  };
+  requestAnimationFrame(vaiven);
+}

@@ -165,9 +165,9 @@ h1{font:700 clamp(30px,6vw,50px)/1.08 var(--titulo);color:var(--oro);margin:0;le
 .isla:focus,.isla:focus-visible{outline:none}
 
 /* Gráficos: luz, sombras, parpadeo, parallax y confeti */
-.escena svg .obj{filter:drop-shadow(0 5px 4px rgba(0,0,0,.45))}
+.escena svg .obj{filter:url(#relieve) drop-shadow(0 5px 4px rgba(0,0,0,.5))}
 @keyframes brillito{50%{filter:drop-shadow(0 5px 4px rgba(0,0,0,.45)) drop-shadow(0 0 7px rgba(255,208,110,.85))}}
-.escena svg .obj:hover{animation:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,208,110,.9)) brightness(1.12)}
+.escena svg .obj:hover{animation:none;filter:url(#relieve) drop-shadow(0 5px 4px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(255,208,110,.9)) brightness(1.12)}
 .luzSala{animation:vela 3.6s ease-in-out infinite;translate:calc(var(--px,0)*-8px) calc(var(--py,0)*-5px)}
 @keyframes vela{0%,100%{opacity:.92}35%{opacity:.7}55%{opacity:1}75%{opacity:.8}}
 .rayosSala{translate:calc(var(--px,0)*16px) calc(var(--py,0)*8px)}
@@ -225,3 +225,29 @@ html.contraste .tarjeta,html.contraste .msg{background:#0a0a0a}
 html.calma *,html.calma *::before,html.calma *::after{animation:none!important;transition:none!important}
 html.calma .arte .cielo,html.calma .arte .nubes,html.calma .arte .lomas,html.calma .luzSala,html.calma .rayosSala{translate:none}
 @media (max-width:480px){.hazUI .boton{min-width:78px;padding:12px 10px}.hud-der{flex-wrap:wrap;justify-content:flex-end}}
+
+/* Acabado premium: relieve, profundidad, inclinación 3D y brillos */
+.arte svg .relieve{filter:url(#relieve) drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.arte,.escena{perspective:1100px;isolation:isolate}
+.arte svg,.escena svg{transform:rotateY(calc(var(--px,0)*2.4deg)) rotateX(calc(var(--py,0)*-1.8deg)) scale(1.045);transform-origin:50% 55%;transition:transform .18s ease-out;will-change:transform}
+.arte svg .primerPlano{translate:calc(var(--px,0)*-26px) calc(var(--py,0)*-8px)}
+.arte::after,.escena::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:radial-gradient(120% 95% at 50% 42%,transparent 56%,rgba(0,0,0,.42)),linear-gradient(180deg,rgba(255,200,130,.12),transparent 32%,rgba(14,50,100,.2));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 2px 0 rgba(255,255,255,.14),inset 0 -50px 70px -40px rgba(0,0,0,.55)}
+.clima{z-index:2}
+.tarjeta{box-shadow:0 34px 60px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.4)}
+.opciones button{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));box-shadow:0 3px 0 rgba(0,0,0,.4),0 10px 18px -8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .18s,box-shadow .18s,background .2s,border-color .2s}
+.opciones button:hover{transform:translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.35),0 16px 24px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,200,87,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+.opciones button:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.boton:not(.primario){background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+.boton:not(.primario):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.chip{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.boton.primario{background:linear-gradient(180deg,#fff0b8 0%,#ffd77f 35%,#f2b13a 100%);box-shadow:0 5px 0 #8f5c12,0 14px 22px -6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8)}
+h1{background:linear-gradient(180deg,#fff6d2 10%,#ffd77f 50%,#e8a63a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #7a4c10) drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.retrato{position:relative;border:0;background:linear-gradient(145deg,#fff1b8,#e8a63a 45%,#7a4c10);padding:3px;box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 0 4px rgba(255,200,87,.12),inset 0 2px 3px rgba(255,255,255,.7)}
+.retrato svg{border-radius:50%}
+.retrato::after{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.5),transparent 36%),radial-gradient(circle at 72% 84%,rgba(0,0,0,.4),transparent 58%)}
+.opciones .retrato{padding:2px;box-shadow:0 4px 8px rgba(0,0,0,.45)}
+html.calma .arte svg,html.calma .escena svg{transform:none}
+html.calma .arte svg .primerPlano{translate:none}
+@media (pointer:coarse){.arte svg,.escena svg{transition:none}}
