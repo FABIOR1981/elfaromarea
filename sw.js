@@ -1,5 +1,5 @@
-const VERSION="faro-v1";
-const BASE=["./","index.html","css/estilos.css","js/arte.js","js/sonido.js","js/personajes.js","js/datos.js","js/capitulos2.js","js/extras.js","js/mejoras.js","js/juego.js","manifest.webmanifest","iconos/faro-192.png","iconos/faro-512.png"];
+const VERSION="faro-v2";
+const BASE=["./","index.html","css/estilos.css","css/fuentes.css","js/faro3d.js","js/arte.js","js/sonido.js","js/personajes.js","js/datos.js","js/capitulos2.js","js/extras.js","js/mejoras.js","js/juego.js","manifest.webmanifest","iconos/faro-192.png","iconos/faro-512.png"];
 
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(VERSION).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()));
