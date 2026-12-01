@@ -153,7 +153,7 @@ function construye(T,o,pal){
     esc.add(brillo(0x8ff3ff,3.6,3.4,1.55,-.4));
   }
   if(e.includes("faro2")){
-    const f=construyeFaro(-4.8,-3,.45,true);if(f.haz)f.haz.rotation.y=2;
+    nuevaIsla(-4.8,-3,.45);const f=construyeFaro(-4.8,-3,.45,true);if(f.haz)f.haz.rotation.y=2;
     vivos.push({faro2:f});
     const chico=new T.Mesh(new T.CapsuleGeometry(.07,.2,4,8),new T.MeshStandardMaterial({color:0x2e9bd6,roughness:.8}));chico.position.set(-4.35,1.78,-2.7);esc.add(chico);
     const farolito=brillo(0xffd27a,.9,-4.25,1.8,-2.6,1);esc.add(farolito);
