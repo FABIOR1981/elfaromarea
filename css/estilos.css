@@ -261,7 +261,7 @@ html.calma .arte svg .primerPlano{translate:none}
 /* ---- Todo en una pantalla, sin scroll ---- */
 html,body{height:100%}
 body{overflow:hidden}
-#app{box-sizing:border-box;height:100dvh;max-width:1180px;padding:10px 14px 12px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+#app{box-sizing:border-box;height:100dvh;max-width:1700px;padding:10px 14px 12px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
 #app>*{flex:0 0 auto}
 #app>.arte,#app>.escena{flex:1 1 0;min-height:130px;height:auto}
 #app>.escena{display:flex;align-items:center;justify-content:center}
@@ -273,15 +273,26 @@ body{overflow:hidden}
 .opciones{gap:clamp(6px,1.1vh,10px)}
 .opciones button{font-size:clamp(14px,2.1vh,17px)}
 .msg{min-height:0;margin-top:clamp(8px,1.4vh,14px);padding:clamp(8px,1.4vh,14px) 16px;font-size:clamp(14px,2.1vh,17px)}
-@media (min-width:820px) and (min-aspect-ratio:5/4){
+@media (min-width:820px) and (min-aspect-ratio:17/10){
   #app:has(>.escena){display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
   #app:has(>.escena)>.hud{grid-column:1/-1}
   #app>.escena{grid-column:1;grid-row:2;border-radius:24px 0 0 24px;border-bottom:1px solid var(--linea);border-right:0;min-height:0}
   #app>.lado{grid-column:2;grid-row:2;min-height:0;overflow-y:auto;border-radius:0 24px 24px 0;background:linear-gradient(180deg,rgba(22,44,72,.92),rgba(11,22,40,.96));border:1px solid var(--linea);border-left:0;padding:14px 18px;justify-content:center}
+}
+@media (min-width:700px) and (max-aspect-ratio:17/10){
+  #app>.lado{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;grid-template-areas:"m a b" "k a b";gap:8px 22px;align-items:start;padding-top:4px}
+  #app>.lado>.msg{grid-area:m;margin:0}
+  #app>.lado>.mochila{grid-area:k;margin:0}
+  #app>.lado>.accion{grid-area:a;margin:0;justify-content:center}
+  #app>.lado>.barra{grid-area:b;flex-direction:column;align-items:stretch;margin:0}
+  #app>.lado .diario{min-width:0}
+}
+@media (min-width:820px) and (min-aspect-ratio:5/4){
   #app>.tarjeta{display:block;columns:2;column-gap:36px;overflow-y:auto}
   #app>.tarjeta>*{break-inside:avoid;margin:0 0 clamp(8px,1.6vh,14px)}
   #app>.tarjeta>.cap,#app>.tarjeta>.pie{column-span:all}
   #app>.tarjeta>.opciones{margin-bottom:0}
+}
 }
 @media (max-height:520px){.hud{padding-bottom:4px}.cap{display:none}}
 @media (max-height:700px){#app{padding:6px 10px 8px}#app>.arte,#app>.escena{min-height:96px}.hud{font-size:11px;padding-bottom:5px}.chip{padding:3px 9px}.tarjeta h1{font-size:clamp(22px,4.4vh,30px)}}

@@ -341,14 +341,14 @@ function ajustaEscena(esc,S){
       <linearGradient id="ext-fb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".028" stop-color="#fff"/></linearGradient>
       <mask id="ext-mt" maskUnits="userSpaceOnUse" x="-2400" y="-1000" width="5440" height="1024"><rect x="-2400" y="-1000" width="5440" height="1024" fill="url(#ext-ft)"/></mask>
       <mask id="ext-mb" maskUnits="userSpaceOnUse" x="-2400" y="336" width="5440" height="1000"><rect x="-2400" y="336" width="5440" height="1000" fill="url(#ext-fb)"/></mask></defs>
-      <rect x="-2400" y="0" width="2401" height="360" fill="${oscuro(ext.t,.7)}"/><rect x="639" y="0" width="2401" height="360" fill="${oscuro(ext.t,.7)}"/>
+      <path d="M-1200 372H1840M-1200 392H1840M-1200 416H1840M-1200 444H1840M-1200 476H1840M-1200 512H1840M-1200 552H1840M-1200 600H1840M-1200 660H1840M-1200 730H1840M-1200 810H1840M-1200 900H1840" stroke="#0d0604" stroke-width="2.4" opacity=".55"/><path d="M-1200 372H1840M-1200 392H1840M-1200 416H1840M-1200 444H1840M-1200 476H1840M-1200 512H1840M-1200 552H1840M-1200 600H1840M-1200 660H1840M-1200 730H1840M-1200 810H1840M-1200 900H1840" stroke="#a87a4a" stroke-width="1.2" opacity=".14" transform="translate(0 2)"/><path d="M-1200 -46H1840M-1200 -130H1840M-1200 -240H1840" stroke="#05080f" stroke-width="16" opacity=".5"/><path d="M-1200 -38H1840M-1200 -122H1840M-1200 -232H1840" stroke="#9ab4d0" stroke-width="1.2" opacity=".12"/><rect x="-2400" y="0" width="2401" height="360" fill="${oscuro(ext.t,.7)}"/><rect x="639" y="0" width="2401" height="360" fill="${oscuro(ext.t,.7)}"/>
       <rect x="-2400" y="-1000" width="5440" height="1024" fill="url(#ext-t)" mask="url(#ext-mt)"/><rect x="-2400" y="336" width="5440" height="1000" fill="url(#ext-b)" mask="url(#ext-mb)"/>`;
     sv.appendChild(g);
   }
   const encuadra=()=>{
     const cw=esc.clientWidth,ch=esc.clientHeight;if(!cw||!ch)return;
     const a=cw/ch;let x=0,y=0,w=640,h=360;
-    if(a<16/9){h=640/a;y=-(h-360)*.4}else{w=360*a;x=-(w-640)/2}
+    if(a<16/9){w=Math.max(612,360*a);h=w/a;x=(640-w)/2;if(h>360)y=-(h-360)*.4}else{w=360*a;x=-(w-640)/2}
     sv.setAttribute("viewBox",`${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
   };
   encuadra();
