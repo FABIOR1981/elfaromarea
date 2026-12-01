@@ -59,7 +59,7 @@ const historia={
     ops:[{t:"Subir a la sala de la lámpara",ir:"sala:lampara"}]
   },
   cuerda_cap3:{habla:"aliado",animo:"feliz",
-    arte:"torre",cap:"Por fuera de la torre",
+    arte:"torreBote",cap:"Por fuera de la torre",
     nota:"Visto desde la torre: un bote con las luces apagadas rodea la isla.",
     txt:"Atás la cuerda a la baranda y trepás por fuera. Desde arriba ves, rodeando la isla con las luces apagadas, un bote desconocido. «Ése no es un pescador», susurra {al}. Seguís subiendo hasta la ventana de la sala de la lámpara.",
     ops:[{t:"Entrar por la ventana",ir:"sala:lampara"}]
@@ -78,7 +78,7 @@ const historia={
       {t:"Navegar hasta el faro gemelo con el bote de Bruma",si:"rumbo&bitacora",ir:"f_otrofaro"}
     ]
   },
-  f_farera:{arte:"faroAmanecer",cap:"Final 1 · {La} {farero} de Isla Marea",fin:1,
+  f_farera:{arte:"faroEncendido",cap:"Final 1 · {La} {farero} de Isla Marea",fin:1,
     txt:"Te quedás en la isla. Cada noche subís la escalera, encendés la lámpara y saludás a los barcos que pasan. Con los años, el puerto te llama «{elque} nunca falla». Seguís guardando la carta de Anselmo, por si algún día vuelve."},
   f_escuela:{arte:"escuela",cap:"Final 2 · La escuela del faro",fin:2,
     txt:"Convertís la biblioteca en un aula. Los cifrados, los candados y las lámparas se vuelven clases, y chicos de toda la costa vienen a aprender a navegar. En la entrada hay un cartel: «Aquí se aprende mirando con cuidado»."},

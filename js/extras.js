@@ -6,7 +6,7 @@ Object.assign(historia,{
     ops:[{t:"Tomar el mando de la lámpara",ir:"sala:haz"},{t:"Pedirle a {al} que te ayude a apuntar (más fácil)",pon:"facil",ir:"sala:haz"}]
   },
   salvado:{habla:"aliado",animo:"feliz",
-    arte:"faroEncendido",cap:"El barco está a salvo",
+    arte:"faroBote",cap:"El barco está a salvo",
     nota:"El barco pesquero llegó a puerto gracias a tu haz de luz.",
     txt:"El barco esquiva las rocas y entra al puerto entre aplausos. Pero en la oscuridad, un bote sin luces atraca en la isla y alguien alto sube la escalera.",
     ops:[{t:"Ir a ver quién es",ir:"bruma"},{t:"Saludar a los pescadores antes de ir",pon:"pescadores",ir:"bruma"}]

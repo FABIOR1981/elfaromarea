@@ -129,7 +129,7 @@ function construye(T,o,pal){
     vivos.push({b,x,z,fase:Math.random()*6});return b;
   };
   const zDe=y=>-3+(y-190)/5;
-  (o.barcos||[]).forEach(([x,y,s])=>barco(mundoX(x),zDe(y),.85+s*.6));
+  (o.barcos||[]).forEach(([x,y,s,ap])=>ap?barco(mundoX(x),zDe(y),.85+s*.6,0x0b0810,0x1a1520,false):barco(mundoX(x),zDe(y),.85+s*.6));
   const e=o.e3||[];
 
   if(e.includes("bruma")){
@@ -144,6 +144,11 @@ function construye(T,o,pal){
     const g=barco(-6.5,-9,1.9,0x9fe8ff,0xbff3ff,false);
     g.traverse(m=>{if(m.material){m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.28;m.material.emissive=new T.Color(0x6fd6f0);m.material.emissiveIntensity=.6}});
     esc.add(brillo(0x8fe8ff,9,-6.5,2,-9,.35));
+  }
+  if(e.includes("cuerda")&&o.barcos.length>1){
+    const [A,B]=o.barcos.map(([x,y])=>new T.Vector3(mundoX(x),1.0,zDe(y)));
+    const M=A.clone().lerp(B,.5);M.y-=.35;
+    const soga=new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(A,M,B),24,.025,6),new T.MeshStandardMaterial({color:0xd8b878,roughness:.9}));esc.add(soga);
   }
   if(e.includes("isla")){
     nuevaIsla(3.4,-1,.8);

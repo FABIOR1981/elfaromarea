@@ -35,12 +35,12 @@ function faroSVG(x,y,s,o){
   </g>`;
 }
 
-function barcoSVG(x,y,s){
+function barcoSVG(x,y,s,apagado){
   return `<g transform="translate(${x} ${y}) scale(${s})"><g class="bota">
-    <circle cy="-48" r="20" fill="url(#a-halo)"/>
+    ${apagado?"":`<circle cy="-48" r="20" fill="url(#a-halo)"/>`}
     <path d="M-30 0H30L22 12H-22Z" fill="#150f1c"/><path d="M0 -4V-46" stroke="#150f1c" stroke-width="2"/>
     <path d="M2 -44V-8H26Z" fill="#eadfc4" opacity=".92"/><path d="M-2 -40V-8H-20Z" fill="#cdbf9f" opacity=".92"/>
-    <circle cy="-48" r="3" fill="#ffd27a"/>
+    ${apagado?"":`<circle cy="-48" r="3" fill="#ffd27a"/>`}
   </g></g>`;
 }
 
@@ -83,7 +83,7 @@ function cuadro(clave,o={}){
   <rect y="172" width="880" height="160" fill="url(#a-mar)"/><g class="reflejo">${reflejo}</g>${brillosSVG(o.sem||5)}
   ${olasSVG(174,"#1a5a78",.5,16,5)}${olasSVG(188,"#0e3a55",.7,11,6)}
   ${o.faro?faroSVG(o.faro.x,o.faro.y,o.faro.s,o.faro):""}
-  ${(o.barcos||[]).map(b=>barcoSVG(b[0],b[1],b[2])).join("")}
+  ${(o.barcos||[]).map(b=>barcoSVG(b[0],b[1],b[2],b[3])).join("")}
   ${olasSVG(216,"#071b30",.95,9,7)}${olasSVG(238,"#040f1d",1,7,8)}
   ${o.niebla?`<g class="niebla"><ellipse cx="200" cy="200" rx="260" ry="26" fill="url(#a-niebla)"/><ellipse cx="640" cy="214" rx="300" ry="30" fill="url(#a-niebla)"/></g>`:""}
   ${o.extra||""}
@@ -269,7 +269,7 @@ function camaroteSVG(){
 const escenas={
   pasadizo:pasadizoSVG,
   secreto:()=>cuadro("amanecer",{alt:"Un bote al amanecer frente a una cueva escondida bajo el faro",sol:[300,176,30],faro:{x:110,y:212,s:.8,lit:true},barcos:[[500,204,1.5]],extra:cueva,sem:14}),
-  captura:()=>cuadro("mar",{alt:"Dos botes en la noche: una cuerda une el bote de Bruma con el tuyo",barcos:[[330,206,1.2],[600,200,1.6]],luna:[760,60,20],extra:cuerdaLanzada,sem:27}),
+  captura:()=>cuadro("mar",{alt:"Dos botes en la noche: una cuerda une el bote de Bruma con el tuyo",barcos:[[330,206,1.2],[600,200,1.6,1]],luna:[760,60,20],e3:["cuerda"],extra:cuerdaLanzada,sem:27}),
   titulo:()=>cuadro("noche",{alt:"Un faro encendido en una isla, de noche",luna:[170,66,26],faro:{x:640,y:212,s:1.15,lit:true},barcos:[[300,196,.55],[420,192,.4]],niebla:true,sem:3}),
   faroApagado:()=>cuadro("noche",{alt:"El faro apagado entre la niebla",luna:[150,74,24],faro:{x:620,y:212,s:1.2,lit:false},barcos:[[320,194,.5]],niebla:true,sem:9}),
   puertaFaro:()=>cuadro("noche",{alt:"La puerta iluminada del faro",faro:{x:440,y:238,s:1.1,lit:false,puerta:true},niebla:true,sem:11}),
@@ -277,6 +277,8 @@ const escenas={
   torre:()=>cuadro("mar",{alt:"Barcos perdidos en la oscuridad vistos desde la torre",barcos:[[160,196,.7],[390,190,.5],[700,200,.8],[800,188,.45]],luna:[560,60,20],sem:21}),
   faroEncendido:()=>cuadro("noche",{alt:"El faro encendido guía a los barcos",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[300,196,.65],[440,192,.5],[520,200,.8]],sem:4}),
   faroEstrella:()=>cuadro("noche",{alt:"El faro guarda un nombre y una estrella nueva se enciende",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[330,198,.6]],extra:estrellaNueva,sem:9}),
+  torreBote:()=>cuadro("mar",{alt:"Desde la torre: barcos con luz y, rodeando la isla, un bote desconocido con las luces apagadas",barcos:[[160,196,.7],[390,190,.5],[800,188,.45],[560,214,1.1,1]],luna:[560,60,20],sem:21}),
+  faroBote:()=>cuadro("noche",{alt:"El faro encendido y un bote sin luces atracando en las rocas",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[300,196,.65],[470,206,1.1,1]],sem:4}),
   faroAmanecer:()=>cuadro("amanecer",{alt:"El faro al amanecer",sol:[190,170,34],faro:{x:640,y:212,s:1.2,lit:true},barcos:[[390,196,.6]],sem:6}),
   escuela:()=>cuadro("amanecer",{e3:["chicos"],alt:"Chicos aprendiendo a navegar frente al faro encendido, con botes de práctica en el mar",sol:[200,170,36],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[150,190,.7],[290,200,.85],[372,192,.6]],extra:escuelaExtra,sem:8}),
   cuevaMar:cuevaMarSVG,
@@ -285,7 +287,7 @@ const escenas={
   alianza:()=>cuadro("amanecer",{e3:["fantasma"],alt:"Dos botes al amanecer sobre un barco que vuelve a flotar",sol:[200,170,34],faro:{x:690,y:212,s:1.1,lit:true},barcos:[[330,198,1.2],[500,200,.9]],extra:barcoFantasma,sem:44}),
   tesoro:()=>cuadro("mar",{e3:["isla"],alt:"Una isla con un cofre iluminado por una perla",luna:[160,60,24],barcos:[[360,204,1.3]],extra:isla,sem:47}),
   otroFaro:()=>cuadro("mar",{e3:["faro2"],alt:"Dos faros iguales se saludan entre la niebla",luna:[420,60,20],faro:{x:690,y:212,s:1,lit:true},extra:faroSVG(210,206,.55,{lit:true}),barcos:[[450,200,.9]],niebla:true,sem:50}),
-  viaje:()=>cuadro("mar",{e3:["luz"],alt:"Un bote rumbo a una luz misteriosa",barcos:[[380,206,2.2]],luna:[120,64,20],extra:luzLejana,sem:31})
+  viaje:()=>cuadro("mar",{e3:["luz"],alt:"Un bote rumbo a una luz misteriosa",barcos:[[380,206,2.2]],luna:[120,64,20],niebla:true,extra:luzLejana,sem:31})
 };
 
 /* Partículas de polvo que flotan en las salas */
