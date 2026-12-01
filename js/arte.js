@@ -99,6 +99,16 @@ function cuadro(clave,o={}){
 }
 
 const chicos=[500,524,552,580].map((x,i)=>`<g transform="translate(${x} 224)" fill="#0a111c"><circle cy="-14" r="4.5"/><path d="M-5 -9H5L7 8H-7Z"/></g>`).join("");
+const escuelaExtra=`<g aria-hidden="true">
+  <path d="M396 228V196M486 228V196" stroke="#4a2f1b" stroke-width="4"/><rect x="388" y="180" width="106" height="26" rx="3" fill="#7a5638" stroke="#3a2412" stroke-width="2"/><rect x="391" y="183" width="100" height="20" rx="2" fill="#a67c52"/>
+  <text x="441" y="197" text-anchor="middle" font-family="Special Elite,monospace" font-size="9" font-weight="700" fill="#2a1608">ESCUELA DE NAVEGANTES</text>
+  <path d="M388 160Q441 176 494 160" stroke="#3a2412" stroke-width="1.4" fill="none"/>
+  ${["#e0483c","#ffc857","#2e9bd6","#7bd88f","#e0483c","#ffc857"].map((c,i)=>`<path d="M${396+i*17} ${163+Math.sin(i*1.05)*7}l7 0l-3.5 9z" fill="${c}"/>`).join("")}
+  ${[[500,"#e0483c"],[524,"#ffc857"],[552,"#2e9bd6"],[580,"#7bd88f"]].map(([x,c])=>`<g transform="translate(${x} 224)"><path d="M-5 -9H5L7 8H-7Z" fill="${c}"/><circle cy="-14" r="4.5" fill="#f1c9a0"/><path d="M-4.6 -16.5Q0 -21 4.6 -16.5" fill="#3a2412"/></g>`).join("")}
+  <g transform="translate(528 192)"><rect x="-16" y="-10" width="32" height="22" rx="2" fill="#2f5d45" stroke="#7a5638" stroke-width="2"/><path d="M-9 -2H9M-9 4H3" stroke="#e8f2e8" stroke-width="1.4" stroke-linecap="round"/><path d="M-6 12L-9 24M6 12L9 24" stroke="#4a2f1b" stroke-width="2"/></g>
+</g>`;
+const estrellaNueva=`<g aria-hidden="true"><circle cx="520" cy="20" r="34" fill="url(#a-halo)"/><path d="M520 -2V42M498 20H542" stroke="#fff4d2" stroke-width="2" stroke-linecap="round"/><circle cx="520" cy="20" r="5" fill="#fffbe8"/></g>`;
+const cuerdaLanzada=`<path d="M352 190Q470 168 590 192" stroke="#d8b878" stroke-width="2.4" fill="none" stroke-linecap="round" aria-hidden="true"/>`;
 const luzLejana=`<circle cx="790" cy="172" r="46" fill="url(#a-halo2)"/><circle cx="790" cy="172" r="4" fill="#e6ffff"/>`;
 
 function bibliotecaVentana(){
@@ -258,16 +268,17 @@ function camaroteSVG(){
 
 const escenas={
   pasadizo:pasadizoSVG,
-  secreto:()=>cuadro("amanecer",{alt:"Un bote al amanecer frente a una cueva escondida",sol:[300,176,30],barcos:[[500,204,1.5]],extra:cueva,sem:14}),
-  captura:()=>cuadro("mar",{alt:"Dos botes en la noche frente a las rocas",barcos:[[330,206,1.2],[600,200,1.6]],luna:[760,60,20],sem:27}),
+  secreto:()=>cuadro("amanecer",{alt:"Un bote al amanecer frente a una cueva escondida bajo el faro",sol:[300,176,30],faro:{x:110,y:212,s:.8,lit:true},barcos:[[500,204,1.5]],extra:cueva,sem:14}),
+  captura:()=>cuadro("mar",{alt:"Dos botes en la noche: una cuerda une el bote de Bruma con el tuyo",barcos:[[330,206,1.2],[600,200,1.6]],luna:[760,60,20],extra:cuerdaLanzada,sem:27}),
   titulo:()=>cuadro("noche",{alt:"Un faro encendido en una isla, de noche",luna:[170,66,26],faro:{x:640,y:212,s:1.15,lit:true},barcos:[[300,196,.55],[420,192,.4]],niebla:true,sem:3}),
   faroApagado:()=>cuadro("noche",{alt:"El faro apagado entre la niebla",luna:[150,74,24],faro:{x:620,y:212,s:1.2,lit:false},barcos:[[320,194,.5]],niebla:true,sem:9}),
   puertaFaro:()=>cuadro("noche",{alt:"La puerta iluminada del faro",faro:{x:440,y:238,s:1.1,lit:false,puerta:true},niebla:true,sem:11}),
   biblioteca:bibliotecaVentana,
   torre:()=>cuadro("mar",{alt:"Barcos perdidos en la oscuridad vistos desde la torre",barcos:[[160,196,.7],[390,190,.5],[700,200,.8],[800,188,.45]],luna:[560,60,20],sem:21}),
   faroEncendido:()=>cuadro("noche",{alt:"El faro encendido guía a los barcos",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[300,196,.65],[440,192,.5],[520,200,.8]],sem:4}),
+  faroEstrella:()=>cuadro("noche",{alt:"El faro guarda un nombre y una estrella nueva se enciende",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[330,198,.6]],extra:estrellaNueva,sem:9}),
   faroAmanecer:()=>cuadro("amanecer",{alt:"El faro al amanecer",sol:[190,170,34],faro:{x:640,y:212,s:1.2,lit:true},barcos:[[390,196,.6]],sem:6}),
-  escuela:()=>cuadro("amanecer",{e3:["chicos"],alt:"Chicos aprendiendo frente al faro",sol:[200,170,36],faro:{x:660,y:212,s:1.2,lit:false},extra:chicos,sem:8}),
+  escuela:()=>cuadro("amanecer",{e3:["chicos"],alt:"Chicos aprendiendo a navegar frente al faro encendido, con botes de práctica en el mar",sol:[200,170,36],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[150,190,.7],[290,200,.85],[372,192,.6]],extra:escuelaExtra,sem:8}),
   cuevaMar:cuevaMarSVG,
   camarote:camaroteSVG,
   brumaLlega:()=>cuadro("noche",{e3:["bruma"],alt:"Un bote oscuro llega a las rocas del faro",luna:[150,70,22],faro:{x:690,y:212,s:1.1,lit:true},barcos:[],extra:botaBruma(320,214,1.5)+figuraBruma,niebla:true,sem:41}),

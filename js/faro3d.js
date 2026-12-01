@@ -155,15 +155,26 @@ function construye(T,o,pal){
   if(e.includes("faro2")){
     const f=construyeFaro(-4.8,-3,.45,true);if(f.haz)f.haz.rotation.y=2;
     vivos.push({faro2:f});
+    const chico=new T.Mesh(new T.CapsuleGeometry(.07,.2,4,8),new T.MeshStandardMaterial({color:0x2e9bd6,roughness:.8}));chico.position.set(-4.35,1.78,-2.7);esc.add(chico);
+    const farolito=brillo(0xffd27a,.9,-4.25,1.8,-2.6,1);esc.add(farolito);
   }
   if(e.includes("luz")){
     esc.add(brillo(0x8ff3ff,7,mundoX(790),1.6,-14,.9));esc.add(brillo(0xe6ffff,.9,mundoX(790),1.6,-14));
   }
   if(e.includes("chicos")&&faro){
-    const negro=new T.MeshStandardMaterial({color:0x0a111c,roughness:.9});
+    const cols=[0xe0483c,0xffc857,0x2e9bd6,0x7bd88f];
     [-1.5,-1.1,-.7,-.3].forEach((dx,i)=>{
-      const c=new T.Mesh(new T.CapsuleGeometry(.1,.3,4,8),negro);c.position.set(faroX+dx-1.3,1.15+(i%2)*.04,1.6);esc.add(c);
+      const m=new T.MeshStandardMaterial({color:cols[i],roughness:.8});
+      const c=new T.Mesh(new T.CapsuleGeometry(.1,.3,4,8),m);c.position.set(faroX+dx-1.3,1.15+(i%2)*.04,1.6);esc.add(c);
+      const cab=new T.Mesh(new T.SphereGeometry(.085,10,8),new T.MeshStandardMaterial({color:0xf1c9a0,roughness:.8}));cab.position.set(c.position.x,c.position.y+.3,1.6);esc.add(cab);
     });
+    const cv=document.createElement("canvas");cv.width=512;cv.height=128;const g=cv.getContext("2d");
+    g.fillStyle="#a67c52";g.fillRect(0,0,512,128);g.strokeStyle="#3a2412";g.lineWidth=10;g.strokeRect(5,5,502,118);
+    g.fillStyle="#2a1608";g.font="700 40px 'Special Elite',monospace";g.textAlign="center";g.textBaseline="middle";g.fillText("ESCUELA",256,40);g.fillText("DE NAVEGANTES",256,90);
+    const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;
+    const tablero=new T.Mesh(new T.BoxGeometry(1.9,.5,.06),[0,1,2,3].map(()=>new T.MeshStandardMaterial({color:0x7a5638})).concat([new T.MeshStandardMaterial({map:tx,roughness:.85}),new T.MeshStandardMaterial({color:0x7a5638})]));
+    tablero.position.set(faroX-3.7,1.95,1.5);esc.add(tablero);
+    [-.6,.6].forEach(dx=>{const p=new T.Mesh(new T.CylinderGeometry(.04,.04,1.1,6),new T.MeshStandardMaterial({color:0x4a2f1b}));p.position.set(faroX-3.6+dx,1.2,1.5);esc.add(p)});
   }
 
   /* Niebla: velos blandos que derivan */

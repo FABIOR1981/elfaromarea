@@ -16,7 +16,7 @@ Object.assign(historia,{
     txt:"Apoyás la mano en la lente y el faro te muestra imágenes: Anselmo de joven, Bruma remando bajo la lluvia, y todos los chicos que van a ser faroleros después de vos. «Cada luz recuerda a quien la cuidó», susurra una voz.",
     ops:[{t:"Dejar que el faro te recuerde",ir:"f_recuerdos"},{t:"Guardar el secreto y volver",ir:"luz"}]
   },
-  f_recuerdos:{arte:"faroAmanecer",cap:"Final 9 · La memoria del faro",fin:9,
+  f_recuerdos:{arte:"faroEstrella",cap:"Final 9 · La memoria del faro",fin:9,
     txt:"Desde esa noche, el faro guarda tu nombre junto al de Anselmo, el de Bruma y el de todos los que cuidaron la luz. Cada vez que alguien lo enciende, una estrella nueva aparece en el cielo: la tuya."}
 });
 historia.luz.ops.push({t:"✨ Pedirle al faro que te muestre sus recuerdos",si:"plus",ir:"recuerdos"});
