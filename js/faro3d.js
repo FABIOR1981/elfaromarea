@@ -35,7 +35,8 @@ function construye(T,o,pal){
     s.scale.set(tam,tam,1);s.position.set(x,y,z);return s;
   };
   esc.fog=new T.FogExp2(pal.fog,pal.dens*(o.niebla?1.7:1));
-  esc.add(new T.HemisphereLight(pal.hemi[0],pal.hemi[1],pal.hemi[2]));
+  const hemi=new T.HemisphereLight(pal.hemi[0],pal.hemi[1],pal.hemi[2]);esc.add(hemi);
+  if(o.tormenta){esc.fog.color.set(0x07121f);esc.fog.density*=1.5;hemi.intensity*=.55}
   const luz=new T.DirectionalLight(pal.luz[0],pal.luz[1]);luz.position.set(...pal.luz[2]);esc.add(luz);
 
   /* Mar con olas animadas */
@@ -188,6 +189,14 @@ function construye(T,o,pal){
     const v=brillo(0xcfe3f5,16,x,y,z,.16);v.scale.set(18,3.4,1);esc.add(v);velos.push({v,x,i});
   });
 
+  let lluvia=null,fogonazo=null;
+  if(o.tormenta){
+    const n=900,p=new Float32Array(n*6);
+    for(let i=0;i<n;i++){const x=Math.random()*40-20,y=Math.random()*12,z=Math.random()*-20+5;p.set([x,y,z,x-.12,y-.7,z],i*6)}
+    const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(p,3));
+    lluvia=new T.LineSegments(g,new T.LineBasicMaterial({color:0xaac4e0,transparent:true,opacity:.45,fog:false}));lluvia.frustumCulled=false;esc.add(lluvia);
+    fogonazo=brillo(0xdbe8ff,46,-5,6,-12,0);esc.add(fogonazo);
+  }
   return{
     esc,faroX,tieneFaro:!!faro,
     actualiza(t){
@@ -203,6 +212,13 @@ function construye(T,o,pal){
         v.b.position.set(v.x+Math.sin(t*.12+v.fase)*.3,.12+Math.sin(t*1.3+v.fase)*.07,v.z);
         v.b.rotation.z=Math.sin(t*1.1+v.fase)*.05;v.b.rotation.x=Math.sin(t*.9+v.fase)*.03;
       });
+      if(lluvia){
+        const a=lluvia.geometry.attributes.position.array;
+        for(let i=0;i<a.length;i+=6){a[i+1]-=.28;a[i+4]-=.28;if(a[i+1]<0){a[i+1]+=12;a[i+4]+=12}}
+        lluvia.geometry.attributes.position.needsUpdate=true;
+        const c=t%6.5,r=c<.12||(c>.28&&c<.36)?1:0;
+        fogonazo.material.opacity=r*.9;hemi.intensity=(pal.hemi[2]*.55)+r*2.2;
+      }
       velos.forEach(({v,x,i})=>{v.position.x=x+Math.sin(t*.08+i*2)*3});
       if(estrellas)estrellas.material.opacity=.75+Math.sin(t*1.7)*.15;
     }

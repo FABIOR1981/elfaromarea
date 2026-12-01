@@ -63,7 +63,7 @@ function cuadro(clave,o={}){
   const luna=o.luna?`<circle cx="${o.luna[0]}" cy="${o.luna[1]}" r="${o.luna[2]*2.6}" fill="url(#a-halo)" opacity=".55"/><circle cx="${o.luna[0]}" cy="${o.luna[1]}" r="${o.luna[2]}" fill="#fff4d2"/><circle cx="${o.luna[0]-7}" cy="${o.luna[1]+5}" r="${o.luna[2]*.22}" fill="#e6d9b4"/><circle cx="${o.luna[0]+9}" cy="${o.luna[1]-8}" r="${o.luna[2]*.15}" fill="#e6d9b4"/>`:"";
   const reflejo=o.luna?`<g stroke="#fff4d2" stroke-linecap="round" opacity=".35"><path d="M${o.luna[0]-14} 184h28M${o.luna[0]-22} 196h44M${o.luna[0]-10} 208h20"/></g>`:"";
   const sol=o.sol?`<circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2]*3}" fill="url(#a-halo)" opacity=".8"/><circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2]}" fill="#fff0c4"/>`:"";
-  const datos3d=JSON.stringify({clave,luna:o.luna,sol:o.sol,faro:o.faro&&{x:o.faro.x,s:o.faro.s,lit:o.faro.lit,puerta:o.faro.puerta},barcos:o.barcos,niebla:o.niebla,e3:o.e3}).replace(/"/g,"&quot;");
+  const datos3d=JSON.stringify({clave,luna:o.luna,sol:o.sol,faro:o.faro&&{x:o.faro.x,s:o.faro.s,lit:o.faro.lit,puerta:o.faro.puerta},barcos:o.barcos,niebla:o.niebla,e3:o.e3,tormenta:o.tormenta}).replace(/"/g,"&quot;");
   return `<svg viewBox="0 0 880 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${o.alt||"Ilustración"}" data-esc="${datos3d}">
   <defs>
     <linearGradient id="a-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.cielo[0]}"/><stop offset=".6" stop-color="${p.cielo[1]}"/><stop offset="1" stop-color="${p.cielo[2]}"/></linearGradient>
@@ -109,6 +109,7 @@ const escuelaExtra=`<g aria-hidden="true">
 </g>`;
 const estrellaNueva=`<g aria-hidden="true"><circle cx="520" cy="20" r="34" fill="url(#a-halo)"/><path d="M520 -2V42M498 20H542" stroke="#fff4d2" stroke-width="2" stroke-linecap="round"/><circle cx="520" cy="20" r="5" fill="#fffbe8"/></g>`;
 const cuerdaLanzada=`<path d="M352 190Q470 168 590 192" stroke="#d8b878" stroke-width="2.4" fill="none" stroke-linecap="round" aria-hidden="true"/>`;
+const lluviaTormenta=`<rect x="-40" y="-40" width="960" height="320" fill="#050c18" opacity=".4" aria-hidden="true"/>`;
 const luzLejana=`<circle cx="790" cy="172" r="46" fill="url(#a-halo2)"/><circle cx="790" cy="172" r="4" fill="#e6ffff"/>`;
 
 function bibliotecaVentana(){
@@ -277,6 +278,7 @@ const escenas={
   torre:()=>cuadro("mar",{alt:"Barcos perdidos en la oscuridad vistos desde la torre",barcos:[[160,196,.7],[390,190,.5],[700,200,.8],[800,188,.45]],luna:[560,60,20],sem:21}),
   faroEncendido:()=>cuadro("noche",{alt:"El faro encendido guía a los barcos",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[300,196,.65],[440,192,.5],[520,200,.8]],sem:4}),
   faroEstrella:()=>cuadro("noche",{alt:"El faro guarda un nombre y una estrella nueva se enciende",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[330,198,.6]],extra:estrellaNueva,sem:9}),
+  tormenta:()=>cuadro("mar",{alt:"Tormenta de noche: un pesquero se acerca a las rocas bajo la lluvia, con el faro encendido",faro:{x:690,y:212,s:1.1,lit:true},barcos:[[470,208,1.2]],tormenta:true,extra:lluviaTormenta,sem:61}),
   torreBote:()=>cuadro("mar",{alt:"Desde la torre: barcos con luz y, rodeando la isla, un bote desconocido con las luces apagadas",barcos:[[160,196,.7],[390,190,.5],[800,188,.45],[560,214,1.1,1]],luna:[560,60,20],sem:21}),
   faroBote:()=>cuadro("noche",{alt:"El faro encendido y un bote sin luces atracando en las rocas",luna:[120,60,22],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[300,196,.65],[470,206,1.1,1]],sem:4}),
   faroAmanecer:()=>cuadro("amanecer",{alt:"El faro al amanecer",sol:[190,170,34],faro:{x:640,y:212,s:1.2,lit:true},barcos:[[390,196,.6]],sem:6}),
