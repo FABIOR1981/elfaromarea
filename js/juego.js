@@ -236,6 +236,7 @@ function vistaSala(id){
     <div class="accion" id="accion"></div>
     <div class="barra">
       <button class="boton" id="btnPista">💡 Pedir pista</button>
+      ${MODO_DESARROLLO?'<button class="boton" id="btnSaltar">⏭ Siguiente (desarrollo)</button>':""}
       <details class="diario"${matchMedia("(min-width:820px) and (min-aspect-ratio:17/10)").matches?" open":""}><summary>Diario (<span id="nDiario">${E.diario.length}</span>)</summary><ul id="diario"></ul></details>
     </div></div>`;
   pintaDiario();pintaMochila();pintaAccion();restauraSala(id);
@@ -246,6 +247,7 @@ function vistaSala(id){
     if(E.diario.some(d=>d.startsWith(S.objetos[o.dataset.id].nom+":")))o.classList.add("vista");
   });
   $("#btnPista").onclick=pedirPista;
+  if(MODO_DESARROLLO)$("#btnSaltar").onclick=saltaSala;
   ajustaEscena($(".escena"),S);
 }
 
@@ -350,6 +352,15 @@ function restauraSala(id){
 function senalaObjetos(){
   const e=$(".escena");
   e.classList.remove("senalar");void e.offsetWidth;e.classList.add("senalar");
+}
+
+function saltaSala(){
+  $("#btnSaltar").disabled=true;
+  if(E.sala==="lampara"){
+    E.flags.cofre=E.flags.lente=true;
+    quita("llave");quita("lente");
+  }
+  gana();
 }
 
 function pedirPista(){
