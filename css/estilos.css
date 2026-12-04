@@ -357,6 +357,10 @@ dialog.camino[open]{display:flex;flex-direction:column}
 /* Piezas que se tocan en los mecanismos */
 .escena svg .pieza,.escena svg .pieza *{pointer-events:auto}
 .pieza{cursor:pointer}
+/* En el celular, arrastrar una jarra no tiene que desplazar la página */
+.escena:has([data-arrastre]){touch-action:none}
 .pieza:hover{filter:brightness(1.2)}
 .pieza:focus-visible{outline:3px solid #fff}
 .escena:has(#juego) :is(.rayosSala,.luzSala){display:none}
+/* Sin inclinación: el arrastre tiene que seguir al dedo */
+.escena:has(#juego) svg{transform:none}

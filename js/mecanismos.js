@@ -36,34 +36,86 @@ function botonera(a,botones){
   a.innerHTML=botones.map(([id,t])=>`<button class="boton" data-j="${id}">${t}</button>`).join("");
 }
 
+/* Se arrastra una jarra hasta el destino, o se toca la jarra y después el destino */
 function montaDeposito(a){
-  const JARRAS=[{max:5,x:196,alto:170},{max:3,x:370,alto:102}],BASE_Y=286,ANCHO=96;
-  const litros=[0,0],zona=$("#juego");
-  let hecho=false;
-  const dibujos=JARRAS.map(j=>{
+  const JARRAS=[{max:5,x:178,alto:170},{max:3,x:362,alto:102}],BASE_Y=286,ANCHO=96;
+  const zona=$("#juego"),svg=zona.ownerSVGElement,litros=[0,0];
+  let elegida=null,arrastre=null,hecho=false;
+  zona.setAttribute("data-arrastre","");
+
+  const barril=(x,titulo,dentro)=>grupo(zona,`<g transform="translate(${x} 232)"><ellipse cy="55" rx="56" ry="7" fill="#000" opacity=".4"/>
+    <ellipse rx="48" ry="54" fill="url(#g-madera)" stroke="#2a190e" stroke-width="3"/><path d="M-46 -18h92M-46 20h92" stroke="#3a2a14" stroke-width="7"/>${dentro}
+    <text y="82" text-anchor="middle" font-size="17" fill="#fff4d2">${titulo}</text></g>`);
+  const fuente=barril(80,"Llenar",`<ellipse cy="-46" rx="32" ry="10" fill="url(#g-bronce)"/>`);
+  const desague=barril(560,"Vaciar",`<ellipse cy="-46" rx="32" ry="10" fill="#0d0805"/>`);
+
+  const jarras=JARRAS.map(j=>{
     const y=BASE_Y-j.alto,marcas=Array.from({length:j.max-1},(_,i)=>`<path d="M${j.x} ${BASE_Y-34*(i+1)}h18" stroke="#d3eef8" stroke-width="2" opacity=".7"/>`).join("");
-    return grupo(zona,`<ellipse cx="${j.x+ANCHO/2}" cy="${BASE_Y+3}" rx="62" ry="7" fill="#000" opacity=".4"/>
-      <rect x="${j.x}" y="${y-8}" width="${ANCHO}" height="${j.alto+8}" rx="14" fill="#d6f0fa" fill-opacity=".14" stroke="#d3eef8" stroke-width="3"/>
+    return grupo(zona,`<rect class="marco" x="${j.x}" y="${y-8}" width="${ANCHO}" height="${j.alto+8}" rx="14" fill="#d6f0fa" fill-opacity=".14" stroke="#d3eef8" stroke-width="3"/>
       <rect class="nivel" x="${j.x+4}" y="${BASE_Y-4}" width="${ANCHO-8}" height="0" rx="8" fill="url(#g-bronce)"/>${marcas}
       <text class="cuanto" x="${j.x+ANCHO/2}" y="${y-18}" text-anchor="middle" font-family="Special Elite,monospace" font-size="24" fill="#fff4d2"></text>`);
   });
-  const pinta=()=>dibujos.forEach((g,i)=>{
-    const h=Math.max(0,litros[i]*34-4),n=g.querySelector(".nivel");
-    n.setAttribute("y",BASE_Y-4-h);n.setAttribute("height",h);
-    g.querySelector(".cuanto").textContent=`${litros[i]} de ${JARRAS[i].max} L`;
-  });
-  const pasa=(de,a_)=>{const q=Math.min(litros[de],JARRAS[a_].max-litros[a_]);litros[de]-=q;litros[a_]+=q};
-  const acciones={
-    l0:()=>litros[0]=5,l1:()=>litros[1]=3,v0:()=>litros[0]=0,v1:()=>litros[1]=0,
-    p01:()=>pasa(0,1),p10:()=>pasa(1,0),reset:()=>litros.fill(0)
-  };
-  botonera(a,[["l0","Llenar la de 5"],["l1","Llenar la de 3"],["p01","Pasar de 5 a 3"],["p10","Pasar de 3 a 5"],["v0","Vaciar la de 5"],["v1","Vaciar la de 3"],["reset","Reiniciar"]]);
-  $$("[data-j]",a).forEach(b=>b.onclick=()=>{
-    if(hecho)return;
-    sonido.clic();acciones[b.dataset.j]();pinta();
+
+  const mueve=(i,x,y)=>jarras[i].setAttribute("transform",`translate(${x} ${y})`);
+  function pinta(){
+    jarras.forEach((g,i)=>{
+      const h=Math.max(0,litros[i]*34-4),n=g.querySelector(".nivel");
+      n.setAttribute("y",BASE_Y-4-h);n.setAttribute("height",h);
+      g.querySelector(".cuanto").textContent=`${litros[i]} de ${JARRAS[i].max} L`;
+      g.querySelector(".marco").setAttribute("stroke",elegida===i?"#ffd25e":"#d3eef8");
+      mueve(i,0,elegida===i?-16:0);
+    });
+  }
+  function usa(i,destino){
+    if(destino==="fuente")litros[i]=JARRAS[i].max;
+    else if(destino==="desague")litros[i]=0;
+    else{
+      const q=Math.min(litros[i],JARRAS[destino].max-litros[destino]);
+      litros[i]-=q;litros[destino]+=q;
+    }
+    elegida=null;sonido.clic();pinta();
     decir(`Jarra grande: ${litros[0]} litros. Jarra chica: ${litros[1]}.`);
     if(litros[0]===4){hecho=true;gana()}
+  }
+  function toca(destino){
+    if(hecho)return;
+    if(elegida!==null&&destino!==elegida)return usa(elegida,destino);
+    if(typeof destino!=="number")return decir("Primero elegí una jarra.");
+    elegida=elegida===destino?null:destino;sonido.clic();pinta();
+    if(elegida!==null)decir("Ahora tocá el destino: un barril para llenar o vaciar, o la otra jarra.");
+  }
+
+  const punto=ev=>new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const destinoEn=(x,i)=>x<150?"fuente":x>490?"desague":JARRAS.findIndex((j,k)=>k!==i&&x>j.x-30&&x<j.x+ANCHO+30);
+
+  tocable(fuente,"Barril para llenar",()=>toca("fuente"));
+  tocable(desague,"Barril para vaciar",()=>toca("desague"));
+  jarras.forEach((g,i)=>{
+    tocable(g,`Jarra de ${JARRAS[i].max} litros`,()=>toca(i));
+    g.onclick=null;
+    g.onpointerdown=ev=>{
+      if(hecho)return;
+      g.setPointerCapture(ev.pointerId);
+      arrastre={i,desde:punto(ev),movio:false};
+    };
+    g.onpointermove=ev=>{
+      if(arrastre?.i!==i)return;
+      const p=punto(ev),dx=p.x-arrastre.desde.x,dy=p.y-arrastre.desde.y;
+      arrastre.movio||=Math.hypot(dx,dy)>8;
+      if(arrastre.movio)mueve(i,dx,dy);
+    };
+    g.onpointerup=ev=>{
+      if(arrastre?.i!==i)return;
+      const{movio}=arrastre;arrastre=null;
+      if(!movio)return toca(i);
+      const destino=destinoEn(punto(ev).x,i);
+      if(destino===-1){elegida=null;pinta()}else usa(i,destino);
+    };
+    g.onpointercancel=()=>{arrastre=null;pinta()};
   });
+
+  botonera(a,[["reset","Reiniciar"]]);
+  $("[data-j]",a).onclick=()=>{if(hecho)return;sonido.clic();litros.fill(0);elegida=null;pinta()};
   pinta();
 }
 
@@ -177,14 +229,14 @@ Object.assign(salas,{
   deposito:{
     meta:"Medí 4 litros de aceite",
     nombre:"El depósito de aceite",tipo:"jarras",monta:montaDeposito,sig:"aceite_listo",objetos:{},
-    intro:"La lámpara necesita exactamente 4 litros, en la jarra grande. Sólo hay una jarra de 5 y otra de 3: podés llenarlas, vaciarlas o pasar de una a otra.",
+    intro:"Dejá 4 litros justos en la jarra grande. Arrastrá una jarra al barril para llenarla, a la otra jarra para pasar aceite o al otro barril para vaciarla.",
     victoria:"¡Cuatro litros justos! El aceite queda listo para la lámpara.",
     ayudas:[
       "Si pasás de la jarra grande a la chica, en la grande queda la diferencia. Probá empezar llenando la de 5.",
       "Llená la de 5 y pasá a la de 3: quedan 2. Vaciá la chica y guardá esos 2 en ella.",
       "Con 2 litros en la chica, llená otra vez la grande y pasá de 5 a 3. Sólo entra 1: quedan 4."
     ],
-    svg:fondoSala("#2b2118","#1c120b",`<g fill="url(#g-madera)" stroke="#2a190e" stroke-width="3"><ellipse cx="80" cy="250" rx="46" ry="50"/><ellipse cx="560" cy="250" rx="46" ry="50"/></g><path d="M36 232h88M36 270h88M516 232h88M516 270h88" stroke="#3a2a14" stroke-width="7"/>`)
+    svg:fondoSala("#2b2118","#1c120b")
   },
   maquinas:{
     meta:"Conectá la manivela con la lámpara",
