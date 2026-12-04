@@ -45,9 +45,8 @@ const historia={
     ]
   },
   cap3:{
-    arte:"mirador",cap:"Capítulo 3 · La lámpara",
-    nota:"Anselmo dejó un papel junto a la lente: «No me busques todavía. Primero la luz.»",
-    txt:"La lente brilla en tus manos. Debajo había un papel con la letra de Anselmo: «No me busques todavía. Primero la luz.» Por la ventana ves barcos moviéndose despacio en la oscuridad. Queda poco tiempo. ¿Cómo subís?",
+    arte:"mirador",cap:"Capítulo 4 · La lámpara",
+    txt:"Por fin llegás con la lente al pie de la torre. Los barcos se mueven despacio en la oscuridad y el viento empieza a cambiar. Queda poco tiempo. ¿Cómo subís?",
     ops:[
       {t:"Subir por la escalera interior",ir:"sala:lampara"},
       {t:"Mandar a {al} a explorar la sala primero",ir:"explora"},
@@ -62,13 +61,13 @@ const historia={
   },
   cuerda_cap3:{habla:"aliado",animo:"feliz",
     arte:"trepada",cap:"Por fuera de la torre",
-    nota:"Visto desde la torre: un bote con las luces apagadas rodea la isla.",
-    txt:"Atás la cuerda a la baranda y trepás por fuera. Desde arriba ves, rodeando la isla con las luces apagadas, un bote desconocido. «Ése no es un pescador», susurra {al}. Seguís subiendo hasta la ventana de la sala de la lámpara.",
+    nota:"Visto desde la torre: se acercan nubes de tormenta.",
+    txt:"Atás la cuerda a la baranda y trepás por fuera. Desde arriba ves nubes negras que avanzan hacia la isla y los pesqueros todavía mar adentro. «Se viene tormenta», susurra {al}. Seguís subiendo hasta la ventana de la sala de la lámpara.",
     ops:[{t:"Entrar por la ventana",ir:"sala:lampara"}]
   },
   luz:{habla:"anselmo",animo:"feliz",
     arte:"carta",cap:"La carta de Anselmo",
-    txt:"La lámpara sigue girando y, uno por uno, los barcos llegan a salvo. Sobre la mesa de la torre encontrás una carta de Anselmo: «El faro ya tiene quien lo cuide. Decidí qué hacer con la luz y vas a saber dónde estuve.»",
+    txt:"La lámpara sigue girando y, uno por uno, los barcos llegan a salvo. Abrís la carta que Anselmo dejó en la torre: «El faro ya tiene quien lo cuide. Decidí qué hacer con la luz y vas a saber dónde estuve.»",
     ops:[
       {t:"Cuidar el faro",ir:"luz_quedar"},
       {t:"Salir al mar",ir:"luz_mar"},
@@ -103,7 +102,7 @@ const historia={
   f_secreto:{arte:"escondite",cap:"Final 4 · El secreto de Anselmo",fin:4,
     txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió para proteger la lente del Capitán Bruma. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche suben los tres a la torre y miran juntos cómo la luz barre el mar."},
   f_captura:{arte:"canal",cap:"Final 5 · La cuerda justa",fin:5,
-    txt:"Por el diario sabés que el bote del Capitán Bruma sólo puede salir por el canal de las rocas. Esperás ahí y lo enganchás de la proa con la cuerda. Anselmo sale de su escondite en la cueva: «Bien hecho. Ahora que no puede escaparse, vamos a escuchar qué quería.»"}
+    txt:"Por el diario sabés que el bote del Capitán Bruma sólo puede salir por el canal de las rocas. Esperás ahí y lo enganchás de la proa con la cuerda. Anselmo sale de su escondite en la cueva: «Bien hecho. Ahora vamos a escuchar qué quería.» Después suben los tres a la torre, colocás la lente y el faro vuelve a brillar."}
 };
 
 /* Materiales compartidos por las salas: bronce, madera, vidrio, luz cálida, viñeta y sombra */
@@ -270,7 +269,7 @@ ${FRASCO}
 
   biblioteca:{
     meta:"Descifrá el mensaje de la pizarra",
-    nombre:"La biblioteca del faro",tipo:"palabra",clave:"LAMPARA",sig:"cap3",premio:["lente"],
+    nombre:"La biblioteca del faro",tipo:"palabra",clave:"LAMPARA",sig:"bruma",premio:["lente"],
     victoria:"¡Eso es! Un panel del estante se abre y aparece una lente de cristal: la que le falta al faro.",
     ayudas:[
       "Mirá el disco, la foto y la pizarra: cada uno aporta una parte del código.",

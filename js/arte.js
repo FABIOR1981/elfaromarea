@@ -285,7 +285,7 @@ const escenas={
   escuela:()=>cuadro("amanecer",{e3:["chicos"],alt:"Chicos aprendiendo a navegar frente al faro encendido, con botes de práctica en el mar",sol:[200,170,36],faro:{x:660,y:212,s:1.2,lit:true},barcos:[[150,190,.7],[290,200,.85],[372,192,.6]],extra:escuelaExtra,sem:8}),
   cuevaMar:cuevaMarSVG,
   camarote:camaroteSVG,
-  brumaLlega:()=>cuadro("noche",{e3:["bruma"],alt:"Un bote oscuro llega a las rocas del faro",luna:[150,70,22],faro:{x:690,y:212,s:1.1,lit:true},barcos:[],extra:botaBruma(320,214,1.5)+figuraBruma,niebla:true,sem:41}),
+  brumaLlega:()=>cuadro("noche",{e3:["bruma"],alt:"Un bote oscuro llega a las rocas del faro",luna:[150,70,22],faro:{x:690,y:212,s:1.1,lit:false},barcos:[],extra:botaBruma(320,214,1.5)+figuraBruma,niebla:true,sem:41}),
   alianza:()=>cuadro("amanecer",{e3:["fantasma"],alt:"Dos botes al amanecer sobre un barco que vuelve a flotar",sol:[200,170,34],faro:{x:690,y:212,s:1.1,lit:true},barcos:[[330,198,1.2],[500,200,.9]],extra:barcoFantasma,sem:44}),
   tesoro:()=>cuadro("mar",{e3:["isla"],alt:"Una isla con un cofre iluminado por una perla",luna:[160,60,24],barcos:[[360,204,1.3]],extra:isla,sem:47}),
   otroFaro:()=>cuadro("mar",{e3:["faro2"],alt:"Dos faros iguales se saludan entre la niebla",luna:[420,60,20],faro:{x:690,y:212,s:1,lit:true},extra:faroSVG(210,206,.55,{lit:true}),barcos:[[450,200,.9]],niebla:true,sem:50}),

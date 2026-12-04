@@ -1,15 +1,15 @@
 /* Tercera parte: alerta de tormenta con minijuego del haz, y secretos de "nueva partida+" */
 Object.assign(historia,{
   alerta:{habla:"aliado",animo:"miedo",
-    arte:"tormenta",cap:"Tormenta sobre el mar",clima:"tormenta",
+    arte:"tormenta",cap:"Capítulo 5 · Tormenta sobre el mar",clima:"tormenta",
     txt:"La lámpara gira, pero el viento trae una tormenta. Un barco pesquero se acerca a las rocas sin ver el peligro. «¡Hay que guiarlo con el haz!», grita {al}. «¡Movelo vos, rápido!»",
     ops:[{t:"Tomar el mando de la lámpara",ir:"sala:haz"},{t:"Pedirle a {al} que te ayude a apuntar (más fácil)",pon:"facil",ir:"sala:haz"}]
   },
   salvado:{habla:"aliado",animo:"feliz",
     arte:"faroBote",cap:"El barco está a salvo",
     nota:"Dos destellos desde las rocas: es el saludo de Anselmo.",
-    txt:"El barco esquiva las rocas y entra al puerto entre aplausos. Abajo, junto al agua, un farol parpadea dos veces: es el saludo de Anselmo. Antes de que puedas contestar, un bote sin luces atraca en la isla y alguien alto sube la escalera.",
-    ops:[{t:"Ir a ver quién es",ir:"bruma"},{t:"Saludar a los pescadores antes de ir",pon:"pescadores",ir:"bruma"}]
+    txt:"El barco esquiva las rocas y entra al puerto entre aplausos. Abajo, junto al agua, un farol parpadea dos veces: es el saludo de Anselmo. Cuando te das vuelta, sobre la mesa de la torre hay un sobre con tu nombre.",
+    ops:[{t:"Abrir el sobre",ir:"luz"},{t:"Saludar a los pescadores antes de abrirlo",pon:"pescadores",ir:"luz"}]
   },
   recuerdos:{habla:"anselmo",animo:"feliz",
     arte:"faroEncendido",cap:"Los recuerdos del faro",
