@@ -155,6 +155,34 @@ function vistaTitulo(){
   if(hay)$("#seguir").onclick=()=>{sonido.iniciar();sonido.clic();E=previo;E.finales=[...new Set([...(E.finales||[]),...meta.finales])];E.flags.plus=E.flags.plus||meta.finales.length>=4;pinta()};
 }
 
+/* Parte un texto largo en tandas, sin cortar dentro de una cita */
+function partes(t,max=190){
+  const frases=t.split(/(?<=[.!?]»?)\s+(?=[A-ZÁÉÍÓÚ¿¡«])/).reduce((a,f)=>{
+    const p=a.at(-1);
+    if(p&&p.split("«").length>p.split("»").length)a[a.length-1]=`${p} ${f}`;else a.push(f);
+    return a;
+  },[]);
+  const r=frases.reduce((a,f)=>{
+    if(a.length&&a.at(-1).length+f.length<max)a[a.length-1]+=` ${f}`;else a.push(f);
+    return a;
+  },[]);
+  if(r.length>1&&r.at(-1).length<60)r.splice(-2,2,r.slice(-2).join(" "));
+  return r;
+}
+
+function narra(tandas){
+  const relato=$("#relato"),tarjeta=relato.closest(".tarjeta"),opciones=$(".opciones"),resumen=$(".resumen"),seguir=$("#btnSeguir");
+  let i=0;
+  const muestraTanda=()=>{
+    const ultima=i===tandas.length-1;
+    relato.textContent=tandas[i];
+    seguir.hidden=ultima;opciones.hidden=!ultima;if(resumen)resumen.hidden=!ultima;
+    if(sinMovimiento())opciones.classList.remove("espera");else maquina(relato);
+  };
+  seguir.onclick=ev=>{ev.stopPropagation();sonido.clic();i++;muestraTanda();tarjeta.scrollTop=0};
+  muestraTanda();
+}
+
 function vistaHistoria(id){
   const n=historia[id];
   const ops=(n.fin?[{t:"Jugar de nuevo",reinicio:true}]:n.ops).filter(o=>cumple(o));
@@ -173,8 +201,9 @@ function vistaHistoria(id){
     <div class="arte">${escenas[n.arte]()}${climaHTML(n.clima)}</div>
     <div class="tarjeta">
       <p class="cap">${n.fin?"Fin de la historia":"Historia"}</p>
-      <div class="dialogo">${n.habla==="aliado"?retrato(E.aliado,n.animo):n.habla?retrato(n.habla,n.animo):""}<p class="relato" id="relato">${texto(n.txt)}</p></div>
-      ${n.fin?`<div class="estrellas" aria-label="${estrellas} estrellas">${"★".repeat(estrellas)}<span>${"★".repeat(3-estrellas)}</span></div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p>`:""}
+      <div class="dialogo">${n.habla==="aliado"?retrato(E.aliado,n.animo):n.habla?retrato(n.habla,n.animo):""}<p class="relato" id="relato"></p></div>
+      <button class="boton seguir" id="btnSeguir">Seguir ▸</button>
+      ${n.fin?`<div class="resumen"><div class="estrellas" aria-label="${estrellas} estrellas">${"★".repeat(estrellas)}<span>${"★".repeat(3-estrellas)}</span></div><p class="relato">${rango}. Usaste ${E.penal} pistas extra.</p></div>`:""}
       <div class="opciones espera">${ops.map((o,i)=>`<button data-i="${i}">${o.ret?retrato(o.ret):""}<span>${texto(o.t)}</span></button>`).join("")}</div>
       ${n.fin?`<div class="pie"><span>Finales descubiertos: <b>${meta.finales.length}/${TOTAL_FINALES}</b></span><span class="hud-der"><button class="chip" id="btnLogros">🏅 Logros</button><button class="chip" id="btnCompartir">📸 Compartir</button></span></div>`:""}
     </div>`;
@@ -184,7 +213,7 @@ function vistaHistoria(id){
   }
   chequeaLogros(!!n.fin);
   faro3D($(".arte"));
-  if(sinMovimiento())$(".opciones").classList.remove("espera");else maquina($("#relato"));
+  narra(partes(texto(n.txt)));
   $$(".opciones button").forEach(b=>b.onclick=()=>{
     const o=ops[b.dataset.i];
     sonido.clic();
@@ -201,12 +230,12 @@ function vistaSala(id){
   app.innerHTML=`
     ${hud(S.nombre)}
     <div class="escena">${climaHTML(S.clima)}<svg viewBox="0 0 640 360" role="img" aria-label="${S.nombre}"><defs>${DEFS}<filter id="g-grano" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><radialGradient id="g-luzsala"><stop offset="0" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity=".34"/><stop offset="1" stop-color="${S.luzColor||"#ffd68a"}" stop-opacity="0"/></radialGradient><linearGradient id="g-rayo-sala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></linearGradient></defs>${S.svg}<g class="rayosSala" aria-hidden="true"><polygon points="430,0 520,0 300,360 170,360" fill="url(#g-rayo-sala)"/><polygon points="540,0 600,0 460,360 380,360" fill="url(#g-rayo-sala)"/></g><rect width="640" height="360" filter="url(#g-grano)" opacity=".13" style="mix-blend-mode:multiply" aria-hidden="true"/><circle class="luzSala" cx="${(S.luz||[320,80])[0]}" cy="${(S.luz||[320,80])[1]}" r="260" fill="url(#g-luzsala)" style="mix-blend-mode:screen" aria-hidden="true"/>${polvoSVG()}<rect width="640" height="360" fill="url(#g-vineta)"/><g id="fx"></g></svg></div>
-    <div class="lado"><p class="msg" id="msg">${S.intro?S.intro:S.faroAyuda&&E.flags.farol?"Tu farol alumbra los rincones oscuros: tenés una pista extra gratis en esta sala.":"Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario."}</p>
+    <div class="lado"><h2 class="objetivo">${S.meta}</h2><p class="msg" id="msg">${S.intro?S.intro:S.faroAyuda&&E.flags.farol?"Tu farol alumbra los rincones oscuros: tenés una pista extra gratis en esta sala.":"Tocá los objetos para investigar. Lo que encuentres queda anotado en el diario."}</p>
     <div class="mochila" id="mochila"></div>
     <div class="accion" id="accion"></div>
     <div class="barra">
       <button class="boton" id="btnPista">💡 Pedir pista</button>
-      <details class="diario"><summary>Diario (<span id="nDiario">${E.diario.length}</span>)</summary><ul id="diario"></ul></details>
+      <details class="diario"${matchMedia("(min-width:820px) and (min-aspect-ratio:17/10)").matches?" open":""}><summary>Diario (<span id="nDiario">${E.diario.length}</span>)</summary><ul id="diario"></ul></details>
     </div></div>`;
   pintaDiario();pintaMochila();pintaAccion();restauraSala(id);
   $$(".obj").forEach(o=>{

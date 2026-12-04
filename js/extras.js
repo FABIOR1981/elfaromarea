@@ -23,6 +23,7 @@ historia.luz_quedar.ops.push({t:"✨ Pedirle al faro que te muestre sus recuerdo
 salas.lampara.sig="alerta";
 Object.assign(salas,{
   haz:{
+    meta:"Guiá el barco hasta el puerto",
     nombre:"La lámpara en la tormenta",tipo:"haz",intro:"Apuntá el haz hacia el barco y mantenelo encima hasta que la barra se llene.",sig:"salvado",musica:"tension",
     victoria:"¡El barco pasó entre las rocas y llegó al puerto! Tu pulso fue firme.",
     pon:"salvado",clima:"tormenta",ayudas:[

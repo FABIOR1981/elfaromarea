@@ -168,8 +168,8 @@ function pasadizoSVG(){
     <radialGradient id="p-vineta" cx="50%" cy="50%" r="75%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
   </defs>
   <rect width="880" height="260" fill="#0a0e1a"/>
-  <rect x="330" y="70" width="220" height="120" fill="url(#p-fondo)"/>
-  <path d="M345 190V110Q345 82 440 82Q535 82 535 110V190Z" fill="#fff4cc" opacity=".55"/>
+  <rect x="330" y="70" width="220" height="120" fill="#232a40"/>
+  <path d="M385 190V128Q385 90 440 90Q495 90 495 128V190Z" fill="url(#p-fondo)"/><path d="M385 190V128Q385 90 440 90Q495 90 495 128V190" fill="none" stroke="#0a0e1a" stroke-width="9"/><path d="M400 190L418 168H462L480 190M410 178H470" fill="none" stroke="#3a2410" stroke-width="3"/>
   <polygon points="0,0 330,70 330,190 0,260" fill="url(#p-muro)" filter="url(#rugoso)"/><polygon points="880,0 550,70 550,190 880,260" fill="url(#p-muro2)" filter="url(#rugoso)"/>
   <polygon points="0,0 880,0 550,70 330,70" fill="#0f1522" filter="url(#rugoso)"/><polygon points="0,260 330,190 550,190 880,260" fill="url(#p-suelo)" filter="url(#rugoso)"/>
   <g stroke="#05080f" stroke-width="2.4" opacity=".7" fill="none">${juntas}${bloques}</g>

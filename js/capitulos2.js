@@ -75,6 +75,7 @@ function morseSVG(codigo,x,y,paso=22,fill="#3a2410"){
 
 Object.assign(salas,{
   cueva:{
+    meta:"Encendé las piedras en orden",
     nombre:"La cueva del mar",luz:[322,296],luzColor:"#bfefff",tipo:"orden",faroAyuda:true,sig:"cueva_sal",pon:"perla",premio:["perla"],
     secuencia:["sol","luna","estrella","concha","ola"],unidad:"Piedra",estado:"activada",
     errorSec:"Las piedras se apagaron: ése no es el orden. Volvé a empezar.",
@@ -172,6 +173,7 @@ Object.assign(salas,{
   },
 
   camarote:{
+    meta:"Abrí el baúl de Bruma",
     nombre:"El camarote de Bruma",luz:[540,254],luzColor:"#ffcf7a",tipo:"orden",sig:"camarote_fin",pon:"bitacora",premio:["bitacora"],
     intro:"El baúl no tiene números: tiene un timón que gira hacia N, S, E u O. Investigá el camarote y marcá la travesía.",
     secuencia:["este","norte","este","sur"],unidad:"Tramo",estado:"marcado",
@@ -241,6 +243,7 @@ Object.assign(salas,{
   },
 
   senales:{
+    meta:"Descifrá la señal del faro vecino",
     nombre:"La sala de señales",luz:[519,265],luzColor:"#ffe27a",tipo:"palabra",clave:"MAREA",sig:"senales_fin",pon:"rumbo",
     victoria:"Las luces de la ventana se detienen. La palabra era MAREA, y debajo el faro vecino marca un rumbo en el mapa.",
     ayudas:[

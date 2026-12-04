@@ -19,7 +19,7 @@ const historia={
     ops:[{ret:"pepa",t:"Ir con la gaviota Pepa",aliado:"pepa",ir:"taller_intro"},{ret:"brujula",t:"Ir con el gato Brújula",aliado:"brujula",ir:"taller_intro"}]
   },
   taller_intro:{habla:"aliado",animo:"feliz",
-    arte:"puertaFaro",cap:"En la puerta del taller",
+    arte:"puertaTaller",cap:"En la puerta del taller",
     txt:"{al} te guía hasta el taller. Todo está cerrado con un candado de tres números. «El farero siempre dejaba las pistas a la vista», dice {al}. En la puerta cuelgan dos cosas de Anselmo, pero sólo podés llevarte una. ¿Cuál elegís?",
     ops:[
       {t:"Llevar el farol: alumbra los rincones oscuros",lleva:"farol",pon:"farol",ir:"sala:taller"},
@@ -45,7 +45,7 @@ const historia={
     ]
   },
   cap3:{
-    arte:"torre",cap:"Capítulo 3 · La lámpara",
+    arte:"mirador",cap:"Capítulo 3 · La lámpara",
     nota:"Anselmo dejó un papel junto a la lente: «No me busques todavía. Primero la luz.»",
     txt:"La lente brilla en tus manos. Debajo había un papel con la letra de Anselmo: «No me busques todavía. Primero la luz.» Por la ventana ves barcos moviéndose despacio en la oscuridad. Queda poco tiempo. ¿Cómo subís?",
     ops:[
@@ -55,19 +55,19 @@ const historia={
     ]
   },
   explora:{habla:"aliado",animo:"feliz",
-    arte:"torre",cap:"{al} se adelanta",
+    arte:"mirador",cap:"{al} se adelanta",
     nota:"{al} exploró: hay un cofre con candado, un vitral de colores y la lámpara sin lente.",
     txt:"{al} sube primero y vuelve enseguida: «Arriba hay un cofre con candado y un vitral de cuatro colores. Y el centro de la lámpara está vacío, esperando la lente.» Tomás nota y subís con esa ventaja.",
     ops:[{t:"Subir a la sala de la lámpara",ir:"sala:lampara"}]
   },
   cuerda_cap3:{habla:"aliado",animo:"feliz",
-    arte:"torreBote",cap:"Por fuera de la torre",
+    arte:"trepada",cap:"Por fuera de la torre",
     nota:"Visto desde la torre: un bote con las luces apagadas rodea la isla.",
     txt:"Atás la cuerda a la baranda y trepás por fuera. Desde arriba ves, rodeando la isla con las luces apagadas, un bote desconocido. «Ése no es un pescador», susurra {al}. Seguís subiendo hasta la ventana de la sala de la lámpara.",
     ops:[{t:"Entrar por la ventana",ir:"sala:lampara"}]
   },
   luz:{habla:"anselmo",animo:"feliz",
-    arte:"faroEncendido",cap:"La carta de Anselmo",
+    arte:"carta",cap:"La carta de Anselmo",
     txt:"La lámpara sigue girando y, uno por uno, los barcos llegan a salvo. Sobre la mesa de la torre encontrás una carta de Anselmo: «El faro ya tiene quien lo cuide. Decidí qué hacer con la luz y vas a saber dónde estuve.»",
     ops:[
       {t:"Cuidar el faro",ir:"luz_quedar"},
@@ -98,11 +98,11 @@ const historia={
     txt:"A la mañana siguiente Anselmo sube la escalera: estuvo escondido en la cueva bajo el faro, esperando ver la luz. Te entrega su manojo de llaves y se jubila feliz. Cada noche encendés la lámpara, y con los años el puerto te llama «{elque} nunca falla»."},
   f_escuela:{arte:"escuela",cap:"Final 2 · La escuela del faro",fin:2,
     txt:"Convertís la biblioteca en un aula. El primer día golpea la puerta Anselmo, que había estado escondido en la cueva bajo el faro, y pide ser el primer maestro. Chicos de toda la costa vienen a aprender, bajo un cartel: «Aquí se aprende mirando con cuidado»."},
-  f_viaje:{arte:"viaje",cap:"Final 3 · Rumbo a lo desconocido",fin:3,
+  f_viaje:{arte:"bocaCueva",cap:"Final 3 · Rumbo a lo desconocido",fin:3,
     txt:"Subís al bote con {al}. Entre la niebla, a la entrada de una cueva bajo el faro, titila un farol dos veces. Es Anselmo, sano y salvo: «Me escondí para cuidar la lente. Ahora sé que está en buenas manos.» Vuelven remando juntos."},
-  f_secreto:{arte:"secreto",cap:"Final 4 · El secreto de Anselmo",fin:4,
+  f_secreto:{arte:"escondite",cap:"Final 4 · El secreto de Anselmo",fin:4,
     txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió para proteger la lente del Capitán Bruma. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche suben los tres a la torre y miran juntos cómo la luz barre el mar."},
-  f_captura:{arte:"captura",cap:"Final 5 · La cuerda justa",fin:5,
+  f_captura:{arte:"canal",cap:"Final 5 · La cuerda justa",fin:5,
     txt:"Por el diario sabés que el bote del Capitán Bruma sólo puede salir por el canal de las rocas. Esperás ahí y lo enganchás de la proa con la cuerda. Anselmo sale de su escondite en la cueva: «Bien hecho. Ahora que no puede escaparse, vamos a escuchar qué quería.»"}
 };
 
@@ -187,6 +187,7 @@ const FRASCO=`<g class="obj" data-id="caracoles" tabindex="0" role="button" aria
 
 const salas={
   taller:{
+    meta:"Abrí el cajón del farero",
     nombre:"El taller del farero",tipo:"codigo",clave:"592",sig:"cap2",premio:["llave"],
     victoria:"¡Clic! El candado se abre y dentro del cajón aparece una llave de bronce.",
     ayudas:[
@@ -268,6 +269,7 @@ ${FRASCO}
   },
 
   biblioteca:{
+    meta:"Descifrá el mensaje de la pizarra",
     nombre:"La biblioteca del faro",tipo:"palabra",clave:"LAMPARA",sig:"cap3",premio:["lente"],
     victoria:"¡Eso es! Un panel del estante se abre y aparece una lente de cristal: la que le falta al faro.",
     ayudas:[
@@ -343,6 +345,7 @@ ${alfombra([176,304],[484,304],[548,356],[112,356],["#1f4a3a","#3a2a14","#2a6a52
   },
 
   lampara:{
+    meta:"Volvé a encender la lámpara",
     nombre:"La sala de la lámpara",tipo:"lampara",faroAyuda:true,sig:"bruma",secuencia:["azul","amarillo","rojo","verde"],
     victoria:"¡Los cuatro cristales se encienden uno tras otro y la lámpara estalla en luz!",
     ayudas:[

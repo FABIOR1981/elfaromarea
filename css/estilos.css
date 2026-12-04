@@ -340,3 +340,14 @@ dialog.camino[open]{display:flex;flex-direction:column}
 .aviso{pointer-events:none}
 @media (max-width:700px){.aviso{top:auto;bottom:18px;width:max-content;max-width:92vw;animation-name:aviso-abajo}}
 @keyframes aviso-abajo{0%{transform:translateY(90px);opacity:0}10%,85%{transform:none;opacity:1}100%{transform:translateY(90px);opacity:0}}
+.relampago.on{animation-name:rayo-suave}
+@keyframes rayo-suave{0%{opacity:0}6%{opacity:.45}12%{opacity:.05}20%{opacity:.3}100%{opacity:0}}
+.tarjeta [hidden]{display:none!important}
+.seguir{justify-self:start}
+.objetivo{display:none;margin:0 0 4px;font:700 20px var(--titulo);color:var(--oro);letter-spacing:.03em}
+@media (min-width:820px) and (min-aspect-ratio:17/10){
+  #app>.lado{justify-content:flex-start;padding-top:20px}
+  .objetivo{display:block}
+  #app>.lado .barra>.diario{flex-basis:100%}
+}
+.escena:has(#hazG) :is(.rayosSala,.luzSala){display:none}
