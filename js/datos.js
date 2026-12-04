@@ -45,8 +45,8 @@ const historia={
     ]
   },
   cap3:{
-    arte:"mirador",cap:"Capítulo 4 · La lámpara",
-    txt:"Por fin llegás con la lente al pie de la torre. Los barcos se mueven despacio en la oscuridad y el viento empieza a cambiar. Queda poco tiempo. ¿Cómo subís?",
+    arte:"mirador",cap:"Capítulo 5 · La lámpara",
+    txt:"La puerta de la torre quedó abierta y llevás la lente y el aceite. Los barcos se mueven despacio en la oscuridad y el viento empieza a cambiar. Queda poco tiempo. ¿Cómo subís?",
     ops:[
       {t:"Subir por la escalera interior",ir:"sala:lampara"},
       {t:"Mandar a {al} a explorar la sala primero",ir:"explora"},

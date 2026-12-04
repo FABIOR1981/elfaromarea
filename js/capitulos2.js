@@ -11,7 +11,7 @@ Object.assign(historia,{
     txt:"La perla late con una luz tibia en tu mano. {al} la mira sin pestañear: «Eso no es una piedra cualquiera. Apunta a algún lugar.» Volvés por el túnel.",
     ops:[
       {t:"Volver a la pizarra",si:"!escondida",ir:"sala:biblioteca"},
-      {t:"Volver al faro y subir con la lente",si:"escondida",ir:"cap3"}
+      {t:"Volver al faro y subir con la lente",si:"escondida",ir:"desarmado"}
     ]
   },
   bruma:{habla:"bruma",animo:"enojo",
@@ -29,7 +29,7 @@ Object.assign(historia,{
     txt:"Bruma se saca el sombrero. «Hace años mi barco, el Gaviota Gris, se hundió una noche en que este faro estaba apagado. La lente de Anselmo junta tanta luz que podría mostrarme dónde quedó. Hace tres noches vine a pedírsela, pero me vio llegar, creyó que venía a robarla y se escondió.» No parece un villano: parece alguien que perdió algo. Te invita a ver su camarote.",
     ops:[
       {t:"Subir a su bote a ver el camarote",ir:"sala:camarote"},
-      {t:"Decirle que primero vas a encender el faro",ir:"cap3"}
+      {t:"Decirle que primero vas a encender el faro",ir:"desarmado"}
     ]
   },
   bruma_puerta:{habla:"aliado",animo:"miedo",
@@ -39,14 +39,14 @@ Object.assign(historia,{
     ops:[
       {t:"Bajar a la cueva del mar a pensar",si:"!perla",ir:"cueva_ent"},
       {t:"Esperarlo en las rocas con la cuerda",si:"diario&cuerda",ir:"f_captura"},
-      {t:"Esperar a que se aleje y subir con la lente",ir:"cap3"}
+      {t:"Esperar a que se aleje y subir con la lente",ir:"desarmado"}
     ]
   },
   camarote_fin:{habla:"bruma",animo:"triste",
     arte:"camarote",cap:"La bitácora",
     nota:"Bitácora de Bruma: la última posición del Gaviota Gris está marcada con una cruz.",
     txt:"La bitácora cuenta todo: el temporal, la noche sin luz y una cruz dibujada en el mar. «Nunca quise robar la lente», dice Bruma. «Sólo quería volver a ver mi barco. ¿Me ayudás?» Volvés al faro con la bitácora bajo el brazo: antes que nada, hay que encender la luz.",
-    ops:[{t:"Volver al faro",ir:"cap3"}]
+    ops:[{t:"Volver al faro",ir:"desarmado"}]
   },
   senales_fin:{habla:"aliado",animo:"sorpresa",
     arte:"viaje",cap:"La señal tiene respuesta",

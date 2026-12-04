@@ -1,7 +1,7 @@
 /* Tercera parte: alerta de tormenta con minijuego del haz, y secretos de "nueva partida+" */
 Object.assign(historia,{
   alerta:{habla:"aliado",animo:"miedo",
-    arte:"tormenta",cap:"Capítulo 5 · Tormenta sobre el mar",clima:"tormenta",
+    arte:"tormenta",cap:"Capítulo 6 · Tormenta sobre el mar",clima:"tormenta",
     txt:"La lámpara gira, pero el viento trae una tormenta. Un barco pesquero se acerca a las rocas sin ver el peligro. «¡Hay que guiarlo con el haz!», grita {al}. «¡Movelo vos, rápido!»",
     ops:[{t:"Tomar el mando de la lámpara",ir:"sala:haz"},{t:"Pedirle a {al} que te ayude a apuntar (más fácil)",pon:"facil",ir:"sala:haz"}]
   },

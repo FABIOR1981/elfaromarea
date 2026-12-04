@@ -365,6 +365,7 @@ function pedirPista(){
 
 function pintaAccion(){
   const S=salas[E.sala],a=$("#accion");
+  if(S.monta)return S.monta(a);
   if(S.tipo==="codigo"){
     a.innerHTML=`${[...S.clave].map((_,i)=>`<button class="rueda" aria-label="Número ${i+1}">0</button>`).join("")}<button class="boton primario" id="probar">Abrir candado</button>`;
     $$(".rueda",a).forEach(r=>r.onclick=()=>{sonido.clic();r.textContent=(+r.textContent+1)%10});

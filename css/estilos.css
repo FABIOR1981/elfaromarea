@@ -353,3 +353,10 @@ dialog.camino[open]{display:flex;flex-direction:column}
 .escena:has(#hazG) :is(.rayosSala,.luzSala){display:none}
 .version{margin:0;text-align:right;font-size:12px;color:var(--suave)}
 #app>.tarjeta>.version{column-span:all;margin:0}
+
+/* Piezas que se tocan en los mecanismos */
+.escena svg .pieza,.escena svg .pieza *{pointer-events:auto}
+.pieza{cursor:pointer}
+.pieza:hover{filter:brightness(1.2)}
+.pieza:focus-visible{outline:3px solid #fff}
+.escena:has(#juego) :is(.rayosSala,.luzSala){display:none}
