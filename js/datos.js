@@ -100,9 +100,9 @@ const historia={
   f_viaje:{arte:"bocaCueva",cap:"Final 3 · Rumbo a lo desconocido",fin:3,
     txt:"Subís al bote con {al}. Entre la niebla, a la entrada de una cueva bajo el faro, titila un farol dos veces. Es Anselmo, sano y salvo: «Me escondí para cuidar la lente. Ahora sé que está en buenas manos.» Vuelven remando juntos."},
   f_secreto:{arte:"escondite",cap:"Final 4 · El secreto de Anselmo",fin:4,
-    txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió para proteger la lente del Capitán Bruma. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche suben los tres a la torre y miran juntos cómo la luz barre el mar."},
+    txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió porque creyó que el Capitán Bruma quería robar la lente. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche suben los tres a la torre y miran juntos cómo la luz barre el mar."},
   f_captura:{arte:"canal",cap:"Final 5 · La cuerda justa",fin:5,
-    txt:"Por el diario sabés que el bote del Capitán Bruma sólo puede salir por el canal de las rocas. Esperás ahí y lo enganchás de la proa con la cuerda. Anselmo sale de su escondite en la cueva: «Bien hecho. Ahora vamos a escuchar qué quería.» Después suben los tres a la torre, colocás la lente y el faro vuelve a brillar."}
+    txt:"Por el diario sabés que el bote del Capitán Bruma sólo puede salir por el canal de las rocas. Esperás ahí y lo enganchás de la proa con la cuerda. Anselmo sale de su escondite en la cueva: «Bien hecho. Ahora vamos a escuchar qué quería.» Bruma cuenta que sólo busca su barco hundido, y Anselmo le pide perdón. Después suben los tres a la torre, colocás la lente y el faro vuelve a brillar."}
 };
 
 /* Materiales compartidos por las salas: bronce, madera, vidrio, luz cálida, viñeta y sombra */

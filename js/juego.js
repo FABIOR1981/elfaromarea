@@ -215,7 +215,7 @@ function vistaHistoria(id){
   }
   chequeaLogros(!!n.fin);
   faro3D($(".arte"));
-  narra(partes(texto(n.txt)));
+  narra(partes(texto(n.cierre?`${n.txt} ${n.cierre(E.flags)}`:n.txt)));
   $$(".opciones button").forEach(b=>b.onclick=()=>{
     const o=ops[b.dataset.i];
     sonido.clic();

@@ -1,4 +1,4 @@
-/* Juegos cortos entre diálogos: foto rota, memotest y carta mojada */
+/* Juegos cortos entre diálogos (foto rota y carta mojada), textos y cierre de la historia */
 
 /* Piezas que se cambian de lugar arrastrando una sobre otra, o tocando las dos */
 function intercambio(dibujos,casillas,inicio,nombre){
@@ -69,53 +69,21 @@ const FOTO=`<rect width="360" height="240" fill="#e8c98f"/><rect y="150" width="
 <g transform="translate(318 206)"><circle r="16" fill="none" stroke="#e0483c" stroke-width="7"/></g>`;
 
 function montaFoto(){
-  const LADO=112,X0=152,Y0=62;
-  const casillas=Array.from({length:6},(_,i)=>({x:X0+(i%3)*LADO,y:Y0+Math.floor(i/3)*LADO,w:LADO,h:LADO}));
+  const COLS=4,FILAS=3,ANCHO=101,ALTO=90,X0=118,Y0=44;
+  const casillas=Array.from({length:COLS*FILAS},(_,i)=>({x:X0+(i%COLS)*ANCHO,y:Y0+Math.floor(i/COLS)*ALTO,w:ANCHO,h:ALTO}));
   // Sin <svg> anidados: los estilos de la escena los estirarían
-  const trozos=casillas.map((_,i)=>`<clipPath id="foto-${i}"><rect width="${LADO}" height="${LADO}"/></clipPath>
-    <g clip-path="url(#foto-${i})"><g transform="scale(${LADO/120}) translate(${-(i%3)*120} ${-Math.floor(i/3)*120})">${FOTO}</g></g>`);
-  intercambio(trozos,casillas,[4,2,5,0,3,1],"Pedazo de foto");
+  const trozos=casillas.map((_,i)=>`<clipPath id="foto-${i}"><rect width="${ANCHO}" height="${ALTO}"/></clipPath>
+    <g clip-path="url(#foto-${i})"><g transform="translate(${-(i%COLS)*ANCHO} ${-Math.floor(i/COLS)*ALTO}) scale(${COLS*ANCHO/360} ${FILAS*ALTO/240})">${FOTO}</g></g>`);
+  intercambio(trozos,casillas,[7,2,11,4,0,9,5,10,1,3,8,6],"Pedazo de foto");
 }
 
-const RENGLONES=["Querido aprendiz: esta noche","el faro volvió a brillar, y yo","lo vi todo desde mi escondite.","Ya tiene quien lo cuide. Ahora","te toca decidir.  — Anselmo"];
+const RENGLONES=["{Querido} aprendiz: esta noche","el faro volvió a brillar, y yo","lo vi todo desde mi escondite.","Ya tiene quien lo cuide. Ahora","te toca decidir.  — Anselmo"];
 function montaCarta(){
   const casillas=RENGLONES.map((_,i)=>({x:130,y:48+i*54,w:380,h:50}));
-  const tiras=RENGLONES.map(t=>`<rect width="380" height="50" rx="4" fill="#efe0b0"/><circle cx="342" cy="14" r="9" fill="#8fb8d0" opacity=".35"/>
+  const querido=E.genero==="o"?"Querido":"Querida";
+  const tiras=RENGLONES.map(t=>t.replace("{Querido}",querido)).map(t=>`<rect width="380" height="50" rx="4" fill="#efe0b0"/><circle cx="342" cy="14" r="9" fill="#8fb8d0" opacity=".35"/>
     <text x="190" y="32" text-anchor="middle" font-family="Special Elite,monospace" font-size="20" fill="#3a2410">${t}</text>`);
   intercambio(tiras,casillas,[3,0,4,2,1],"Tira de la carta");
-}
-
-function montaMemotest(){
-  const MAZO=["🏮","🔧","🪢","🔨","⚙️","🧭","🔧","🧭","🏮","⚙️","🔨","🪢"];
-  const zona=$("#juego");
-  let vistas=new Set(),abiertas=[],espera=0,hecho=false;
-  const cartas=MAZO.map((_,i)=>{
-    const g=grupo(zona,"");
-    tocable(g,`Carta ${i+1}`,()=>destapa(i));
-    return g;
-  });
-  function pinta(){
-    cartas.forEach((g,i)=>{
-      const arriba=vistas.has(i)||abiertas.includes(i),x=148+(i%4)*88,y=44+Math.floor(i/4)*92;
-      g.innerHTML=`<g transform="translate(${x} ${y})"><rect width="80" height="84" rx="10" fill="${arriba?"#f3e5b6":"#2c4a6e"}" stroke="${vistas.has(i)?"#6fe0b5":"#c8913a"}" stroke-width="3"/>
-        <text x="40" y="${arriba?56:55}" text-anchor="middle" font-size="${arriba?38:34}" fill="#ffd25e">${arriba?MAZO[i]:"?"}</text></g>`;
-    });
-  }
-  function destapa(i){
-    if(hecho||vistas.has(i)||abiertas.includes(i))return;
-    if(abiertas.length===2){clearTimeout(espera);abiertas=[]}
-    sonido.clic();abiertas.push(i);
-    if(abiertas.length===2){
-      if(MAZO[abiertas[0]]===MAZO[abiertas[1]]){
-        abiertas.forEach(k=>vistas.add(k));abiertas=[];sonido.pista();
-      }else espera=setTimeout(()=>{abiertas=[];if(zona.isConnected)pinta()},1100);
-    }
-    pinta();
-    if(vistas.size===MAZO.length){hecho=true;gana()}
-  }
-  botonera($("#accion"),[["reset","Reiniciar"]]);
-  $("#accion [data-j]").onclick=()=>{if(hecho)return;sonido.clic();clearTimeout(espera);vistas=new Set();abiertas=[];pinta()};
-  pinta();
 }
 
 const salaFoto=(sig,intro)=>({
@@ -123,8 +91,8 @@ const salaFoto=(sig,intro)=>({
   victoria:"Es un barco gris con velas claras. Debajo se lee: «Gaviota Gris».",
   ayudas:[
     "Arrastrá un pedazo sobre otro para cambiarlos de lugar.",
-    "El nombre del barco va en la fila de abajo, y la luna arriba a la izquierda.",
-    "Arriba: la luna, el mástil con la bandera roja y los pájaros. El salvavidas va abajo a la derecha."
+    "Empezá por las esquinas: la luna va arriba a la izquierda y el salvavidas abajo a la derecha.",
+    "Los pájaros van arriba, a la derecha. El nombre del barco, en la fila de abajo."
   ],
   svg:fondoSala("#2c2038","#1a100b")
 });
@@ -132,17 +100,6 @@ const salaFoto=(sig,intro)=>({
 Object.assign(salas,{
   foto:salaFoto("bruma_habla","Al sacarse el sombrero, a Bruma se le cae una foto en pedazos. Armala para entender qué busca."),
   foto_puerta:salaFoto("bruma_puerta","Cerrás la puerta, pero por debajo se desliza una foto en pedazos. Armala."),
-  memotest:{
-    meta:"Encontrá los pares",nombre:"El taller revuelto",tipo:"memotest",monta:montaMemotest,sig:"sala:deposito",objetos:{},pausa:3000,
-    intro:"Para armar el faro hacen falta las herramientas. Destapá de a dos hasta encontrar todos los pares.",
-    victoria:"¡Todo ordenado! Con las herramientas listas, bajás al depósito a buscar el aceite.",
-    ayudas:[
-      "Destapá una carta nueva primero: así sabés qué pareja buscar.",
-      "Los dos faroles están en la primera carta de arriba y la primera de abajo.",
-      "Las llaves son la segunda de arriba y la tercera de la fila del medio."
-    ],
-    svg:fondoSala("#2b2418","#1a1209")
-  },
   carta:{
     meta:"Ordená la carta mojada",nombre:"La carta mojada",tipo:"carta",monta:montaCarta,sig:"luz",objetos:{},pausa:4000,
     intro:"El sobre se mojó y la carta se deshizo en tiras. Ordenalas de arriba abajo.",
@@ -150,16 +107,16 @@ Object.assign(salas,{
     ayudas:[
       "Las cartas empiezan saludando y terminan con la firma.",
       "Después del saludo viene la tira que habla del faro brillando.",
-      "Orden: «Querido», «el faro», «lo vi», «Ya tiene», «te toca»."
+      "Orden: el saludo, «el faro», «lo vi», «Ya tiene», «te toca»."
     ],
     svg:fondoSala("#15233a","#191826")
   }
 });
 
-Object.entries({foto:["#2c2038","#1a100b"],foto_puerta:["#2c2038","#1a100b"],memotest:["#2b2418","#1a1209"],carta:["#15233a","#191826"]})
+Object.entries({foto:["#2c2038","#1a100b"],foto_puerta:["#2c2038","#1a100b"],carta:["#15233a","#191826"]})
   .forEach(([k,[t,b]])=>{salas[k].ext={t,b}});
 LUGARES.muelle.en.push("sala:foto","sala:foto_puerta");
-LUGARES.taller.en.push("sala:memotest");
+LUGARES.taller.en.push("nota_anselmo");
 LUGARES.lampara.en.push("sala:carta");
 
 /* Textos cortos: cada pantalla entra de una sola vez */
@@ -167,14 +124,14 @@ const BREVES={
   inicio:"{n}, hace tres noches que el faro no enciende y el farero Anselmo desapareció. En la puerta te esperan la gaviota Pepa y el gato Brújula. ¿Con quién vas?",
   taller_intro:"El taller tiene un candado de tres números. En la puerta cuelgan un farol y una cuerda, y sólo podés llevar una cosa. ¿Cuál elegís?",
   cap2:"La llave abre la biblioteca. Hay huellas mojadas de Anselmo, un mensaje en la pizarra y una rendija detrás del estante. ¿Qué hacés primero?",
-  pasadizo:"En una caja está el diario de Anselmo: «Bruma quiere la lente. Su bote sólo puede salir por el canal de las rocas.»",
+  pasadizo:"En una caja está el diario de Anselmo: «Bruma quiere la lente. Su bote sólo sale por el canal de las rocas.» El túnel sigue hacia el mar.",
   cueva_ent:"El túnel termina en una cueva con piedras talladas. Un cartel dice: «Lo que se enciende en orden, se abre.»",
   cueva_sal:"La perla late en tu mano. {al} susurra: «No es una piedra cualquiera. Apunta a algún lugar.»",
   bruma:"Bajo la lente hay un papel: «Primero la luz.» Un bote sin luces atraca. «Soy el Capitán Bruma. Vengo por la lente de Anselmo.»",
-  bruma_habla:"«Mi barco se hundió una noche sin faro. Con la lente podría encontrarlo. Anselmo creyó que venía a robarla y se escondió.»",
-  bruma_puerta:"Escondés la lente. Bruma vuelve a su bote y grita: «¡Anselmo! ¡Sé que me escuchás!» «Va a volver», susurra {al}.",
+  bruma_habla:"«Ése era mi barco. Se hundió una noche sin faro y con la lente podría hallarlo. Anselmo creyó que venía a robar. Subí a mi bote y te muestro.»",
+  bruma_puerta:"Al dorso de la foto dice: «Mi barco. Bruma.» Escondés la lente y él grita: «¡Anselmo! ¡Sólo quiero encontrarlo!» «Va a volver», susurra {al}.",
   camarote_fin:"En la bitácora hay una cruz en el mar. «Sólo quiero volver a ver mi barco», dice Bruma. Pero primero hay que encender la luz.",
-  desarmado:"La puerta de la torre no se mueve. Una nota dice: «Desarmé el faro: aceite, máquina y luz de luna.» El taller quedó revuelto.",
+  desarmado:"La puerta de la torre no se mueve y no queda aceite: alguien desarmó el faro. «Empecemos por el depósito», dice {al}.",
   cap3:"La torre está abierta y tenés la lente y el aceite. El viento empieza a cambiar. ¿Cómo subís?",
   explora:"{al} vuelve enseguida: «Arriba hay un cofre con candado, un vitral de colores y la lámpara sin lente.»",
   cuerda_cap3:"Trepás por fuera y ves nubes negras sobre los pesqueros. «Se viene tormenta», susurra {al}.",
@@ -185,6 +142,21 @@ const BREVES={
   luz:"Los barcos llegan a salvo, uno por uno. El faro ya tiene quien lo cuide: ¿qué vas a hacer con la luz?"
 };
 Object.entries(BREVES).forEach(([k,t])=>{historia[k].txt=t});
-historia.desarmado.ops=[{t:"Ordenar el taller",ir:"sala:memotest"}];
 historia.bruma.ops=[{t:"Escuchar lo que tiene para decir",ir:"sala:foto"},{t:"Cerrarle la puerta y esconder la lente",ir:"sala:foto_puerta"}];
 historia.salvado.ops=[{t:"Abrir el sobre",ir:"sala:carta"},{t:"Saludar a los pescadores antes de abrirlo",pon:"pescadores",ir:"sala:carta"}];
+
+historia.nota_anselmo={habla:"anselmo",
+  arte:"puertaFaro",cap:"La nota de la manivela",
+  nota:"Anselmo desarmó el faro para que nadie se llevara la luz, y avisó a los barcos que no salieran.",
+  txt:"«Tuve miedo de que se llevaran la luz y desarmé el faro. Avisé a los barcos que no salieran, pero se acerca una tormenta. Terminá vos.»",
+  ops:[{t:"Ir a la puerta de la torre",ir:"sala:espejos"}]
+};
+salas.maquinas.sig="nota_anselmo";
+salas.maquinas.victoria="¡La máquina anda! Al lado de la manivela aparece una nota.";
+salas.maquinas.intro="Bajo una trampilla está la máquina de la lámpara. Tocá las piezas para girarlas: las que reciben movimiento se ven doradas.";
+
+/* Cada final cuenta qué pasó con Bruma, según si la jugadora lo escuchó */
+const CIERRE_AMIGO="Esa semana Anselmo le pide perdón a Bruma, y salen juntos a buscar el Gaviota Gris.";
+const CIERRE_PUERTA="Esa semana Anselmo escucha a Bruma y entiende que nunca quiso robar: sólo buscaba su barco.";
+["f_farera","f_escuela","f_viaje","f_secreto","f_tesoro","f_otrofaro","f_recuerdos"]
+  .forEach(k=>{historia[k].cierre=flags=>flags.bruma_amigo?CIERRE_AMIGO:CIERRE_PUERTA});

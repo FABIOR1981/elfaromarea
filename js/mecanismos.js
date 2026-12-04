@@ -2,7 +2,7 @@
 Object.assign(historia,{
   desarmado:{habla:"aliado",animo:"sorpresa",
     arte:"faroApagado",cap:"Capítulo 4 · El faro desarmado",
-    nota:"Anselmo desarmó el faro: falta aceite, el mecanismo está suelto y la puerta de la torre está trabada.",
+    nota:"Alguien desarmó el faro: falta aceite y la puerta de la torre está trabada.",
     txt:"Con la lente a salvo, vas hacia la torre. La puerta no se mueve y en ella hay una nota: «Desarmé el faro para que nadie lo use sin saber cuidarlo. Primero el aceite, después la máquina y al final la luz de la luna.» {al} ya está olfateando la escalera del depósito.",
     ops:[{t:"Bajar al depósito de aceite",ir:"sala:deposito"}]
   }

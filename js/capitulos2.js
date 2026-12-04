@@ -57,9 +57,9 @@ Object.assign(historia,{
   f_alianza:{arte:"alianza",cap:"Final 6 · El nuevo capitán",fin:6,
     txt:"Al amanecer, la lente muestra bajo el agua la silueta del Gaviota Gris. Anselmo sale de su escondite y le pide perdón a Bruma por haberlo creído un ladrón. Entre los tres hacen que el barco vuelva a flotar. Desde ese día Bruma cuida las rutas del norte y te escribe: «Gracias por escuchar antes de cerrar la puerta»."},
   f_tesoro:{arte:"tesoro",cap:"Final 7 · La perla de la marea",fin:7,
-    txt:"En una isla sin nombre, la perla se enciende más fuerte y la arena se abre: hay un cofre con mapas y caracoles. Sentado al lado está Anselmo: «Me vine a cuidar esto hasta que llegara alguien capaz de seguir la luz. Lo más valioso del mar es compartirlo.» Vuelven y reparten los mapas entre los pescadores."},
+    txt:"En una isla sin nombre, la perla se enciende más fuerte y la arena se abre: hay un cofre con mapas y caracoles. Sentado al lado está Anselmo: «Cuando vi tu luz, vine a esperarte acá. Lo más valioso del mar es compartirlo.» Vuelven y reparten los mapas entre los pescadores."},
   f_otrofaro:{arte:"otroFaro",cap:"Final 8 · El faro gemelo",fin:8,
-    txt:"El bote de Bruma te lleva hasta un faro idéntico al tuyo, escondido tras la niebla. En la puerta está Anselmo, que remó hasta ahí para pedir ayuda, junto a un chico de tu edad con una linterna: «¡Por fin! Hace días que mandamos señales». Hoy nace el primer equipo del faro de toda la costa."}
+    txt:"El bote de Bruma te lleva hasta un faro idéntico al tuyo, escondido tras la niebla. En la puerta está Anselmo, que remó hasta ahí apenas vio encendido tu faro, junto a un chico de tu edad con una linterna: «¡Por fin! Hace días que mandamos señales». Hoy nace el primer equipo del faro de toda la costa."}
 });
 
 const morse={".":'<circle r="4.2"/>',"-":'<rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4"/>'};
