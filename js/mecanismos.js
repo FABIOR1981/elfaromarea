@@ -5,16 +5,6 @@ Object.assign(historia,{
     nota:"Anselmo desarmó el faro: falta aceite, el mecanismo está suelto y la puerta de la torre está trabada.",
     txt:"Con la lente a salvo, vas hacia la torre. La puerta no se mueve y en ella hay una nota: «Desarmé el faro para que nadie lo use sin saber cuidarlo. Primero el aceite, después la máquina y al final la luz de la luna.» {al} ya está olfateando la escalera del depósito.",
     ops:[{t:"Bajar al depósito de aceite",ir:"sala:deposito"}]
-  },
-  aceite_listo:{habla:"aliado",animo:"feliz",
-    arte:"puertaFaro",cap:"El aceite justo",
-    txt:"Con el farol de reserva cargado, {al} señala una trampilla. Abajo está la máquina que hace girar la lámpara, con las piezas sueltas y fuera de lugar.",
-    ops:[{t:"Bajar a la sala de máquinas",ir:"sala:maquinas"}]
-  },
-  maquinas_listas:{habla:"aliado",animo:"feliz",
-    arte:"puertaFaro",cap:"La máquina responde",
-    txt:"La manivela gira suave y arriba algo hace clac. Queda la puerta de la torre: tiene una cerradura de cristal y, al lado, una ventanita por donde entra la luna.",
-    ops:[{t:"Probar con los espejos",ir:"sala:espejos"}]
   }
 });
 
@@ -228,9 +218,9 @@ function montaEspejos(a){
 Object.assign(salas,{
   deposito:{
     meta:"Medí 4 litros de aceite",
-    nombre:"El depósito de aceite",tipo:"jarras",monta:montaDeposito,sig:"aceite_listo",objetos:{},
+    nombre:"El depósito de aceite",tipo:"jarras",monta:montaDeposito,sig:"sala:maquinas",pausa:3400,objetos:{},
     intro:"Dejá 4 litros justos en la jarra grande. Arrastrá una jarra al barril para llenarla, a la otra jarra para pasar aceite o al otro barril para vaciarla.",
-    victoria:"¡Cuatro litros justos! El aceite queda listo para la lámpara.",
+    victoria:"¡Cuatro litros justos! Debajo de una trampilla está la máquina de la lámpara.",
     ayudas:[
       "Si pasás de la jarra grande a la chica, en la grande queda la diferencia. Probá empezar llenando la de 5.",
       "Llená la de 5 y pasá a la de 3: quedan 2. Vaciá la chica y guardá esos 2 en ella.",
@@ -240,9 +230,9 @@ Object.assign(salas,{
   },
   maquinas:{
     meta:"Conectá la manivela con la lámpara",
-    nombre:"La sala de máquinas",tipo:"engranajes",monta:montaMaquinas,sig:"maquinas_listas",objetos:{},
+    nombre:"La sala de máquinas",tipo:"engranajes",monta:montaMaquinas,sig:"sala:espejos",pausa:3400,objetos:{},
     intro:"Tocá una pieza para girarla. Las que reciben movimiento de la manivela se ven doradas.",
-    victoria:"¡El movimiento llega hasta arriba! La máquina de la lámpara vuelve a andar.",
+    victoria:"¡La máquina anda! Queda la puerta de la torre, con una cerradura de cristal.",
     ayudas:[
       "Empezá por la pieza que está al lado de la manivela y avanzá de a una, siguiendo el dorado.",
       "El camino no va derecho: desde la manivela sube, avanza una pieza y baja hasta la fila de abajo.",
@@ -265,5 +255,5 @@ Object.assign(salas,{
 });
 
 Object.entries({deposito:{t:"#2b2118",b:"#1c120b"},maquinas:{t:"#1f2a3a",b:"#141a26"},espejos:{t:"#17253c",b:"#0f1624"}}).forEach(([k,v])=>{salas[k].ext=v});
-LUGARES.taller.en.push("desarmado","sala:deposito","aceite_listo","sala:maquinas","maquinas_listas");
+LUGARES.taller.en.push("desarmado","sala:deposito","sala:maquinas");
 LUGARES.biblioteca.en.push("sala:espejos");

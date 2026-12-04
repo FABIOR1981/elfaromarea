@@ -126,7 +126,8 @@ function pinta(){
 
 function vistaTitulo(){
   const previo=cargar();
-  const hay=previo&&previo.pantalla!=="titulo"&&previo.nombre;
+  // Una partida guardada puede apuntar a una parte que ya no existe
+  const hay=previo&&previo.pantalla!=="titulo"&&previo.nombre&&previo.arbol.nodos.every(n=>(n.p==="sala"?salas:historia)[n.id]);
   const chips=[1,2,3].map(n=>{const g=cargar(n);return `<button class="chip ranura" data-r="${n}" aria-pressed="${n===ranura}">${n} · ${g&&g.nombre?g.nombre:"vacía"}</button>`}).join("");
   app.innerHTML=`
     <div class="arte">${escenas.titulo()}</div>
@@ -429,7 +430,8 @@ function gana(){
   (S.premio||[]).forEach(p=>{if(!E.mochila.includes(p))E.mochila.push(p)});
   pintaMochila();chequeaLogros(false);
   const k=E.arbol.actual;
-  setTimeout(()=>{if(E.arbol.actual===k)ir("historia",S.sig)},E.sala==="lampara"?3600:2600);
+  const[destino,sala]=S.sig.split(":");
+  setTimeout(()=>{if(E.arbol.actual===k)ir(sala?"sala":"historia",sala||destino)},S.pausa||(E.sala==="lampara"?3600:2600));
 }
 
 pinta();
