@@ -24,8 +24,8 @@ Object.assign(historia,{
   },
   bruma_habla:{habla:"bruma",animo:"triste",
     arte:"brumaLlega",cap:"La historia de Bruma",
-    pon:"bruma_amigo",nota:"Bruma busca su barco, el Gaviota Gris, hundido una noche sin luz.",
-    txt:"Bruma se saca el sombrero. «Hace años mi barco, el Gaviota Gris, se hundió una noche en que este faro estaba apagado. Mi tripulación se salvó, pero el barco no. La lente de Anselmo junta tanta luz que podría mostrarme dónde quedó.» No parece un villano: parece alguien que perdió algo. Te invita a ver su camarote.",
+    pon:"bruma_amigo",nota:"Bruma busca su barco, el Gaviota Gris. Anselmo lo vio llegar, creyó que venía a robar la lente y se escondió.",
+    txt:"Bruma se saca el sombrero. «Hace años mi barco, el Gaviota Gris, se hundió una noche en que este faro estaba apagado. La lente de Anselmo junta tanta luz que podría mostrarme dónde quedó. Hace tres noches vine a pedírsela, pero me vio llegar, creyó que venía a robarla y se escondió.» No parece un villano: parece alguien que perdió algo. Te invita a ver su camarote.",
     ops:[
       {t:"Subir a su bote a ver el camarote",ir:"sala:camarote"},
       {t:"Decirle que lo vas a pensar",ir:"luz"}
@@ -33,8 +33,8 @@ Object.assign(historia,{
   },
   bruma_puerta:{habla:"aliado",animo:"miedo",
     arte:"puertaFaro",cap:"La puerta cerrada",
-    pon:"escondida",nota:"Escondiste la lente. Bruma se fue a su bote, pero no se fue lejos.",
-    txt:"Cerrás la puerta con llave y escondés la lente. Desde la ventana ves a Bruma bajar hasta su bote, mirar hacia arriba un rato largo y quedarse anclado en la oscuridad. «Va a volver», susurra {al}. ¿Qué hacés?",
+    pon:"escondida",nota:"Bruma le grita a Anselmo como si supiera que está cerca.",
+    txt:"Cerrás la puerta con llave y escondés la lente. Bruma baja hasta su bote y grita hacia las rocas: «¡Anselmo! ¡Sé que me estás escuchando!» Después se queda anclado en la oscuridad. «Va a volver», susurra {al}. ¿Qué hacés?",
     ops:[
       {t:"Bajar a la cueva del mar a pensar",si:"!perla",ir:"cueva_ent"},
       {t:"Esperarlo en las rocas con la cuerda",si:"diario&cuerda",ir:"f_captura"},
@@ -54,11 +54,11 @@ Object.assign(historia,{
     ops:[{t:"Volver a decidir",ir:"luz"}]
   },
   f_alianza:{arte:"alianza",cap:"Final 6 · El nuevo capitán",fin:6,
-    txt:"Al amanecer, el faro apunta su luz al mar y la lente muestra, bajo el agua, la silueta del Gaviota Gris. Bruma llora sin vergüenza. Con la bitácora y tu ayuda, el barco vuelve a flotar. Desde ese día Bruma cuida las rutas del norte y te escribe cada semana: «Gracias por escuchar antes de cerrar la puerta»."},
+    txt:"Al amanecer, la lente muestra bajo el agua la silueta del Gaviota Gris. Anselmo sale de su escondite y le pide perdón a Bruma por haberlo creído un ladrón. Entre los tres hacen que el barco vuelva a flotar. Desde ese día Bruma cuida las rutas del norte y te escribe: «Gracias por escuchar antes de cerrar la puerta»."},
   f_tesoro:{arte:"tesoro",cap:"Final 7 · La perla de la marea",fin:7,
-    txt:"Seguís el rumbo del faro vecino con la perla brillando en el bote. En una isla sin nombre, la perla se enciende más fuerte y la arena se abre: hay un cofre con mapas, caracoles y una carta de Anselmo: «Lo más valioso del mar es que lo compartas». Volvés al puerto y repartís los mapas entre todos los pescadores."},
+    txt:"En una isla sin nombre, la perla se enciende más fuerte y la arena se abre: hay un cofre con mapas y caracoles. Sentado al lado está Anselmo: «Me vine a cuidar esto hasta que llegara alguien capaz de seguir la luz. Lo más valioso del mar es compartirlo.» Vuelven y reparten los mapas entre los pescadores."},
   f_otrofaro:{arte:"otroFaro",cap:"Final 8 · El faro gemelo",fin:8,
-    txt:"El bote de Bruma te lleva hasta un faro idéntico al tuyo, escondido tras la niebla. En lo alto, un chico de tu edad te saluda con una linterna: «¡Por fin! Hace meses que mando señales». Es otro aprendiz, y hoy se arma el primer equipo de fareros y fareras de la costa."}
+    txt:"El bote de Bruma te lleva hasta un faro idéntico al tuyo, escondido tras la niebla. En la puerta está Anselmo, que remó hasta ahí para pedir ayuda, junto a un chico de tu edad con una linterna: «¡Por fin! Hace días que mandamos señales». Hoy nace el primer equipo del faro de toda la costa."}
 });
 
 const morse={".":'<circle r="4.2"/>',"-":'<rect x="-9" y="-3.4" width="18" height="6.8" rx="3.4"/>'};
@@ -172,19 +172,23 @@ Object.assign(salas,{
   },
 
   camarote:{
-    nombre:"El camarote de Bruma",luz:[540,254],luzColor:"#ffcf7a",tipo:"codigo",clave:"5372",sig:"camarote_fin",pon:"bitacora",premio:["bitacora"],
-    victoria:"¡Clic! El baúl se abre y adentro hay una bitácora vieja con una cruz dibujada en el mar.",
+    nombre:"El camarote de Bruma",luz:[540,254],luzColor:"#ffcf7a",tipo:"orden",sig:"camarote_fin",pon:"bitacora",premio:["bitacora"],
+    intro:"El baúl no tiene números: tiene un timón que gira hacia N, S, E u O. Investigá el camarote y marcá la travesía.",
+    secuencia:["este","norte","este","sur"],unidad:"Tramo",estado:"marcado",
+    errorSec:"El timón vuelve a su lugar: así no fue la travesía. Empezá de nuevo.",
+    piezas:[{id:"norte",c:"#f3e3b4",e:"N",n:523},{id:"sur",c:"#f3e3b4",e:"S",n:587},{id:"este",c:"#f3e3b4",e:"E",n:659},{id:"oeste",c:"#f3e3b4",e:"O",n:784}],
+    victoria:"¡Clac! El timón traba en su lugar, el baúl se abre y adentro hay una bitácora vieja con una cruz dibujada en el mar.",
     ayudas:[
-      "Cada objeto del camarote esconde un número. Tocá todo.",
-      "Los números son 5, 3, 7 y 2, pero no están en ese orden.",
-      "El baúl dice el orden: luz, vista, rumbo y defensa. O sea: candelabro, catalejo, mapa y cañones."
+      "Cada objeto cuenta un tramo del viaje. Fijate cuál fue primero, cuál último y cuáles van en el medio.",
+      "El sol nace en el Este. La estrella polar marca el Norte: darle la espalda es ir al Sur.",
+      "Son cuatro tramos: empieza al Este, sigue al Norte, vuelve al Este y termina al Sur."
     ],
     objetos:{
-      candelabro:{nom:"Candelabro",txt:"Un candelabro de bronce con 5 velas.",nota:"Candelabro: 5 velas."},
-      catalejo:{nom:"Catalejo",txt:"Un catalejo extendido en 3 tramos, apoyado en la pared.",nota:"Catalejo: 3 tramos."},
-      mapa:{nom:"Mapa",txt:"Un mapa del mar con islas marcadas. Contás 7 islas.",nota:"Mapa: 7 islas."},
-      canones:{nom:"Cañones",txt:"Por la ventana asoman 2 cañones de adorno, ya oxidados.",nota:"Cañones: 2."},
-      baul:{nom:"Baúl",txt:"Un baúl con candado de cuatro números. En la tapa hay una nota: «Mi suerte se cuenta como se hace guardia: luz, vista, rumbo y defensa.»",nota:"Baúl: el orden es candelabro, catalejo, mapa, cañones."}
+      mapa:{nom:"Mapa",txt:"Un mapa con una línea marcada desde el puerto. Al lado, a tinta: «Zarpamos rumbo a donde nace el sol.»",nota:"Mapa: primero, rumbo a donde nace el sol."},
+      canones:{nom:"Cañones",txt:"Entre los cañones hay un papel enrollado: «Apenas salimos, pusimos proa a la estrella polar.»",nota:"Cañones: el segundo tramo, hacia la estrella polar."},
+      candelabro:{nom:"Candelabro",txt:"Grabado en la base: «Antes del último tramo volvimos a buscar el amanecer.»",nota:"Candelabro: el tercer tramo, otra vez hacia el amanecer."},
+      catalejo:{nom:"Catalejo",txt:"Rayado en el bronce: «Al final le dimos la espalda a la estrella polar.»",nota:"Catalejo: al final, de espaldas a la estrella polar."},
+      baul:{nom:"Baúl",txt:"Un baúl con un timón en la tapa y una nota: «Se abre repitiendo la última travesía del Gaviota Gris, tramo por tramo.»",nota:"Baúl: repetir la travesía, tramo por tramo."}
     },
     svg:`
 <defs>

@@ -1,6 +1,6 @@
 /* Mapa: la isla es siempre la misma y cada lugar se destapa al visitarlo */
 const LUGARES={
-  lampara:{nom:"Lámpara",x:300,y:150,ico:"💡",en:["cap3","explora","cuerda_cap3","sala:lampara","alerta","sala:haz","salvado","luz","recuerdos","f_farera","f_recuerdos"]},
+  lampara:{nom:"Lámpara",x:300,y:150,ico:"💡",en:["cap3","explora","cuerda_cap3","sala:lampara","alerta","sala:haz","salvado","luz","luz_quedar","luz_mar","recuerdos","f_farera","f_recuerdos"]},
   biblioteca:{nom:"Biblioteca",x:300,y:253,ico:"📚",en:["cap2","sala:biblioteca","f_escuela"]},
   taller:{nom:"Taller",x:300,y:356,ico:"🔧",en:["taller_intro","sala:taller"]},
   puerta:{nom:"Entrada",x:182,y:395,ico:"🚪",en:["inicio"]},

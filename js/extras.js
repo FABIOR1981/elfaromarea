@@ -7,8 +7,8 @@ Object.assign(historia,{
   },
   salvado:{habla:"aliado",animo:"feliz",
     arte:"faroBote",cap:"El barco está a salvo",
-    nota:"El barco pesquero llegó a puerto gracias a tu haz de luz.",
-    txt:"El barco esquiva las rocas y entra al puerto entre aplausos. Pero en la oscuridad, un bote sin luces atraca en la isla y alguien alto sube la escalera.",
+    nota:"Dos destellos desde las rocas: es el saludo de Anselmo.",
+    txt:"El barco esquiva las rocas y entra al puerto entre aplausos. Abajo, junto al agua, un farol parpadea dos veces: es el saludo de Anselmo. Antes de que puedas contestar, un bote sin luces atraca en la isla y alguien alto sube la escalera.",
     ops:[{t:"Ir a ver quién es",ir:"bruma"},{t:"Saludar a los pescadores antes de ir",pon:"pescadores",ir:"bruma"}]
   },
   recuerdos:{habla:"anselmo",animo:"feliz",
@@ -17,9 +17,9 @@ Object.assign(historia,{
     ops:[{t:"Dejar que el faro te recuerde",ir:"f_recuerdos"},{t:"Guardar el secreto y volver",ir:"luz"}]
   },
   f_recuerdos:{arte:"faroEstrella",cap:"Final 9 · La memoria del faro",fin:9,
-    txt:"Desde esa noche, el faro guarda tu nombre junto al de Anselmo, el de Bruma y el de todos los que cuidaron la luz. Cada vez que alguien lo enciende, una estrella nueva aparece en el cielo: la tuya."}
+    txt:"El faro guarda tu nombre junto al de Anselmo y al de todos los que cuidaron la luz. Entonces escuchás pasos en la escalera: es Anselmo, que sale de su escondite sonriendo. «Ahora el faro también te recuerda a vos», dice, y juntos miran aparecer una estrella nueva."}
 });
-historia.luz.ops.push({t:"✨ Pedirle al faro que te muestre sus recuerdos",si:"plus",ir:"recuerdos"});
+historia.luz_quedar.ops.push({t:"✨ Pedirle al faro que te muestre sus recuerdos",si:"plus",ir:"recuerdos"});
 salas.lampara.sig="alerta";
 Object.assign(salas,{
   haz:{
@@ -53,7 +53,7 @@ Object.assign(salas,{
 
 historia.bruma.clima=historia.bruma_puerta.clima=historia.bruma_habla.clima="niebla";
 salas.cueva.musica="cueva";
-const MUSICA={bruma:"tension",bruma_habla:"tension",bruma_puerta:"tension",alerta:"tension",cueva_ent:"cueva",cueva_sal:"cueva",luz:"triunfo",camarote_fin:"misterio",senales_fin:"misterio"};
+const MUSICA={luz_quedar:"triunfo",bruma:"tension",bruma_habla:"tension",bruma_puerta:"tension",alerta:"tension",cueva_ent:"cueva",cueva_sal:"cueva",luz:"triunfo",camarote_fin:"misterio",senales_fin:"misterio"};
 
 /* Colores base de pared/techo (t) y piso/agua (b) de cada sala: sirven para extender la escena cuando la caja es más alta o ancha que 16:9 */
 const EXT_SALAS={taller:{t:"#1a2a40",b:"#1a0f0b"},biblioteca:{t:"#2c2038",b:"#1a100b"},lampara:{t:"#15233a",b:"#191826"},cueva:{t:"#131c2b",b:"#07131f"},camarote:{t:"#2e1b11",b:"#1a0e08"},senales:{t:"#101b2e",b:"#1a110b"},haz:{t:"#060a1b",b:"#061326"}};

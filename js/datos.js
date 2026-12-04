@@ -19,7 +19,7 @@ const historia={
     ops:[{ret:"pepa",t:"Ir con la gaviota Pepa",aliado:"pepa",ir:"taller_intro"},{ret:"brujula",t:"Ir con el gato Brújula",aliado:"brujula",ir:"taller_intro"}]
   },
   taller_intro:{habla:"aliado",animo:"feliz",
-    arte:"puertaFaro",cap:"El taller del farero",
+    arte:"puertaFaro",cap:"En la puerta del taller",
     txt:"{al} te guía hasta el taller. Todo está cerrado con un candado de tres números. «El farero siempre dejaba las pistas a la vista», dice {al}. En la puerta cuelgan dos cosas de Anselmo, pero sólo podés llevarte una. ¿Cuál elegís?",
     ops:[
       {t:"Llevar el farol: alumbra los rincones oscuros",lleva:"farol",pon:"farol",ir:"sala:taller"},
@@ -28,7 +28,8 @@ const historia={
   },
   cap2:{
     arte:"biblioteca",cap:"Capítulo 2 · El mensaje en clave",
-    txt:"La llave de bronce abre la puerta de la biblioteca del faro. Sobre la pizarra hay un mensaje de Anselmo, pero está escrito en clave: «Para que sólo lo lea quien merece el faro», escribió. Detrás del estante de la izquierda ves una rendija: parece un pasadizo. ¿Qué hacés primero?",
+    nota:"Anselmo: hay huellas recientes de sus botas. No anda lejos.",
+    txt:"La llave de bronce abre la puerta de la biblioteca del faro. En el piso ves huellas de botas todavía mojadas: son las de Anselmo, y son de hoy. Sobre la pizarra dejó un mensaje en clave: «Para que sólo lo lea quien merece el faro». Detrás del estante de la izquierda hay una rendija: parece un pasadizo. ¿Qué hacés primero?",
     ops:[
       {t:"Ir directo a la pizarra",ir:"sala:biblioteca"},
       {t:"Explorar el pasadizo secreto",ir:"pasadizo"}
@@ -45,7 +46,8 @@ const historia={
   },
   cap3:{
     arte:"torre",cap:"Capítulo 3 · La lámpara",
-    txt:"La lente brilla en tus manos. Arriba, en la sala de la lámpara, el mecanismo espera. Por la ventana ves luces de barcos moviéndose despacio en la oscuridad. Queda poco tiempo. ¿Cómo subís?",
+    nota:"Anselmo dejó un papel junto a la lente: «No me busques todavía. Primero la luz.»",
+    txt:"La lente brilla en tus manos. Debajo había un papel con la letra de Anselmo: «No me busques todavía. Primero la luz.» Por la ventana ves barcos moviéndose despacio en la oscuridad. Queda poco tiempo. ¿Cómo subís?",
     ops:[
       {t:"Subir por la escalera interior",ir:"sala:lampara"},
       {t:"Mandar a {al} a explorar la sala primero",ir:"explora"},
@@ -66,28 +68,42 @@ const historia={
   },
   luz:{habla:"anselmo",animo:"feliz",
     arte:"faroEncendido",cap:"La carta de Anselmo",
-    txt:"La lámpara sigue girando y, uno por uno, los barcos llegan a salvo. Sobre la mesa de la torre encontrás una última carta de Anselmo: «Si estás leyendo esto, el faro ya tiene quien lo cuide. Ahora decidí qué hacer con él.»",
+    txt:"La lámpara sigue girando y, uno por uno, los barcos llegan a salvo. Sobre la mesa de la torre encontrás una carta de Anselmo: «El faro ya tiene quien lo cuide. Decidí qué hacer con la luz y vas a saber dónde estuve.»",
+    ops:[
+      {t:"Cuidar el faro",ir:"luz_quedar"},
+      {t:"Salir al mar",ir:"luz_mar"},
+      {t:"Seguir la pista del diario hasta la cueva secreta",si:"diario",ir:"f_secreto"},
+      {t:"Descifrar la señal de luces del faro vecino",si:"!rumbo",ir:"sala:senales"}
+    ]
+  },
+  luz_quedar:{habla:"aliado",animo:"feliz",
+    arte:"faroEncendido",cap:"Cuidar la luz",
+    txt:"«Un faro se puede cuidar de muchas maneras», dice {al}. ¿Cómo querés cuidar éste?",
     ops:[
       {t:"Quedarte como {farero} de la isla",ir:"f_farera"},
-      {t:"Convertir el faro en una escuela de navegantes",ir:"f_escuela"},
-      {t:"Salir en bote a buscar a Anselmo",ir:"f_viaje"},
-      {t:"Seguir la pista del diario hasta la cueva secreta",si:"diario",ir:"f_secreto"},
-      {t:"Descifrar la señal de luces del faro vecino",si:"!rumbo",ir:"sala:senales"},
+      {t:"Convertir el faro en una escuela de navegantes",ir:"f_escuela"}
+    ]
+  },
+  luz_mar:{habla:"aliado",animo:"sorpresa",
+    arte:"viaje",cap:"Salir al mar",
+    txt:"El bote está listo y {al} ya se acomodó en la proa. ¿Hacia dónde ponemos rumbo?",
+    ops:[
+      {t:"Salir a buscar a Anselmo",ir:"f_viaje"},
       {t:"Zarpar con Bruma a buscar el Gaviota Gris",si:"bitacora",ir:"f_alianza"},
       {t:"Seguir el rumbo de la perla hasta la isla del tesoro",si:"perla&rumbo",ir:"f_tesoro"},
       {t:"Navegar hasta el faro gemelo con el bote de Bruma",si:"rumbo&bitacora",ir:"f_otrofaro"}
     ]
   },
   f_farera:{arte:"faroEncendido",cap:"Final 1 · {La} {farero} de Isla Marea",fin:1,
-    txt:"Te quedás en la isla. Cada noche subís la escalera, encendés la lámpara y saludás a los barcos que pasan. Con los años, el puerto te llama «{elque} nunca falla». Seguís guardando la carta de Anselmo, por si algún día vuelve."},
+    txt:"A la mañana siguiente Anselmo sube la escalera: estuvo escondido en la cueva bajo el faro, esperando ver la luz. Te entrega su manojo de llaves y se jubila feliz. Cada noche encendés la lámpara, y con los años el puerto te llama «{elque} nunca falla»."},
   f_escuela:{arte:"escuela",cap:"Final 2 · La escuela del faro",fin:2,
-    txt:"Convertís la biblioteca en un aula. Los cifrados, los candados y las lámparas se vuelven clases, y chicos de toda la costa vienen a aprender a navegar. En la entrada hay un cartel: «Aquí se aprende mirando con cuidado»."},
+    txt:"Convertís la biblioteca en un aula. El primer día golpea la puerta Anselmo, que había estado escondido en la cueva bajo el faro, y pide ser el primer maestro. Chicos de toda la costa vienen a aprender, bajo un cartel: «Aquí se aprende mirando con cuidado»."},
   f_viaje:{arte:"viaje",cap:"Final 3 · Rumbo a lo desconocido",fin:3,
-    txt:"Subís a un bote con {al}. En el horizonte, entre la niebla, titila una luz que no es de ningún faro. Alguien allá también deja pistas. Esto recién empieza."},
+    txt:"Subís al bote con {al}. Entre la niebla, a la entrada de una cueva bajo el faro, titila un farol dos veces. Es Anselmo, sano y salvo: «Me escondí para cuidar la lente. Ahora sé que está en buenas manos.» Vuelven remando juntos."},
   f_secreto:{arte:"secreto",cap:"Final 4 · El secreto de Anselmo",fin:4,
     txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió para proteger la lente del Capitán Bruma. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche suben los tres a la torre y miran juntos cómo la luz barre el mar."},
   f_captura:{arte:"captura",cap:"Final 5 · La cuerda justa",fin:5,
-    txt:"Por el diario sabés que el bote del Capitán Bruma sólo puede salir por el canal de las rocas. Esperás ahí y, cuando su bote pasa sin luces, lanzás la cuerda y lo enganchás de la proa. El puerto entero sale a aplaudir. Desde la cueva aparece Anselmo: «Sabía que eras vos.»"}
+    txt:"Por el diario sabés que el bote del Capitán Bruma sólo puede salir por el canal de las rocas. Esperás ahí y lo enganchás de la proa con la cuerda. Anselmo sale de su escondite en la cueva: «Bien hecho. Ahora que no puede escaparse, vamos a escuchar qué quería.»"}
 };
 
 /* Materiales compartidos por las salas: bronce, madera, vidrio, luz cálida, viñeta y sombra */
@@ -176,13 +192,13 @@ const salas={
     ayudas:[
       "Cada objeto de la habitación esconde un número. Tocá todo.",
       "Los números son 5, 9 y 2, pero no están en ese orden.",
-      "El cajón dice en qué orden van: mapa, reloj y caracoles."
+      "Por dónde ir es el mapa, cuándo salir es el reloj y lo que trae el mar son los caracoles."
     ],
     objetos:{
       mapa:{nom:"Mapa",txt:"Un mapa de la costa con banderitas rojas clavadas en los faros. Contás 5 banderitas.",nota:"Mapa: 5 banderitas rojas."},
       reloj:{nom:"Reloj",txt:"Un reloj de pared. La aguja corta señala el 9 y la larga está arriba: son las 9 en punto.",nota:"Reloj: marca las 9."},
       caracoles:{nom:"Frasco",txt:"Un frasco de vidrio con arena y 2 caracoles grandes.",nota:"Frasco: 2 caracoles."},
-      cajon:{nom:"Cajón",txt:"El cajón está trabado con un candado de tres números. Pegada en la tapa hay una nota: «Como la costa, se lee de norte a sur: mapa, reloj, caracoles.»",nota:"Cajón: el orden es mapa, reloj, caracoles."}
+      cajon:{nom:"Cajón",txt:"El cajón está trabado con un candado de tres números. Pegada en la tapa hay una nota: «Primero lo que muestra por dónde ir, después lo que dice cuándo salir, y al final lo que trae el mar.»",nota:"Cajón: por dónde ir, cuándo salir, lo que trae el mar."}
     },
     svg:`
 <defs>
