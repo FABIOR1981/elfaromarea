@@ -11,12 +11,12 @@ Object.assign(historia,{
     txt:"La perla late con una luz tibia en tu mano. {al} la mira sin pestañear: «Eso no es una piedra cualquiera. Apunta a algún lugar.» Volvés por el túnel.",
     ops:[
       {t:"Volver a la pizarra",si:"!escondida",ir:"sala:biblioteca"},
-      {t:"Volver al faro",si:"escondida",ir:"luz"}
+      {t:"Volver al faro y poner la lente en la lámpara",si:"escondida",ir:"luz"}
     ]
   },
   bruma:{habla:"bruma",animo:"enojo",
     arte:"brumaLlega",cap:"Capítulo 4 · Una visita de noche",
-    txt:"El haz de luz barre el mar y los barcos giran hacia el puerto. Pero un bote sin luces atraca en las rocas y un hombre alto sube la escalera del faro. Lleva sombrero de capitán y un pañuelo rojo. «Buenas noches. Soy el Capitán Bruma. Vengo por la lente de Anselmo.» {al} se queda muy quieto.",
+    txt:"El haz de luz barre el mar y los barcos giran hacia el puerto. Pero un bote sin luces atraca en las rocas y un hombre alto sube la escalera del faro. Lleva sombrero de capitán y un pañuelo rojo. «Buenas noches. Soy el Capitán Bruma. Vengo por la lente de Anselmo.» {al} no mueve ni un músculo.",
     ops:[
       {t:"Escuchar lo que tiene para decir",ir:"bruma_habla"},
       {t:"Cerrarle la puerta y esconder la lente",ir:"bruma_puerta"}
@@ -38,7 +38,7 @@ Object.assign(historia,{
     ops:[
       {t:"Bajar a la cueva del mar a pensar",si:"!perla",ir:"cueva_ent"},
       {t:"Esperarlo en las rocas con la cuerda",si:"diario&cuerda",ir:"f_captura"},
-      {t:"Subir a la lámpara y descansar",ir:"luz"}
+      {t:"Esperar a que se vaya y volver a poner la lente",ir:"luz"}
     ]
   },
   camarote_fin:{habla:"bruma",animo:"triste",

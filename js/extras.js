@@ -13,7 +13,7 @@ Object.assign(historia,{
   },
   recuerdos:{habla:"anselmo",animo:"feliz",
     arte:"faroEncendido",cap:"Los recuerdos del faro",
-    txt:"Apoyás la mano en la lente y el faro te muestra imágenes: Anselmo de joven, Bruma remando bajo la lluvia, y todos los chicos que van a ser faroleros después de vos. «Cada luz recuerda a quien la cuidó», susurra una voz.",
+    txt:"Apoyás la mano en la lente y el faro te muestra imágenes: Anselmo de joven, Bruma remando bajo la lluvia, y todos los chicos que van a cuidar el faro después de vos. «Cada luz recuerda a quien la cuidó», susurra una voz.",
     ops:[{t:"Dejar que el faro te recuerde",ir:"f_recuerdos"},{t:"Guardar el secreto y volver",ir:"luz"}]
   },
   f_recuerdos:{arte:"faroEstrella",cap:"Final 9 · La memoria del faro",fin:9,

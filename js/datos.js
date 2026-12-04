@@ -36,8 +36,8 @@ const historia={
   },
   pasadizo:{habla:"anselmo",
     arte:"pasadizo",cap:"El pasadizo secreto",
-    pon:"diario",nota:"Diario de Anselmo: el Capitán Bruma quiere la lente del faro.",
-    txt:"El pasadizo es estrecho y huele a sal. Al fondo hay una caja con un diario de Anselmo. Una de las últimas páginas dice: «El Capitán Bruma quiere la lente del faro. Si me sigue, la esconderé donde sólo un buen lector pueda encontrarla.» {al} te mira en silencio. Guardás el diario y volvés a la biblioteca.",
+    pon:"diario",nota:"Diario de Anselmo: Bruma quiere la lente. Su bote sólo puede salir por el canal de las rocas.",
+    txt:"El pasadizo es estrecho y huele a sal. Al fondo hay una caja con un diario de Anselmo. Una de las últimas páginas dice: «El Capitán Bruma quiere la lente del faro. Si me sigue, la esconderé donde sólo un buen lector pueda encontrarla.» En el margen agregó: «Su bote sólo puede salir por el canal de las rocas.» {al} te mira en silencio. Guardás el diario y volvés a la biblioteca.",
     ops:[
       {t:"Volver a la pizarra",ir:"sala:biblioteca"},
       {t:"Seguir el túnel hasta la cueva del mar",si:"!perla",ir:"cueva_ent"}
@@ -65,8 +65,8 @@ const historia={
     ops:[{t:"Entrar por la ventana",ir:"sala:lampara"}]
   },
   luz:{habla:"anselmo",animo:"feliz",
-    arte:"faroEncendido",cap:"La luz vuelve",
-    txt:"El haz de luz barre el mar y los barcos giran hacia el puerto, uno por uno. Sobre la mesa encontrás una última carta de Anselmo: «Si estás leyendo esto, el faro ya tiene quien lo cuide. Ahora decidí qué hacer con él.»",
+    arte:"faroEncendido",cap:"La carta de Anselmo",
+    txt:"La lámpara sigue girando y, uno por uno, los barcos llegan a salvo. Sobre la mesa de la torre encontrás una última carta de Anselmo: «Si estás leyendo esto, el faro ya tiene quien lo cuide. Ahora decidí qué hacer con él.»",
     ops:[
       {t:"Quedarte como {farero} de la isla",ir:"f_farera"},
       {t:"Convertir el faro en una escuela de navegantes",ir:"f_escuela"},
@@ -85,9 +85,9 @@ const historia={
   f_viaje:{arte:"viaje",cap:"Final 3 · Rumbo a lo desconocido",fin:3,
     txt:"Subís a un bote con {al}. En el horizonte, entre la niebla, titila una luz que no es de ningún faro. Alguien allá también deja pistas. Esto recién empieza."},
   f_secreto:{arte:"secreto",cap:"Final 4 · El secreto de Anselmo",fin:4,
-    txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió para proteger la lente del Capitán Bruma. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche, los tres encienden juntos el faro."},
+    txt:"Seguís las pistas del diario hasta una cueva escondida bajo el faro. Allí está Anselmo, sano y salvo: se escondió para proteger la lente del Capitán Bruma. «Sabía que sólo alguien que mirara con cuidado la encontraría», dice sonriendo. Esa noche suben los tres a la torre y miran juntos cómo la luz barre el mar."},
   f_captura:{arte:"captura",cap:"Final 5 · La cuerda justa",fin:5,
-    txt:"Con el diario sabés por dónde va a escapar el Capitán Bruma. Esperás en las rocas y, cuando su bote pasa sin luces, lanzás la cuerda y lo enganchás de la proa. El puerto entero sale a aplaudir. Desde la cueva aparece Anselmo: «Sabía que eras vos.»"}
+    txt:"Por el diario sabés que el bote del Capitán Bruma sólo puede salir por el canal de las rocas. Esperás ahí y, cuando su bote pasa sin luces, lanzás la cuerda y lo enganchás de la proa. El puerto entero sale a aplaudir. Desde la cueva aparece Anselmo: «Sabía que eras vos.»"}
 };
 
 /* Materiales compartidos por las salas: bronce, madera, vidrio, luz cálida, viñeta y sombra */
