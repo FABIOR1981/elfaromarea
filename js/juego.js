@@ -141,6 +141,7 @@ function vistaTitulo(){
       ${hay?`<button class="boton" id="seguir">Continuar como ${previo.nombre}</button>`:""}
       ${meta.finales.length>=4?'<p class="secreto">✨ Secretos del faro desbloqueados</p>':""}
       <div class="pie"><span>Finales descubiertos: <b>${meta.finales.length}/${TOTAL_FINALES}</b></span><span class="hud-der"><button class="chip" id="btnLogros">🏅 Logros</button><button class="chip" id="btnAjustes" aria-label="Ajustes">⚙️</button><button class="chip sonido" id="btnSonido" aria-label="Sonido" aria-pressed="${sonido.activo}">${sonido.activo?"🔊":"🔇"}</button></span></div>
+      <p class="version">Versión ${VERSION_JUEGO}</p>
     </div>`;
   faro3D($(".arte"));
   $$(".ranura").forEach(b=>b.onclick=()=>{sonido.clic();eligeRanura(+b.dataset.r);const n=$("#nombre").value;vistaTitulo();if(!cargar())$("#nombre").value=n});
