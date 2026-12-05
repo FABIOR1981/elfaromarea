@@ -364,3 +364,6 @@ dialog.camino[open]{display:flex;flex-direction:column}
 .escena:has(#juego) :is(.rayosSala,.luzSala){display:none}
 /* Sin inclinación: el arrastre tiene que seguir al dedo */
 .escena:has(#juego) svg{transform:none}
+
+/* Zonas tocables sobre las salas pintadas */
+.escena svg .obj.zona,.escena svg .obj.zona:hover{filter:none}
