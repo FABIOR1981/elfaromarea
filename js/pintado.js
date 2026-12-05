@@ -6,6 +6,8 @@ Object.assign(escenas,{
   faroEncendido:pintura("faro-tormenta","El faro encendido sobre el mar","xMidYMin"),
   biblioteca:pintura("biblioteca","La biblioteca del faro, con una ventana al mar de noche"),
   cuevaPerla:pintura("cueva-perla","Una perla brilla dentro de una concha en la cueva del mar"),
+  carta:pintura("sala-senales","La mesa de la torre con una carta, frente al faro encendido"),
+  faroEstrella:pintura("faro-tormenta","El faro encendido bajo la luna","xMidYMin"),
   anselmoPuerta:pintura("anselmo-puerta","Anselmo en la puerta del faro, con un farol en la mano")
 });
 historia.cueva_sal.arte="cuevaPerla";
@@ -16,7 +18,7 @@ historia.f_farera.arte="anselmoPuerta";
   const pieza=(sala,id,[x,y,w],[X,Y,W])=>{
     const el=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${sala.svg}</svg>`,"image/svg+xml").querySelector(`[data-id="${id}"]`);
     const k=W/w;
-    return `<g transform="translate(${X-x*k} ${Y-y*k}) scale(${k})">${new XMLSerializer().serializeToString(el)}</g>`;
+    return `<g class="sobre" transform="translate(${X-x*k} ${Y-y*k}) scale(${k})">${new XMLSerializer().serializeToString(el)}</g>`;
   };
   const zona=(sala,id,[x,y,w,h])=>`<g class="obj zona" data-id="${id}" tabindex="0" role="button" aria-label="${sala.objetos[id].nom}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/><rect class="halo" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></g>`;
   const pinta=(sala,nombre,capas)=>{
