@@ -19,3 +19,12 @@ html:not(.contraste) .mochila button[aria-pressed="true"]{border-color:var(--luz
 /* Objetos dibujados sobre las salas pintadas: misma temperatura de luz que el fondo */
 .escena svg .sobre{filter:sepia(.28) saturate(.9) brightness(.86) contrast(1.06)}
 .escena:has(#luz[display="inline"]) #apagada{display:none}
+
+/* Mapa del recorrido */
+.isla-mapa .m-disco{fill:none;stroke:#8a6231;stroke-width:5}
+.isla-mapa .m-cartel{fill:#3b2615;stroke:#a97c3c}
+.isla-mapa .m-nom{font-size:20px}
+.isla-mapa .m-duda{fill:#6b4722}
+.isla-mapa .m-ruta{stroke:#a3261c}
+.isla-mapa .m-aqui{stroke:#a3261c}
+.isla-mapa .lugar:hover .m-disco,.isla-mapa .lugar:focus-visible .m-disco,.isla-mapa .lugar.elegido .m-disco{stroke:var(--luz);stroke-width:7}

@@ -131,3 +131,33 @@ Object.keys(retratos).forEach(k=>{retratos[k]=()=>`<image href="img/retrato-${k}
     ];
   });
 })();
+
+/* Mapa del recorrido: pergamino con trazos de tinta y cada lugar como una miniatura pintada */
+(()=>{
+  const MINIATURAS={lampara:"sala-lampara",biblioteca:"biblioteca",taller:"taller",puerta:"puerta-faro",muelle:"bruma-bote",pasadizo:"pasadizo",cueva:"cueva-mar",vecino:"dos-faros"};
+  const olas=[[40,540],[130,566],[470,420],[505,470],[60,420],[480,330]].map(([x,y])=>`M${x} ${y}q14 -10 28 0t28 0`).join("");
+  const PAPEL=`<rect width="600" height="600" fill="#2b1b10"/>
+    <image href="img/pergamino.webp" x="-18" y="-34" width="636" height="660" preserveAspectRatio="none"/>
+    <g fill="none" stroke="#6b4722" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+      <path d="M236 405L260 105H340L364 405M250 101H350M274 101V62H326V101M262 62L300 30L338 62M246 304H354M254 202H346"/>
+      <path d="M52 505Q90 455 150 438T236 405H364Q440 420 470 478T555 530"/>
+      <path d="M462 262Q515 238 570 262"/><path d="${olas}"/>
+    </g>
+    <g transform="translate(84 112)" fill="none" stroke="#6b4722" stroke-width="2.5" opacity=".7"><circle r="34"/><path d="M0 -46L8 -8L46 0L8 8L0 46L-8 8L-46 0L-8 -8Z"/><text y="-52" text-anchor="middle" fill="#6b4722" stroke="none" font-size="20" font-weight="700">N</text></g>`;
+
+  const base=islaSVG;
+  islaSVG=visitas=>base(visitas).replace(ISLA,PAPEL);
+
+  lugarSVG=(id,{visto,actual,pendiente})=>{
+    const L=LUGARES[id],ancho=Math.max(104,L.nom.length*12.5+24);
+    if(!visto)return `<g class="lugar oculto" transform="translate(${L.x} ${L.y})" aria-hidden="true"><circle r="30" fill="#c9ad73" stroke="#6b4722" stroke-width="2" stroke-dasharray="5 5"/><text y="11" text-anchor="middle" class="m-duda">?</text></g>`;
+    return `<g class="lugar${actual?" aqui":""}" data-lugar="${id}" transform="translate(${L.x} ${L.y})" tabindex="0" role="button" aria-label="${L.nom}${actual?", estás acá":""}${pendiente?", quedan caminos por probar":""}">
+      ${actual?'<circle class="m-aqui" r="42"/>':""}
+      <clipPath id="mini-${id}"><circle r="33"/></clipPath>
+      <image href="img/${MINIATURAS[id]}.webp" x="-59" y="-33" width="118" height="66" preserveAspectRatio="xMidYMid slice" clip-path="url(#mini-${id})"/>
+      <circle class="m-disco" r="33"/>
+      <rect x="${-ancho/2}" y="35" width="${ancho}" height="28" rx="6" class="m-cartel"/><text y="55" text-anchor="middle" class="m-nom">${L.nom}</text>
+      ${pendiente?'<g transform="translate(28 -26)"><circle r="12" class="m-aviso"/><text y="6" text-anchor="middle" class="m-signo">!</text></g>':""}
+    </g>`;
+  };
+})();
