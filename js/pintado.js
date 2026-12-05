@@ -1,12 +1,12 @@
 /* Ilustraciones pintadas. En las salas, las zonas están en el sistema 640x360 de la escena */
-const foto=(nombre,alt,encuadre="xMidYMid")=>()=>`<svg viewBox="0 0 1376 768" preserveAspectRatio="${encuadre} slice" role="img" aria-label="${alt}"><image href="img/${nombre}.webp" width="1376" height="768"/></svg>`;
+const pintura=(nombre,alt,encuadre="xMidYMid")=>()=>`<svg viewBox="0 0 1376 768" preserveAspectRatio="${encuadre} slice" role="img" aria-label="${alt}"><image href="img/${nombre}.webp" width="1376" height="768"/></svg>`;
 
 Object.assign(escenas,{
-  titulo:foto("faro-tormenta","Un faro encendido sobre las rocas, de noche","xMidYMin"),
-  faroEncendido:foto("faro-tormenta","El faro encendido sobre el mar","xMidYMin"),
-  biblioteca:foto("biblioteca","La biblioteca del faro, con una ventana al mar de noche"),
-  cuevaPerla:foto("cueva-perla","Una perla brilla dentro de una concha en la cueva del mar"),
-  anselmoPuerta:foto("anselmo-puerta","Anselmo en la puerta del faro, con un farol en la mano")
+  titulo:pintura("faro-tormenta","Un faro encendido sobre las rocas, de noche","xMidYMin"),
+  faroEncendido:pintura("faro-tormenta","El faro encendido sobre el mar","xMidYMin"),
+  biblioteca:pintura("biblioteca","La biblioteca del faro, con una ventana al mar de noche"),
+  cuevaPerla:pintura("cueva-perla","Una perla brilla dentro de una concha en la cueva del mar"),
+  anselmoPuerta:pintura("anselmo-puerta","Anselmo en la puerta del faro, con un farol en la mano")
 });
 historia.cueva_sal.arte="cuevaPerla";
 historia.f_farera.arte="anselmoPuerta";
