@@ -18,3 +18,4 @@ html:not(.contraste) .mochila button[aria-pressed="true"]{border-color:var(--luz
 
 /* Objetos dibujados sobre las salas pintadas: misma temperatura de luz que el fondo */
 .escena svg .sobre{filter:sepia(.28) saturate(.9) brightness(.86) contrast(1.06)}
+.escena:has(#luz[display="inline"]) #apagada{display:none}
