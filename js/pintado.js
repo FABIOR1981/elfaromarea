@@ -132,22 +132,26 @@ Object.keys(retratos).forEach(k=>{retratos[k]=()=>`<image href="img/retrato-${k}
   });
 })();
 
-/* Mapa del recorrido: la isla pintada; x, y marcan el lugar en la pintura y cartel, dónde va su nombre */
+/* Mapa del recorrido: la isla pintada; x, y marcan el lugar en la pintura, cartel dónde va su nombre
+   y niebla [cx,cy,rx,ry] la zona que se tapa hasta visitarlo */
 (()=>{
   const PUNTOS={
-    lampara:{x:300,y:97,cartel:[84,0]},
-    biblioteca:{x:303,y:285,cartel:[104,0]},
-    taller:{x:303,y:381,cartel:[88,0]},
-    puerta:{x:237,y:401,cartel:[-76,0]},
-    muelle:{x:105,y:500,cartel:[0,-30]},
-    pasadizo:{x:319,y:522,cartel:[0,36]},
-    cueva:{x:500,y:515,cartel:[0,-36]},
-    vecino:{x:522,y:292,cartel:[0,34]}
+    lampara:{x:300,y:97,cartel:[84,0],niebla:[302,135,82,116]},
+    biblioteca:{x:303,y:285,cartel:[104,0],niebla:[304,282,66,52]},
+    taller:{x:303,y:381,cartel:[88,0],niebla:[316,378,68,50]},
+    puerta:{x:237,y:401,cartel:[-76,0],niebla:[232,398,38,48]},
+    muelle:{x:105,y:500,cartel:[0,-30],niebla:[108,500,115,85]},
+    pasadizo:{x:319,y:522,cartel:[0,36],niebla:[330,532,64,68]},
+    cueva:{x:500,y:515,cartel:[0,-36],niebla:[506,524,82,72]},
+    vecino:{x:522,y:292,cartel:[0,34],niebla:[532,292,66,42]}
   };
   Object.entries(PUNTOS).forEach(([id,{x,y}])=>Object.assign(LUGARES[id],{x,y}));
 
   const base=islaSVG;
-  islaSVG=visitas=>base(visitas).replace(ISLA,'<image href="img/mapa-isla.webp" width="600" height="600"/>');
+  const nube=([x,y,rx,ry])=>`<g transform="translate(${x} ${y})"><ellipse rx="${rx}" ry="${ry}"/><ellipse cx="${-rx*.45}" cy="${-ry*.35}" rx="${rx*.6}" ry="${ry*.55}" class="clara"/><ellipse cx="${rx*.4}" cy="${ry*.3}" rx="${rx*.65}" ry="${ry*.5}" class="clara"/></g>`;
+  islaSVG=visitas=>base(visitas).replace(ISLA,()=>`<filter id="m-bruma" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+    <image href="img/mapa-isla.webp" width="600" height="600"/>
+    <g class="m-niebla" filter="url(#m-bruma)">${Object.entries(PUNTOS).filter(([id])=>!visitas[id]).map(([,p])=>nube(p.niebla)).join("")}</g>`);
 
   lugarSVG=(id,{visto,actual,pendiente})=>{
     const L=LUGARES[id],[cx,cy]=PUNTOS[id].cartel,ancho=L.nom.length*10+22;
