@@ -1,30 +1,5 @@
 /* Ilustraciones pintadas. En las salas, las zonas están en el sistema 640x360 de la escena */
-/* Movimiento suave sobre las pinturas, solo con CSS: mar [x0,y0,x1,y1], cielo [y0,y1], luces y luna [x,y,radio] */
-const VIDA={
-  "faro-tormenta":{w:1376,h:768,mar:[[0,395,720,520],[0,520,470,600],[210,600,600,690]],cielo:[60,330],luces:[[921,123,95]],luna:[464,152,60]},
-  "faro-apagado":{w:1376,h:768,mar:[[0,395,720,520],[0,520,470,600],[210,600,600,690]],cielo:[60,330],luces:[],luna:[464,152,60]},
-  "mapa-isla":{w:600,h:600,mar:[[0,290,200,395],[0,395,35,600],[395,305,520,335]],cielo:[30,230],luces:[[300,97,42],[81,442,26],[521,291,20]],luna:[127,97,34],estrellas:[[218,39],[446,88],[381,76],[545,35],[188,34]]}
-};
-let contadorVida=0;
-const vida=nombre=>{
-  const v=VIDA[nombre];if(!v)return "";
-  const id=`vida${++contadorVida}`,u=v.w/1376,[c0,c1]=v.cielo;
-  const olas=v.mar.flatMap(([x0,y0,x1,y1],r)=>Array.from({length:Math.max(2,Math.round((x1-x0)*(y1-y0)/(9000*u*u)))},(_,i)=>{
-    const x=x0+(i*137+r*53)%(x1-x0),y=y0+(i*71+r*29)%(y1-y0),n=i+r;
-    return `<path class="v-ola" style="--a:${((n%2?-1:1)*(20+n%3*14)*u).toFixed(1)}px;--t:${6+n%4*1.7}s;--d:${-n*1.3}s" d="M${x} ${y}q${20*u} ${-9*u} ${40*u} 0t${40*u} 0" fill="none" stroke="#cfe6f5" stroke-width="${Math.max(1.2,2.4*u).toFixed(1)}" stroke-linecap="round" opacity=".3"/>`;
-  })).join("");
-  const nubes=[0,1,2].map(k=>{
-    const rx=v.w*.28;
-    return `<ellipse class="v-niebla" style="--a:${(v.w*.22).toFixed(0)}px;--t:${55+k*18}s;--d:${-k*17}s" cx="${v.w*(.25+k*.25)}" cy="${c0+(k+.5)*(c1-c0)/3}" rx="${rx}" ry="${rx*.2}" fill="url(#${id}n)" opacity=".35"/>`;
-  }).join("");
-  const luces=v.luces.map(([x,y,r],i)=>`<circle class="v-luz" style="animation-delay:${-i*1.1}s" cx="${x}" cy="${y}" r="${r}" fill="url(#${id}l)" opacity=".7"/>`).join("");
-  const luna=`<circle class="v-luna" cx="${v.luna[0]}" cy="${v.luna[1]}" r="${v.luna[2]*1.6}" fill="url(#${id}m)" opacity=".5"/>`;
-  const estrellas=(v.estrellas||[]).map(([x,y],i)=>`<circle class="v-estrella" style="--d:${-i*.8}s" cx="${x}" cy="${y}" r="${(2.4*u*2).toFixed(1)}" fill="#fff6d8" opacity=".6"/>`).join("");
-  const grad=(g,color,a)=>`<radialGradient id="${id}${g}"><stop offset="0" stop-color="${color}" stop-opacity="${a}"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`;
-  return `<g class="vida"><defs>${grad("n","#b9c8e0",.6)}${grad("l","#ffd27a",.9)}${grad("m","#fff1c4",.6)}<clipPath id="${id}c">${v.mar.map(([x0,y0,x1,y1])=>`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/>`).join("")}</clipPath></defs>
-    <g clip-path="url(#${id}c)">${olas}</g>${nubes}${luna}${estrellas}${luces}</g>`;
-};
-const pintura=(nombre,alt,encuadre="xMidYMid")=>()=>`<svg viewBox="0 0 1376 768" preserveAspectRatio="${encuadre} slice" role="img" aria-label="${alt}"><image href="img/${nombre}.webp" width="1376" height="768" preserveAspectRatio="xMidYMid slice"/>${vida(nombre)}</svg>`;
+const pintura=(nombre,alt,encuadre="xMidYMid")=>()=>`<svg viewBox="0 0 1376 768" preserveAspectRatio="${encuadre} slice" role="img" aria-label="${alt}"><image href="img/${nombre}.webp" width="1376" height="768" preserveAspectRatio="xMidYMid slice"/></svg>`;
 
 Object.entries({
   titulo:["faro-tormenta","Un faro encendido sobre las rocas, de noche","xMidYMin"],
@@ -175,7 +150,7 @@ Object.keys(retratos).forEach(k=>{retratos[k]=()=>`<image href="img/retrato-${k}
   const base=islaSVG;
   const nube=([x,y,rx,ry])=>`<g transform="translate(${x} ${y})"><ellipse rx="${rx}" ry="${ry}"/><ellipse cx="${-rx*.45}" cy="${-ry*.35}" rx="${rx*.6}" ry="${ry*.55}" class="clara"/><ellipse cx="${rx*.4}" cy="${ry*.3}" rx="${rx*.65}" ry="${ry*.5}" class="clara"/></g>`;
   islaSVG=visitas=>base(visitas).replace(ISLA,()=>`<filter id="m-bruma" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
-    <image href="img/mapa-isla.webp" width="600" height="600"/>${vida("mapa-isla")}
+    <image href="img/mapa-isla.webp" width="600" height="600"/>
     <g class="m-niebla" filter="url(#m-bruma)">${Object.entries(PUNTOS).filter(([id])=>!visitas[id]).map(([,p])=>nube(p.niebla)).join("")}</g>`);
 
   lugarSVG=(id,{visto,actual,pendiente})=>{

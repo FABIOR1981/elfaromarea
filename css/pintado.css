@@ -20,20 +20,6 @@ html:not(.contraste) .mochila button[aria-pressed="true"]{border-color:var(--luz
 .escena svg .sobre{filter:sepia(.28) saturate(.9) brightness(.86) contrast(1.06)}
 .escena:has(#luz[display="inline"]) #apagada{display:none}
 
-/* Movimiento sobre las pinturas: olas, nubes, luces y estrellas */
-.vida .v-ola{animation:v-ola var(--t,7s) ease-in-out var(--d,0s) infinite alternate}
-@keyframes v-ola{from{transform:translateX(0);opacity:.08}50%{opacity:.5}to{transform:translateX(var(--a,24px));opacity:.08}}
-.vida .v-niebla{animation:v-deriva var(--t,60s) ease-in-out var(--d,0s) infinite alternate}
-@keyframes v-deriva{from{transform:translateX(calc(var(--a)*-1))}to{transform:translateX(var(--a))}}
-.vida .v-luz{animation:v-parpadeo 3.3s ease-in-out infinite}
-@keyframes v-parpadeo{0%,100%{opacity:.75}18%{opacity:.5}34%{opacity:.88}58%{opacity:.6}76%{opacity:.82}}
-.vida .v-luna{animation:v-respira 7s ease-in-out infinite alternate}
-@keyframes v-respira{from{opacity:.3}to{opacity:.8}}
-.vida .v-estrella{animation:v-titila 3s ease-in-out var(--d,0s) infinite alternate}
-@keyframes v-titila{from{opacity:.15}to{opacity:1}}
-html.calma .vida *{animation:none}
-@media (prefers-reduced-motion:reduce){.vida *{animation:none!important}}
-
 /* Mapa del recorrido */
 .isla-mapa .m-disco{fill:#ffe3a0;stroke:#8a6231;stroke-width:3;filter:drop-shadow(0 0 5px #ffd68a)}
 .isla-mapa .m-cartel{fill:rgba(36,23,13,.88);stroke:#a97c3c;stroke-width:1.5}
