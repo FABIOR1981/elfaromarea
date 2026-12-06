@@ -61,8 +61,8 @@ Object.keys(retratos).forEach(k=>{retratos[k]=()=>`<image href="img/retrato-${k}
   ]);
 
   arma(biblioteca,"biblioteca",[
-    objeto(biblioteca,"pizarra","pizarra",[8,6,116,116],'<text x="66" y="70" text-anchor="middle" font-family="Special Elite,monospace" font-size="17" letter-spacing="1.5" fill="#f2f2de">ODPSDUD</text>'),
-    objeto(biblioteca,"foto","foto-anselmo",[256,34,66,66]),
+    toque(biblioteca,"pizarra",[312,160,122,124],'<text x="373" y="216" text-anchor="middle" transform="rotate(-1.5 373 216)" font-family="Special Elite,monospace" font-size="18" letter-spacing="2" fill="#f2f2de" opacity=".92">ODPSDUD</text>'),
+    toque(biblioteca,"foto",[26,38,50,80]),
     toque(biblioteca,"libro",[76,262,124,48]),
     toque(biblioteca,"disco",[206,288,48,36])
   ]);
