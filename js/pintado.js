@@ -54,9 +54,9 @@ Object.keys(retratos).forEach(k=>{retratos[k]=()=>`<image href="img/retrato-${k}
     nota:"Baúl: por dónde ir, cuándo salir, lo que trae el mar."
   });
   arma(taller,"taller",[
-    objeto(taller,"mapa","mapa",[284,12,112,101]),
-    objeto(taller,"reloj","reloj",[416,16,70,70]),
-    objeto(taller,"caracoles","frasco",[292,116,38,56]),
+    toque(taller,"mapa",[306,95,70,67]),
+    toque(taller,"reloj",[469,63,50,60]),
+    toque(taller,"caracoles",[204,205,34,56]),
     toque(taller,"cajon",[2,184,178,140])
   ]);
 
