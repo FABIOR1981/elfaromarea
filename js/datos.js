@@ -29,7 +29,7 @@ const historia={
   cap2:{
     arte:"biblioteca",cap:"Capítulo 2 · El mensaje en clave",
     nota:"Anselmo: hay huellas recientes de sus botas. No anda lejos.",
-    txt:"La llave de bronce abre la puerta de la biblioteca del faro. En el piso ves huellas de botas todavía mojadas: son las de Anselmo, y son de hoy. Sobre la pizarra dejó un mensaje en clave: «Para que sólo lo lea quien merece el faro». Detrás del estante de la izquierda hay una rendija: parece un pasadizo. ¿Qué hacés primero?",
+    txt:"La llave de bronce abre la puerta de la biblioteca del faro. En el piso ves huellas de botas todavía mojadas: son las de Anselmo, y son de hoy. Sobre la pizarra dejó un mensaje en clave: «Para que sólo lo lea quien merece el faro». Al fondo, entre las estanterías, hay un arco de piedra que parece un pasadizo. ¿Qué hacés primero?",
     ops:[
       {t:"Ir directo a la pizarra",ir:"sala:biblioteca"},
       {t:"Explorar el pasadizo secreto",ir:"pasadizo"}

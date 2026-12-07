@@ -123,7 +123,7 @@ LUGARES.lampara.en.push("sala:carta");
 const BREVES={
   inicio:"{n}, hace tres noches que el faro no enciende y el farero Anselmo desapareció. En la puerta te esperan la gaviota Pepa y el gato Brújula. ¿Con quién vas?",
   taller_intro:"El taller tiene un candado de tres números. En la puerta cuelgan un farol y una cuerda, y sólo podés llevar una cosa. ¿Cuál elegís?",
-  cap2:"La llave abre la biblioteca. Hay huellas mojadas de Anselmo, un mensaje en la pizarra y una rendija detrás del estante. ¿Qué hacés primero?",
+  cap2:"La llave abre la biblioteca. Hay huellas mojadas de Anselmo, un mensaje en la pizarra y un arco de piedra al fondo, entre las estanterías. ¿Qué hacés primero?",
   pasadizo:"En una caja está el diario de Anselmo: «Bruma quiere la lente. Su bote sólo sale por el canal de las rocas.» El túnel sigue hacia el mar.",
   cueva_ent:"El túnel termina en una cueva con piedras talladas. Un cartel dice: «Lo que se enciende en orden, se abre.»",
   cueva_sal:"La perla late en tu mano. {al} susurra: «No es una piedra cualquiera. Apunta a algún lugar.»",
